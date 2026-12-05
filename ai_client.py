@@ -206,6 +206,33 @@ def parse_ai_raw_full(raw_body: str) -> tuple[str, str, list[str]]:
     ans_parts: list[str] = []
     th_parts: list[str] = []
     images: list[str] = []
+    # The verified completions flow emits JPEG/PNG bytes as consecutive
+    # image_data:<base64> lines between image_start and image_end markers.
+    chunk_parts: list[str] = []
+    collecting_image = False
+    for raw_line in raw_body.splitlines():
+        marker = raw_line.strip()
+        if marker == "image_start":
+            collecting_image = True
+            chunk_parts = []
+            continue
+        if collecting_image and marker.startswith("image_data:"):
+            part = marker.split(":", 1)[1].strip()
+            if part:
+                chunk_parts.append(part)
+            continue
+        if collecting_image and marker == "image_end":
+            encoded = "".join(chunk_parts)
+            try:
+                decoded_prefix = base64.b64decode(encoded[:128] + ("=" * (-len(encoded[:128]) % 4)))
+                mime = "image/png" if decoded_prefix.startswith(b"\x89PNG") else ("image/webp" if decoded_prefix.startswith(b"RIFF") else "image/jpeg")
+                if len(encoded) > 100:
+                    images.append(f"data:{mime};base64,{encoded}")
+            except Exception:
+                pass
+            collecting_image = False
+            chunk_parts = []
+            continue
     for raw_line in raw_body.splitlines():
         line = raw_line.strip()
         if not line:
@@ -306,6 +333,8 @@ class AsyncAIClient:
         stream: bool,
         model_override: str | None = None,
         thinking_enabled: bool = False,
+        thinking_level: str = "medium",
+        research_level: str = "standard",
         messages_override: list[dict] | None = None,
         chat_id_override: str | None = None,
         session_id_override: str | None = None,
@@ -352,7 +381,7 @@ class AsyncAIClient:
                 "variables": {},
                 "model": (model_override or getattr(config, "AI_IMAGE_MODEL", "Nano BananaPro")).strip(),
                 "messages": formatted_msgs,
-                "isEdit": "False",
+                "isEdit": "True" if image_edit else "False",
                 "editMessageId": "",
                 "stream": bool(stream),
                 "query": prompt,
@@ -376,7 +405,9 @@ class AsyncAIClient:
         is_deep = mode == "DEEP_RESEARCH"
         effective_thinking = True if is_deep else bool(thinking_enabled)
         effective_web = True if is_deep else bool(use_web_search)
-        thinking_budget = config.AI_THINKING_BUDGET if effective_thinking else 0
+        level = str(thinking_level or "medium").lower()
+        budget_map = {"low": 1024, "medium": int(config.AI_THINKING_BUDGET), "high": 4096}
+        thinking_budget = budget_map.get(level, int(config.AI_THINKING_BUDGET)) if effective_thinking else 0
         return {
             "ugdn_id": config.AI_UGDN_ID,
             "user_id": config.AI_USER_ID,
@@ -404,6 +435,8 @@ class AsyncAIClient:
             "web_search": effective_web,
             "session_type": "DEEP_RESEARCH" if is_deep else "CHAT",
             "thinking_enabled": effective_thinking,
+            "thinking_level": level if effective_thinking else "off",
+            "research_level": str(research_level or "standard").lower() if is_deep else "off",
             "user_info": {"country": "India"},
         }
     async def ask(
@@ -477,7 +510,9 @@ class AsyncAIClient:
         messages: list[dict],
         model: str | None = None,
         thinking_enabled: bool = False,
+        thinking_level: str = "medium",
         web_search: bool = False,
+        research_level: str = "standard",
         max_tokens: int = 2500,
         temperature: float = 0.4,
         chat_id: str | None = None,
@@ -520,6 +555,18 @@ DEEP_RESEARCH."""
             chosen_model = image_model
         else:
             chosen_model = model if model in allowed else (self.model or allowed[0])
+        thinking_level = str(thinking_level or "medium").lower()
+        if thinking_level not in {"low", "medium", "high"}:
+            thinking_level = "medium"
+        research_level = str(research_level or "standard").lower()
+        if research_level not in {"quick", "standard", "deep"}:
+            research_level = "standard"
+        if bool(web_search) and chosen_model not in set(getattr(config, "AI_WEB_SEARCH_MODELS", [])) and mode != "DEEP_RESEARCH":
+            return {"ok": False, "error": f"Web Search is not enabled for {chosen_model}."}
+        if bool(thinking_enabled) and chosen_model not in set(getattr(config, "AI_THINKING_MODELS", [])) and mode != "DEEP_RESEARCH":
+            return {"ok": False, "error": f"Thinking is not enabled for {chosen_model}."}
+        if mode == "DEEP_RESEARCH" and chosen_model not in set(getattr(config, "AI_DEEP_RESEARCH_MODELS", [])):
+            return {"ok": False, "error": f"Deep Research is not enabled for {chosen_model}."}
         latest_query = ""
         for m in reversed(messages or []):
             if str(m.get("role", "")).lower() == "user" and str(m.get("content", "")).strip():
@@ -536,7 +583,9 @@ DEEP_RESEARCH."""
         }
         session = await self._get_session()
         if mode == "DEEP_RESEARCH":
-            timeout_value = max(config.AI_TIMEOUT_SECONDS, 120.0)
+            timeout_floor = {"quick": 90.0, "standard": 120.0, "deep": 180.0}[research_level]
+            timeout_value = max(config.AI_TIMEOUT_SECONDS, timeout_floor)
+            max_tokens = max(max_tokens, {"quick": 1200, "standard": 2500, "deep": 4000}[research_level])
             stream_order = (True, False)
         elif mode == "IMAGE_GENERATION":
             timeout_value = max(config.AI_TIMEOUT_SECONDS, 90.0)
@@ -555,6 +604,8 @@ DEEP_RESEARCH."""
                 stream=stream_flag,
                 model_override=chosen_model,
                 thinking_enabled=bool(thinking_enabled),
+                thinking_level=thinking_level,
+                research_level=research_level,
                 messages_override=messages,
                 chat_id_override=chat_id,
                 session_id_override=session_id,
@@ -582,6 +633,11 @@ DEEP_RESEARCH."""
                         "thoughts": thoughts if answer else "",
                         "images": images,
                         "thinking_enabled": bool(thinking_enabled or mode == "DEEP_RESEARCH"),
+                        "thinking_level": thinking_level if (thinking_enabled or mode == "DEEP_RESEARCH") else "off",
+                        "research_level": research_level if mode == "DEEP_RESEARCH" else "off",
                         "web_search": bool(web_search or mode == "DEEP_RESEARCH"),
                     }
         return {"ok": False, "error": "AI returned no extractable response."}
+
+
+

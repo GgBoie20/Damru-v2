@@ -7,6 +7,8 @@ import logging
 import math
 import re
 import time
+import tempfile
+from dataclasses import asdict
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -21,6 +23,8 @@ from ai_client import AsyncAIClient
 from gist_storage import GistStorage, today_ist_str
 from kite_client import ReadOnlyKiteClient
 import paper_trading
+import zero_ip_executor
+from replay_engine import ReplayConfig, load_bars, replay_opening_range_breakout, summarize
 from state_machine import TradingAssistantEngine
 from telegram_notifier import send_telegram_html
 logging.basicConfig(
@@ -32,7 +36,7 @@ BASE_DIR = Path(__file__).resolve().parent
 DASHBOARD_FILE = BASE_DIR / "dashboard.html"
 AI_CHAT_FILE = BASE_DIR / "ai_chat.html"
 _RE_NON_NUMERIC = re.compile(r"[^\d.\-]")
-_RE_PARENS = re.compile(r"\((.*?)\)")
+_RE_PARENS = re.compile(r"(.*?)")
 kite_client = ReadOnlyKiteClient()
 gist_storage = GistStorage()
 ai_client = AsyncAIClient()
@@ -129,16 +133,32 @@ def _kite_headers(access_token: str) -> dict[str, str]:
         "X-Kite-Version": "3",
         "Authorization": f"token {getattr(config, 'KITE_API_KEY', '')}:{access_token}",
     }
-def _get_session_label(now_ist: datetime | None = None) -> str:
+def _get_session_status(now_ist: datetime | None = None) -> dict:
+    """Return a human-readable NSE cash-session phase in IST."""
     now = now_ist or datetime.now(IST)
     hhmm = now.strftime("%H:%M")
-    if now.weekday() >= 5 or not ("09:15" <= hhmm <= "15:30"):
-        return "Market Closed"
+    weekday = now.weekday()
+    if weekday >= 5:
+        return {"label": "Market Closed - Weekend", "phase": "WEEKEND", "is_open": False}
+    if hhmm < "09:00":
+        return {"label": "Pre-market - Opens 09:15 IST", "phase": "PRE_MARKET", "is_open": False}
+    if hhmm < "09:15":
+        return {"label": "NSE Pre-open Session", "phase": "PRE_OPEN", "is_open": False}
+    if hhmm <= "10:00":
+        return {"label": "NSE Live - Opening Drive", "phase": "OPENING", "is_open": True}
     if config.MIDDAY_CHOP_START <= hhmm <= config.MIDDAY_CHOP_END:
-        return "Midday Chop Window"
-    return "NSE Live Session"
+        return {"label": "NSE Live - Midday Chop", "phase": "MIDDAY", "is_open": True}
+    if hhmm <= "14:45":
+        return {"label": "NSE Live - Regular Session", "phase": "REGULAR", "is_open": True}
+    if hhmm <= "15:30":
+        return {"label": "NSE Live - Closing Window", "phase": "CLOSING", "is_open": True}
+    return {"label": "Market Closed - After 15:30 IST", "phase": "AFTER_MARKET", "is_open": False}
+
+def _get_session_label(now_ist: datetime | None = None) -> str:
+    return str(_get_session_status(now_ist)["label"])
+
 def _is_market_closed(now_ist: datetime | None = None) -> bool:
-    return _get_session_label(now_ist) == "Market Closed"
+    return not bool(_get_session_status(now_ist)["is_open"])
 def _is_market_open_login_window(now_ist: datetime | None = None) -> bool:
     """True on weekdays from KITE_MARKET_OPEN_LOGIN_TIME (default 09:05 IST) through
 15:30 IST."""
@@ -631,18 +651,33 @@ async def _build_dashboard_payload() -> dict:
     enriched.sort(key=lambda x: x.get("confidence", 0), reverse=True)
     open_pnl_total = round(sum(float(p.get("pnl") or 0.0) for p in open_positions), 2)
     now_ist = datetime.now(IST)
+    session_status = _get_session_status(now_ist)
+    live_enabled = bool(getattr(config, "LIVE_TRADING_ENABLED", False))
+    zero_ip_ready = zero_ip_executor.is_zero_ip_configured()
+    live_execution = {
+        "enabled": live_enabled,
+        "authenticated": bool(token_ready),
+        "zero_ip_ready": zero_ip_ready,
+        "market_open": bool(session_status["is_open"]),
+        "can_execute": bool(live_enabled and token_ready and zero_ip_ready and session_status["is_open"]),
+        "default_mode": "SIMULATION",
+    }
     return {
         "date": today_str,
         "updated_at": now_ist.strftime("%I:%M:%S %p"),
         "last_scan_run_id": last_scan_run_id,
         "fresh_count": sum(1 for x in enriched if x.get("is_fresh")),
-        "session_label": _get_session_label(now_ist),
+        "session_label": session_status["label"],
+        "session_phase": session_status["phase"],
+        "market_open": session_status["is_open"],
         "mode": state.get("mode", "SCANNER"),
         "kite_token_ready": token_ready,
         "kite_auto_login_configured": getattr(kite_client, "is_auto_login_configured", False),
         "kite_auto_login_error": getattr(kite_client, "_last_auto_login_error", ""),
         "kite_live_quotes": bool(quotes),
-        "trading_mode": "READ_ONLY",
+        "trading_mode": "LIVE_ENABLED" if live_enabled else "SIMULATION_DEFAULT",
+        "live_execution": live_execution,
+        "zero_ip_ready": zero_ip_ready,
         "paper_trading_enabled": True,
         "app_version": getattr(config, "APP_VERSION", ""),
         "strategy_version": getattr(config, "STRATEGY_VERSION", ""),
@@ -680,10 +715,14 @@ async def handle_candles(request: web.Request) -> web.Response:
     symbol = request.query.get("symbol", "NIFTY 50").strip()
     tf = request.query.get("tf", "5").strip().upper()
     interval, lookback_days = {
-        "5": ("5minute", 5),
-        "15": ("15minute", 10),
-        "D": ("day", 120),
-    }.get(tf, ("5minute", 5))
+        "1": ("minute", 2),
+        "3": ("3minute", 4),
+        "5": ("5minute", 7),
+        "15": ("15minute", 20),
+        "30": ("30minute", 35),
+        "60": ("60minute", 75),
+        "D": ("day", 240),
+    }.get(tf, ("5minute", 7))
     exch, k_sym = _kite_exchange_and_symbol(symbol)
     cached_tok = _TOKEN_CACHE.get(symbol.upper().strip().split(":", 1)[-1].strip())
     api_key = getattr(config, "KITE_API_KEY", "")
@@ -824,11 +863,14 @@ async def handle_health(request: web.Request) -> web.Response:
             "status": "ok",
             "service": "damru-trading-workstation",
             "session_label": _get_session_label(),
+            "session_phase": _get_session_status()["phase"],
+            "market_open": _get_session_status()["is_open"],
             "scan_interval_minutes": _SCAN_INTERVAL_MINUTES,
             "mode": state.get("mode", "SCANNER"),
             "kite_token_ready_today": token_valid_today,
             "kite_auto_login_configured": getattr(kite_client, "is_auto_login_configured", False),
-        "trading_mode": "READ_ONLY",
+        "trading_mode": "LIVE_ENABLED" if getattr(config, "LIVE_TRADING_ENABLED", False) else "SIMULATION_DEFAULT",
+        "live_trading_enabled": bool(getattr(config, "LIVE_TRADING_ENABLED", False)),
         "paper_trading_enabled": True,
             "app_version": getattr(config, "APP_VERSION", ""),
             "strategy_version": getattr(config, "STRATEGY_VERSION", ""),
@@ -916,7 +958,7 @@ async def _execute_guarded_scan(
         return {
             "status": "skipped",
             "reason": "market_closed",
-            "session_label": "Market Closed",
+            "session_label": _get_session_label(),
             "kite_token_ready": auto_logged_in,
             "scan_interval_minutes": _SCAN_INTERVAL_MINUTES,
         }
@@ -995,6 +1037,123 @@ async def handle_signal_journal(request: web.Request) -> web.Response:
             "records": records,
         }
     )
+async def handle_replay(request: web.Request) -> web.Response:
+    """Run the isolated ORB research baseline against user-supplied OHLCV CSV text."""
+    try:
+        body = await request.json()
+        csv_text = str(body.get("csv_text") or "")
+        if not csv_text.strip():
+            raise ValueError("Upload a CSV with timestamp,symbol,open,high,low,close,volume columns.")
+        if len(csv_text.encode("utf-8")) > 1_000_000:
+            raise ValueError("Replay CSV is limited to 1 MB in the dashboard.")
+        def bounded(name, default, low, high):
+            value = float(body.get(name, default))
+            if not math.isfinite(value) or not low <= value <= high:
+                raise ValueError(f"{name} must be between {low} and {high}.")
+            return value
+        replay_cfg = ReplayConfig(
+            capital=bounded("capital", 100000, 1000, 1_000_000_000),
+            risk_per_trade_pct=bounded("risk_per_trade_pct", 1.0, 0.01, 10),
+            max_position_value_pct=bounded("max_position_value_pct", 25.0, 1, 100),
+            opening_range_minutes=int(bounded("opening_range_minutes", 15, 1, 120)),
+            reward_risk=bounded("reward_risk", 2.0, 0.25, 10),
+            brokerage_per_order=bounded("brokerage_per_order", getattr(config, "PAPER_BROKERAGE_PER_ORDER", 20), 0, 10000),
+            charges_bps=bounded("charges_bps", getattr(config, "ESTIMATED_COST_BPS", 12), 0, 1000),
+            slippage_bps=bounded("slippage_bps", getattr(config, "PAPER_SLIPPAGE_BPS", 5), 0, 1000),
+        )
+        tmp_name = ""
+        try:
+            with tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="", suffix=".csv", delete=False) as handle:
+                handle.write(csv_text)
+                tmp_name = handle.name
+            bars = load_bars(tmp_name)
+        finally:
+            if tmp_name:
+                Path(tmp_name).unlink(missing_ok=True)
+        trades = replay_opening_range_breakout(
+            bars, replay_cfg, strategy_version=f"{getattr(config, 'STRATEGY_VERSION', 'damru')}-orb-research"
+        )
+        return web.json_response({
+            "ok": True,
+            "mode": "SIMULATION_ONLY",
+            "bar_count": len(bars),
+            "summary": summarize(trades),
+            "trades": [asdict(t) for t in trades[:250]],
+            "truncated": len(trades) > 250,
+        })
+    except (ValueError, TypeError, json.JSONDecodeError) as exc:
+        return web.json_response({"ok": False, "error": str(exc)}, status=400)
+
+async def handle_live_execution_status(request: web.Request) -> web.Response:
+    state = await _load_state_cached()
+    token, token_ready = await _ensure_today_token(
+        state, allow_auto_login=bool(getattr(config, "LIVE_TRADING_ENABLED", False))
+    )
+    status = _get_session_status()
+    enabled = bool(getattr(config, "LIVE_TRADING_ENABLED", False))
+    zero_ready = zero_ip_executor.is_zero_ip_configured()
+    return web.json_response({
+        "ok": True,
+        "enabled": enabled,
+        "authenticated": bool(token and token_ready),
+        "zero_ip_ready": zero_ready,
+        "market_open": bool(status["is_open"]),
+        "session_label": status["label"],
+        "can_execute": bool(enabled and token_ready and zero_ready and status["is_open"]),
+        "default_mode": "SIMULATION",
+    })
+
+async def handle_place_order(request: web.Request) -> web.Response:
+    """Fail-closed live route: env gate + daily Kite auth + static-IP proxy + explicit confirmation."""
+    if not getattr(config, "LIVE_TRADING_ENABLED", False):
+        return web.json_response({"ok": False, "error": "Live execution is OFF. Paper trading remains available."}, status=403)
+    if _is_market_closed():
+        return web.json_response({"ok": False, "error": f"Live execution is locked: {_get_session_label()}."}, status=403)
+    try:
+        body = await request.json()
+    except Exception:
+        return web.json_response({"ok": False, "error": "Invalid JSON payload."}, status=400)
+    if body.get("confirm_live") is not True:
+        return web.json_response({"ok": False, "error": "Explicit live-order confirmation is required."}, status=400)
+    try:
+        exchange = str(body.get("exchange") or "NSE").upper().strip()
+        symbol = str(body.get("tradingsymbol") or "").upper().strip()
+        side = str(body.get("transaction_type") or "BUY").upper().strip()
+        product = str(body.get("product") or "MIS").upper().strip()
+        order_type = str(body.get("order_type") or "MARKET").upper().strip()
+        quantity = int(body.get("quantity") or 0)
+        price = float(body.get("price") or 0)
+        if exchange not in {"NSE", "NFO", "BSE", "BFO"} or side not in {"BUY", "SELL"}:
+            raise ValueError("Unsupported exchange or transaction type.")
+        if product not in {"MIS", "CNC", "NRML"} or order_type not in {"MARKET", "LIMIT"}:
+            raise ValueError("Unsupported product or order type.")
+        if not symbol or quantity <= 0 or quantity > 1_000_000:
+            raise ValueError("A symbol and valid positive quantity are required.")
+        if order_type == "LIMIT" and (not math.isfinite(price) or price <= 0):
+            raise ValueError("A positive finite limit price is required.")
+    except (TypeError, ValueError) as exc:
+        return web.json_response({"ok": False, "error": str(exc)}, status=400)
+    state = await _load_state_cached(force_fresh=True)
+    access_token, token_ready = await _ensure_today_token(state, allow_auto_login=True)
+    if not token_ready:
+        return web.json_response({"ok": False, "error": "Authenticate Kite for today before live execution."}, status=401)
+    if not zero_ip_executor.is_zero_ip_configured():
+        return web.json_response({"ok": False, "error": "Static-IP order route is not configured."}, status=503)
+    result = await asyncio.to_thread(
+        zero_ip_executor.place_kite_direct_order,
+        getattr(config, "KITE_API_KEY", ""), access_token, exchange, symbol, side, quantity, price, product, order_type,
+    )
+    journal = state.setdefault("live_execution_journal", [])
+    journal.append({
+        "recorded_at": datetime.now(IST).isoformat(), "symbol": symbol, "exchange": exchange,
+        "side": side, "quantity": quantity, "product": product, "order_type": order_type,
+        "price": round(price, 2) if order_type == "LIMIT" else 0, "ok": bool(result.get("ok")),
+        "order_id": result.get("order_id", ""),
+    })
+    state["live_execution_journal"] = journal[-100:]
+    await _save_state_sync(state)
+    return web.json_response(result, status=200 if result.get("ok") else 502)
+
 async def handle_damru_logo(request: web.Request) -> web.Response:
     for candidate in ("damru-logo.png", "kite-connect-app-icon.png"):
         logo_path = BASE_DIR / candidate
@@ -1102,6 +1261,14 @@ async def handle_ai_models(request: web.Request) -> web.Response:
             "configured": ai_client.is_configured,
             "default_model": config.AI_MODEL if config.AI_MODEL in seen else seen[0],
             "models": [{"id": m, "name": m} for m in seen],
+            "capabilities": {
+                "web_search_models": list(getattr(config, "AI_WEB_SEARCH_MODELS", [])),
+                "thinking_models": list(getattr(config, "AI_THINKING_MODELS", [])),
+                "image_models": [getattr(config, "AI_IMAGE_MODEL", "Nano Banana Pro")],
+                "deep_research_models": list(getattr(config, "AI_DEEP_RESEARCH_MODELS", [])),
+                "thinking_levels": ["low", "medium", "high"],
+                "research_levels": ["quick", "standard", "deep"],
+            },
         }
     )
 async def handle_ai_chat(request: web.Request) -> web.Response:
@@ -1117,7 +1284,10 @@ async def handle_ai_chat(request: web.Request) -> web.Response:
             messages=messages,
             model=body.get("model"),
             thinking_enabled=bool(body.get("thinking", False)),
+            thinking_level=str(body.get("thinking_level") or "medium"),
             web_search=bool(body.get("web_search", False)),
+            research_level=str(body.get("research_level") or "standard"),
+            max_tokens=max(256, min(6000, int(body.get("max_tokens") or config.AI_MAX_TOKENS))),
             chat_id=body.get("chat_id"),
             session_id=body.get("session_id"),
             session_type=str(body.get("session_type") or "CHAT"),
@@ -1471,7 +1641,7 @@ async def on_cleanup(app: web.Application):
         await _HTTP_SESSION.close()
     await ai_client.close()
 def create_app() -> web.Application:
-    app = web.Application(middlewares=[security_headers_middleware], client_max_size=1024 * 1024)
+    app = web.Application(middlewares=[security_headers_middleware], client_max_size=8 * 1024 * 1024)
     app.router.add_get("/", handle_health)
     app.router.add_get("/health", handle_health)
     app.router.add_get("/kite-login", handle_kite_login)
@@ -1489,6 +1659,9 @@ def create_app() -> web.Application:
     app.router.add_get("/watchlist", handle_dashboard)
     app.router.add_get("/api/dashboard-data", handle_dashboard_data)
     app.router.add_get("/api/signal-journal", handle_signal_journal)
+    app.router.add_post("/api/replay", handle_replay)
+    app.router.add_get("/api/live-execution", handle_live_execution_status)
+    app.router.add_post("/api/place-order", handle_place_order)
     app.router.add_get("/api/scan-frequency", handle_scan_frequency)
     app.router.add_post("/api/scan-frequency", handle_scan_frequency)
     app.router.add_get("/api/candles", handle_candles)
@@ -1506,3 +1679,6 @@ def create_app() -> web.Application:
     return app
 if __name__ == "__main__":
     web.run_app(create_app(), host="0.0.0.0", port=config.PORT)
+
+
+

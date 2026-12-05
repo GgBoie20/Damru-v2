@@ -1,59 +1,2834 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><meta name="description" content="Damru read-only NSE market scanner and paper trading workstation">
-<title>Damru — Trading Workstation</title>
-<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/assets/damru-logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<style>
-:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:rgba(180,200,230,.13);--text:#edf3ff;--muted:#91a2bd;--blue:#68a9ff;--green:#2dd4a0;--red:#fb7185;--amber:#fbbf24}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#1b3151 0,transparent 34%),radial-gradient(circle at 90% 20%,#1e2544 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;min-height:100vh}
-.app{max-width:1500px;margin:auto;padding:22px}.topbar,.panel,.metric,.navtab,.pill{border:1px solid var(--line);background:rgba(18,29,48,.84);backdrop-filter:blur(16px);border-radius:18px}.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;gap:16px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.brand img{width:42px;height:42px;object-fit:contain}.brand h1{font-size:19px;font-weight:800;margin:0}.sub{font-size:11px;color:var(--muted)}.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pill{padding:8px 12px;color:var(--text);font-size:12px}.pill.primary{background:#24528a;border-color:#3d78ba}.pill:disabled{opacity:.5}.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-right:6px}.status-dot.live{background:var(--green)}.status-dot.closed{background:var(--red)}.nav{display:flex;gap:8px;overflow:auto;margin:0 0 18px;padding-bottom:4px}.navtab{border-radius:999px;padding:9px 15px;white-space:nowrap;color:var(--muted);font-size:12px;cursor:pointer}.navtab.active{background:#244b7b;color:#fff;border-color:#477bb4}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}.metric{padding:15px}.metric .label{color:var(--muted);font-size:11px}.metric .value{font-size:22px;font-weight:750;margin-top:6px}.panel{padding:17px;margin-bottom:14px}.panel h2{font-size:14px;font-weight:750;margin:0 0 14px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.muted{color:var(--muted)}.small{font-size:11px}.table-wrap{overflow:auto}.table{color:var(--text);font-size:12px;min-width:760px}.table>:not(caption)>*>*{background:transparent;border-color:var(--line);padding:11px 9px}.table thead th{color:var(--muted);font-weight:600}.badge-soft{display:inline-block;padding:4px 8px;border-radius:999px;background:#203451;color:#b9d8ff;font-size:10px}.up{color:var(--green)}.down{color:var(--red)}.index-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.index-card{padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(23,36,58,.8)}.index-card strong{font-size:13px}.index-card .ltp{font-size:18px;font-weight:750;margin-top:7px}.form-control,.form-select{background:#0d1728;border:1px solid var(--line);color:var(--text);font-size:13px}.form-control:focus,.form-select:focus{background:#0d1728;color:var(--text);border-color:var(--blue);box-shadow:none}.form-control::placeholder{color:#71829d}.empty{padding:26px;text-align:center;color:var(--muted);font-size:12px}.hidden{display:none!important}.footer{color:var(--muted);font-size:10px;text-align:center;padding:12px}.tag-green{color:var(--green)}.tag-red{color:var(--red)}.alert-note{color:var(--amber);font-size:11px}.toast-area{position:fixed;right:16px;bottom:16px;z-index:99;display:grid;gap:8px}.toastx{background:#1d2c43;border:1px solid var(--line);padding:11px 14px;border-radius:12px;font-size:12px;max-width:340px;box-shadow:0 8px 28px #0006}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app{padding:12px}.topbar{align-items:flex-start}.brand h1{font-size:16px}}
-@media(max-width:520px){.topbar{flex-direction:column}.grid{gap:8px}.metric{padding:12px}.metric .value{font-size:18px}.panel{padding:13px}.index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style></head>
-<body><main class="app">
-<header class="topbar"><div class="brand"><img src="/assets/damru-logo.png" alt="Damru"><div><h1>Damru <span class="badge-soft">V2 · PAPER MODE</span></h1><div class="sub">Read-only Kite market intelligence workstation</div></div></div>
-<div class="top-actions"><span class="pill"><span id="sessionDot" class="status-dot"></span><span id="sessionLabel">Connecting…</span></span><button id="alertBtn" class="pill">🔔 Alerts OFF</button><a class="pill primary text-decoration-none" href="/ai">Open AI Assistant ↗</a><a class="pill text-decoration-none" href="/kite-login">Kite Login</a></div></header>
-<nav class="nav" id="nav"><button class="navtab active" data-page="overview">Overview</button><button class="navtab" data-page="opportunities">Opportunities</button><button class="navtab" data-page="paper">Paper Trading</button><button class="navtab" data-page="portfolio">Portfolio</button><button class="navtab" data-page="journal">Signal Journal</button></nav>
-<section id="overviewPage"><div class="grid"><div class="metric"><div class="label">Qualified opportunities</div><div id="mCount" class="value">—</div></div><div class="metric"><div class="label">High-confidence setups</div><div id="mHigh" class="value">—</div></div><div class="metric"><div class="label">Kite live quotes</div><div id="mQuotes" class="value">—</div></div><div class="metric"><div class="label">Open Kite position P&amp;L</div><div id="mPnl" class="value">₹0.00</div></div></div>
-<div class="panel"><div class="section-head"><h2>Market indices</h2><span id="updatedAt" class="small muted">Awaiting market data</span></div><div id="indices" class="index-grid"><div class="empty">Index data will appear after Kite login.</div></div></div>
-<div class="panel"><div class="section-head"><h2>Scanner controls</h2><div class="d-flex gap-2 flex-wrap"><select id="profile" class="form-select form-select-sm" style="width:auto"><option value="scalping">Scalping</option><option value="intraday" selected>Intraday</option><option value="swing">Swing</option><option value="positional">Positional</option></select><button id="scanBtn" class="pill primary">Run scan</button></div></div><div class="row g-2 align-items-end"><div class="col-md-4"><label class="small muted mb-1">Automatic scan interval (minutes)</label><select id="frequency" class="form-select"><option>1</option><option>3</option><option selected>5</option><option>10</option><option>15</option><option>30</option><option>60</option></select></div><div class="col-md-4"><button id="saveFrequency" class="pill">Save interval</button></div><div class="col-md-4 small muted" id="scanInfo">Manual scans use the selected strategy profile.</div></div><div id="scanStatus" class="small muted mt-3">Scanner idle.</div></div>
-<div class="panel"><div class="section-head"><h2>Top opportunities</h2><button class="pill" data-goto="opportunities">View all</button></div><div id="topOpps" class="empty">No opportunities yet. Authenticate Kite and run a scan.</div></div></section>
-<section id="opportunitiesPage" class="hidden"><div class="panel"><div class="section-head"><h2>AI-ranked opportunities</h2><span class="small muted">Stocks and supported indices · read-only signals</span></div><div class="table-wrap"><table class="table"><thead><tr><th>Symbol</th><th>Side</th><th>Confidence</th><th>Entry</th><th>Stop</th><th>Target 1</th><th>LTP</th><th>State</th><th>Profile</th></tr></thead><tbody id="oppsBody"><tr><td colspan="9" class="empty">No data</td></tr></tbody></table></div></div></section>
-<section id="paperPage" class="hidden"><div class="panel"><h2>Create paper trade</h2><form id="paperForm" class="row g-2"><div class="col-md-2 col-6"><label class="small muted">Symbol</label><input class="form-control" name="symbol" placeholder="RELIANCE" required></div><div class="col-md-2 col-6"><label class="small muted">Side</label><select class="form-select" name="side"><option>LONG</option><option>SHORT</option></select></div><div class="col-md-2 col-4"><label class="small muted">Entry</label><input class="form-control" name="entry" type="number" step="0.05" required></div><div class="col-md-2 col-4"><label class="small muted">Stop</label><input class="form-control" name="stop" type="number" step="0.05" required></div><div class="col-md-2 col-4"><label class="small muted">Target</label><input class="form-control" name="target" type="number" step="0.05" required></div><div class="col-md-1 col-4"><label class="small muted">Qty</label><input class="form-control" name="quantity" type="number" min="1" value="1" required></div><div class="col-md-1 col-8 d-flex align-items-end"><button class="pill primary w-100" type="submit">Add</button></div></form><div class="small muted mt-2">Simulated trades only. No order is sent to Zerodha.</div></div><div class="panel"><h2>Paper trade ledger</h2><div class="table-wrap"><table class="table"><thead><tr><th>Symbol</th><th>Side</th><th>Entry</th><th>SL / Target</th><th>Qty</th><th>LTP</th><th>P&amp;L</th><th>Status</th><th>Action</th></tr></thead><tbody id="paperBody"></tbody></table></div></div></section>
-<section id="portfolioPage" class="hidden"><div class="panel"><h2>Kite positions · read-only</h2><div class="small muted mb-3">Positions are fetched for monitoring only. Holdings/CNC are excluded and no broker order actions are available.</div><div class="table-wrap"><table class="table"><thead><tr><th>Instrument</th><th>Product</th><th>Side</th><th>Qty</th><th>Average</th><th>LTP</th><th>P&amp;L</th></tr></thead><tbody id="portfolioBody"></tbody></table></div></div></section>
-<section id="journalPage" class="hidden"><div class="panel"><div class="section-head"><h2>Signal journal</h2><button id="refreshJournal" class="pill">Refresh</button></div><div class="table-wrap"><table class="table"><thead><tr><th>Time</th><th>Symbol</th><th>Profile</th><th>Decision</th><th>Confidence</th><th>Reason</th></tr></thead><tbody id="journalBody"></tbody></table></div></div></section>
-<div class="footer">Damru V2 · Read-only Kite integration · Paper trading only · Market data may be delayed or unavailable outside exchange hours.</div></main><div id="toasts" class="toast-area"></div>
-<script>
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-let dashboard=null, lastSymbols=new Set(), pollTimer=null;
-const fmt=v=>v==null||v===""?"—":Number(v).toLocaleString("en-IN",{maximumFractionDigits:2});
-const money=v=>v==null?"—":"₹"+fmt(v);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function toast(msg,error=false){const n=document.createElement("div");n.className="toastx";n.textContent=msg;n.style.borderColor=error?"#fb7185":"#2dd4a0";$("#toasts").append(n);setTimeout(()=>n.remove(),4200)}
-function page(name){$$('[id$="Page"]').forEach(e=>e.classList.add("hidden"));$("#"+name+"Page").classList.remove("hidden");$$('.navtab').forEach(b=>b.classList.toggle("active",b.dataset.page===name));if(name==="paper")loadPaper();if(name==="journal")loadJournal()}
-$$('.navtab').forEach(b=>b.addEventListener("click",()=>page(b.dataset.page)));$$('[data-goto]').forEach(b=>b.addEventListener("click",()=>page(b.dataset.goto)));
-async function api(url,options={}){const r=await fetch(url,{cache:"no-store",...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.error||`HTTP ${r.status}`);return d}
-function renderIndices(items){if(!items?.length){$("#indices").innerHTML='<div class="empty">No index quotes. Check Kite login and market hours.</div>';return}$("#indices").innerHTML=items.map(x=>`<div class="index-card"><strong>${esc(x.name)}</strong><div class="ltp">${money(x.ltp)}</div><div class="small ${Number(x.pct_change)>=0?'up':'down'}">${Number(x.pct_change)>=0?'+':''}${fmt(x.pct_change)}%</div></div>`).join("")}
-function renderOpps(rows){const sorted=[...(rows||[])].sort((a,b)=>Number(b.confidence||0)-Number(a.confidence||0));const rowHtml=x=>`<tr><td><b>${esc(x.symbol)}</b><div class="small muted">${esc(x.type||'EQUITY')}</div></td><td class="${x.direction==='SHORT'?'down':'up'}">${esc(x.direction||'—')}</td><td><span class="badge-soft">${fmt(x.confidence)}%</span></td><td>${money(x.entry_num??x.entry)}</td><td>${money(x.sl_num??x.sl)}</td><td>${money(x.t1_num??x.t1)}</td><td>${money(x.ltp)}</td><td>${esc(x.zone_status||x.verdict||'—')}</td><td>${esc(x.profile||$("#profile").value)}</td></tr>`;
-$("#oppsBody").innerHTML=sorted.length?sorted.map(rowHtml).join(""):'<tr><td colspan="9" class="empty">No qualified opportunities. Run a scan or check Kite login.</td></tr>';
-$("#topOpps").innerHTML=sorted.length?`<div class="table-wrap"><table class="table"><thead><tr><th>Symbol</th><th>Side</th><th>Confidence</th><th>Entry</th><th>SL</th><th>T1</th><th>State</th></tr></thead><tbody>${sorted.slice(0,6).map(x=>`<tr><td><b>${esc(x.symbol)}</b></td><td>${esc(x.direction||'—')}</td><td>${fmt(x.confidence)}%</td><td>${money(x.entry_num??x.entry)}</td><td>${money(x.sl_num??x.sl)}</td><td>${money(x.t1_num??x.t1)}</td><td>${esc(x.zone_status||x.verdict||'—')}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">No opportunities currently. Run a scan during market hours.</div>';
-}
-async function showBrowserNotification(title,body){if(!('Notification'in window)||Notification.permission!=="granted")return;const options={body,icon:"/assets/damru-logo.png",badge:"/assets/damru-logo.png",tag:"damru-"+title.replace(/[^a-z0-9]/gi,"-")};try{if('serviceWorker'in navigator){const registration=await navigator.serviceWorker.ready;await registration.showNotification(title,options)}else{new Notification(title,options)}}catch(e){try{new Notification(title,options)}catch(_){toast("Browser could not display the notification. Check site notification settings.",true)}}}
-function maybeNotify(rows){const enabled=localStorage.getItem("damruAlerts")==="on";if(!enabled||!('Notification'in window)||Notification.permission!=="granted")return;const fresh=(rows||[]).filter(x=>x.is_fresh);const now=new Set(fresh.map(x=>x.symbol));for(const x of fresh){if(!lastSymbols.has(x.symbol)){showBrowserNotification(`Damru: ${x.symbol} setup`,`${x.direction||''} · Confidence ${x.confidence||'—'}% · Entry ${x.entry_num??x.entry??'—'}`)}}lastSymbols=now}
-function renderPortfolio(rows){$("#portfolioBody").innerHTML=rows?.length?rows.map(p=>`<tr><td><b>${esc(p.tradingsymbol||p.symbol)}</b></td><td>${esc(p.product||'—')}</td><td>${esc(p.side||'—')}</td><td>${fmt(Math.abs(p.quantity||0))}</td><td>${money(p.average_price)}</td><td>${money(p.last_price)}</td><td class="${Number(p.pnl)>=0?'up':'down'}">${money(p.pnl)}</td></tr>`).join(""):'<tr><td colspan="7" class="empty">No open intraday Kite positions.</td></tr>'}
-async function refresh(){try{const d=await api("/api/dashboard-data");dashboard=d;$("#sessionLabel").textContent=d.session_label||"Unknown";$("#sessionDot").className="status-dot "+((d.session_label||"").includes("Live")?"live":(d.session_label||"").includes("Closed")?"closed":"");$("#mCount").textContent=d.count??0;$("#mHigh").textContent=d.high_count??0;$("#mQuotes").textContent=d.kite_live_quotes?"Connected":"Unavailable";$("#mPnl").textContent=money(d.open_pnl_total||0);$("#updatedAt").textContent=`Updated ${d.updated_at||'—'} · ${d.date||''}`;$("#scanInfo").textContent=`Last scan: ${d.last_scan_completed_at||'not recorded'} · Fresh: ${d.fresh_count||0}`;renderIndices(d.indices);renderOpps(d.watchlist||[]);renderPortfolio(d.open_positions||[]);maybeNotify(d.watchlist||[]);if(d.watchlist?.length){const prices={};d.watchlist.forEach(x=>{if(x.ltp)prices[x.symbol]=x.ltp});api("/api/paper-trades/mark",{method:"POST",body:JSON.stringify({prices})}).catch(()=>{})}}catch(e){toast("Dashboard refresh failed: "+e.message,true)}}
-$("#scanBtn").addEventListener("click",async()=>{const b=$("#scanBtn");b.disabled=true;b.textContent="Scanning…";$("#scanStatus").textContent="Scan running. This can take a little while.";try{const p=$("#profile").value;const r=await api(`/run-cycle?force=true&profile=${encodeURIComponent(p)}&action=scan`);$("#scanStatus").textContent=`${r.status||'Completed'} · ${r.reason||r.message||'Refresh to see latest results.'}`;toast("Scan completed");await refresh()}catch(e){$("#scanStatus").textContent=e.message;toast(e.message,true)}finally{b.disabled=false;b.textContent="Run scan"}});
-$("#saveFrequency").addEventListener("click",async()=>{try{const d=await api("/api/scan-frequency",{method:"POST",body:JSON.stringify({minutes:Number($("#frequency").value)})});toast(`Scan interval saved: ${d.scan_interval_minutes} min`)}catch(e){toast(e.message,true)}});
-$("#alertBtn").addEventListener("click",async()=>{if(!('Notification'in window)){toast("This browser does not support notifications.",true);return}if(localStorage.getItem("damruAlerts")==="on"){localStorage.setItem("damruAlerts","off");updateAlertButton();toast("Browser alerts disabled.");return}let permission=Notification.permission;if(permission==="default")permission=await Notification.requestPermission();if(permission==="granted"){localStorage.setItem("damruAlerts","on");updateAlertButton();toast("Browser alerts enabled.");showBrowserNotification("Damru alerts enabled","You will be notified when fresh opportunities appear.")}else{localStorage.setItem("damruAlerts","off");updateAlertButton();toast(permission==="denied"?"Notifications are blocked in browser settings. Enable them for this site.":"Notification permission was not granted.",true)}});
-function updateAlertButton(){const on=localStorage.getItem("damruAlerts")==="on"&&('Notification'in window)&&Notification.permission==="granted";$("#alertBtn").textContent=on?"🔔 Alerts ON":"🔔 Alerts OFF";if(!on)localStorage.setItem("damruAlerts","off")}
-async function loadPaper(){try{const d=await api("/api/paper-trades");const rows=d.trades||[];$("#paperBody").innerHTML=rows.length?rows.slice().reverse().map(t=>`<tr><td><b>${esc(t.symbol)}</b></td><td>${esc(t.side)}</td><td>${money(t.entry)}</td><td>${money(t.stop)} / ${money(t.target)}</td><td>${fmt(t.quantity)}</td><td>${money(t.ltp)}</td><td class="${Number(t.unrealized_pnl??t.pnl)>=0?'up':'down'}">${money(t.unrealized_pnl??t.pnl)}</td><td>${esc(t.status)}</td><td>${t.status==='OPEN'?`<button class="pill close-paper" data-id="${esc(t.id)}">Close</button>`:'—'}</td></tr>`).join(""):'<tr><td colspan="9" class="empty">No paper trades yet.</td></tr>'}catch(e){toast(e.message,true)}}
-$("#paperBody").addEventListener("click",async e=>{const b=e.target.closest(".close-paper");if(!b)return;const exit=prompt("Enter simulated exit price:");if(exit===null)return;try{await api(`/api/paper-trades/${encodeURIComponent(b.dataset.id)}/close`,{method:"POST",body:JSON.stringify({exit:Number(exit),notes:"Closed from Damru dashboard"})});toast("Paper trade closed");loadPaper()}catch(err){toast(err.message,true)}});
-$("#paperForm").addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.target);const payload=Object.fromEntries(f.entries());for(const k of ["entry","stop","target","quantity"])payload[k]=Number(payload[k]);try{await api("/api/paper-trades",{method:"POST",body:JSON.stringify(payload)});e.target.reset();toast("Paper trade created");loadPaper()}catch(err){toast(err.message,true)}});
-async function loadJournal(){try{const d=await api("/api/signal-journal?limit=100");const rows=d.records||[];$("#journalBody").innerHTML=rows.length?rows.slice().reverse().map(r=>`<tr><td>${esc(r.timestamp||r.created_at||r.confirmed_at||'—')}</td><td><b>${esc(r.symbol||'—')}</b></td><td>${esc(r.profile||'—')}</td><td>${esc(r.verdict||r.decision||'—')}</td><td>${fmt(r.confidence||r.confidence_score)}%</td><td>${esc(r.reasoning_summary||r.reason||'—')}</td></tr>`).join(""):'<tr><td colspan="6" class="empty">No journal entries yet.</td></tr>'}catch(e){toast(e.message,true)}}
-$("#refreshJournal").addEventListener("click",loadJournal);
-updateAlertButton();refresh();pollTimer=setInterval(refresh,20000);if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
-</script></body></html>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6fb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Damru — AI-assisted trading workstation and paper-trading workspace.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <title>Damru — Trading Workstation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --font-ui: "SF Pro Display", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --ink: #16181d;
+      --muted: rgba(22, 24, 29, 0.62);
+      --subtle: rgba(22, 24, 29, 0.48);
+      --glass-bg: rgba(255, 255, 255, 0.54);
+      --glass-sub: rgba(255, 255, 255, 0.44);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --glass-divider: rgba(15, 23, 42, 0.08);
+      --kite-orange: #ff5722;
+      --kite-orange-deep: #e64a19;
+      --kite-blue: #387ed1;
+      --emerald: #10b981;
+      --rose: #ef4444;
+      --amber: #f59e0b;
+      --violet: #7c5cff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(196, 181, 253, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(147, 197, 253, 0.26) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(253, 186, 116, 0.16) 0%, transparent 48%),
+        #f3f5fa !important;
+      background-attachment: fixed !important;
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: -0.005em;
+    }
+
+    /* Reference-Inspired Transparent Frosted Glass */
+    .lg-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(26px) saturate(165%);
+      -webkit-backdrop-filter: blur(26px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      box-shadow:
+        0 14px 36px -14px rgba(15, 23, 42, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .lg-subcard {
+      background: var(--glass-sub);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 16px;
+      color: var(--ink);
+      box-shadow:
+        0 8px 20px -10px rgba(15, 23, 42, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.78);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .lg-subcard:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 12px 24px -10px rgba(15, 23, 42, 0.14),
+        0 0 0 1px rgba(56, 126, 209, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    /* Glass Pill Buttons */
+    .lg-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 13px;
+      box-shadow:
+        0 6px 14px -6px rgba(15, 23, 42, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .lg-pill:hover { transform: translateY(-1px); }
+    .lg-pill.active-blue {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.38);
+      background: linear-gradient(145deg, #638eff 0%, #387ed1 60%, #2563b8 100%);
+      box-shadow: 0 8px 18px -6px rgba(56, 126, 209, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+    .lg-pill.tint-high:not(.active-blue) {
+      color: #047857;
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.32);
+    }
+    .lg-pill.tint-mid:not(.active-blue) {
+      color: #b45309;
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.32);
+    }
+
+    /* Trade CTA */
+    .lg-trade-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 0 14px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: linear-gradient(145deg, #ff7a4d 0%, #ff5722 58%, #e64a19 100%);
+      box-shadow: 0 8px 18px -6px rgba(255, 87, 34, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .lg-trade-btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .lg-trade-btn:disabled {
+      color: #8b95a9;
+      background: rgba(226, 232, 240, 0.7);
+      border-color: rgba(15, 23, 42, 0.08);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* Distinct White Paper Trading Button on Opportunity Cards */
+    .lg-paper-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 13px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: #ffffff !important;
+      color: #16181d !important;
+      font-size: 11.5px;
+      font-weight: 600;
+      box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.18), inset 0 1px 0 #ffffff;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .lg-paper-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 18px -6px rgba(15, 23, 42, 0.24);
+    }
+    .lg-paper-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    /* Fresh / All Stream Segmented Toggle */
+    .stream-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+    .damru-dark .stream-tabs {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .stream-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .stream-tab.active {
+      background: linear-gradient(145deg, #638eff 0%, #387ed1 60%, #2563b8 100%);
+      color: #ffffff !important;
+      box-shadow: 0 4px 12px -4px rgba(56, 126, 209, 0.55);
+    }
+
+    /* Live Price Ticker Movement Badge */
+    .live-ticker-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.05);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+    }
+    .damru-dark .live-ticker-bar {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    .tick-up { color: #10b981 !important; }
+    .tick-down { color: #ef4444 !important; }
+    .tick-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+    }
+
+    /* Stats Panel Bottom-Right Timestamp */
+    .stats-panel-foot {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 6px;
+      padding: 0 4px;
+    }
+
+    /* Topbar: 3-Column Grid with Centered Modern Pulse */
+    .topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      padding: 8px 14px;
+    }
+    .topbar-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+    .topbar-left { justify-self: start; display: flex; align-items: center; gap: 8px; }
+    .topbar-center { justify-self: center; }
+    .topbar-right { justify-self: end; display: flex; align-items: center; gap: 7px; }
+
+    /* Modern Dynamic Radar Pulse Badge */
+    .regime-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px 5px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow:
+        0 6px 18px -6px rgba(15, 23, 42, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .regime-orb {
+      position: relative;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .regime-orb::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      animation: radarRipple 2.2s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+    }
+    .regime-pill.bullish {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(52, 211, 153, 0.08));
+      border-color: rgba(16, 185, 129, 0.34);
+      color: #047857;
+    }
+    .regime-pill.bullish .regime-orb {
+      background: linear-gradient(145deg, #34d399, #059669);
+      color: #fff;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.55);
+    }
+    .regime-pill.bullish .regime-orb::before {
+      border: 1.5px solid rgba(16, 185, 129, 0.65);
+    }
+    .regime-pill.bearish {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.18), rgba(251, 113, 133, 0.08));
+      border-color: rgba(244, 63, 94, 0.34);
+      color: #be123c;
+    }
+    .regime-pill.bearish .regime-orb {
+      background: linear-gradient(145deg, #fb7185, #e11d48);
+      color: #fff;
+      box-shadow: 0 0 12px rgba(244, 63, 94, 0.55);
+    }
+    .regime-pill.bearish .regime-orb::before {
+      border: 1.5px solid rgba(244, 63, 94, 0.65);
+    }
+    .regime-pill.neutral {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(129, 140, 248, 0.08));
+      border-color: rgba(99, 102, 241, 0.30);
+      color: #4338ca;
+    }
+    .regime-pill.neutral .regime-orb {
+      background: linear-gradient(145deg, #818cf8, #4f46e5);
+      color: #fff;
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.5);
+    }
+    .regime-pill.neutral .regime-orb::before {
+      border: 1.5px solid rgba(99, 102, 241, 0.6);
+    }
+    .regime-pct {
+      font-size: 10.5px;
+      font-weight: 600;
+      opacity: 0.85;
+      padding-left: 5px;
+      border-left: 1px solid currentColor;
+    }
+    @keyframes radarRipple {
+      0% { transform: scale(1); opacity: 0.85; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    /* Hidden Scrollbar for Navigation Tabs */
+    .nav-tabs-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-width: 100%;
+      padding: 2px 10px 2px 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-mask-image: linear-gradient(to right, black 92%, transparent 100%);
+      mask-image: linear-gradient(to right, black 92%, transparent 100%);
+    }
+    .nav-tabs-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Compact Metrics Strip */
+    .metrics-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-top: 8px;
+      padding: 0 2px;
+    }
+    .setups-wide-bar {
+      flex: 1 1 220px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+    .tier-chip-peak {
+      color: #047857;
+      font-weight: 600;
+    }
+    .tier-chip-base {
+      color: #b45309;
+      font-weight: 600;
+    }
+    .updated-inline {
+      font-size: 10px;
+      color: var(--subtle);
+      white-space: nowrap;
+    }
+
+    /* Collapsible Search & Icons */
+    .icon-glass-btn {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(14px);
+      color: var(--ink);
+      box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.12), inset 0 1px 0 #fff;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .icon-glass-btn:hover { transform: translateY(-1px); }
+
+    .lg-search {
+      width: 100%;
+      height: 36px;
+      padding: 0 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(16px);
+      color: var(--ink);
+      font-size: 13px;
+      outline: none;
+    }
+    .lg-search:focus {
+      box-shadow: 0 8px 20px -8px rgba(56, 126, 209, 0.28), 0 0 0 2px rgba(56, 126, 209, 0.25);
+    }
+
+    .logo-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+    .logo-btn:hover { transform: scale(1.07); }
+    .graphic-logo {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.18));
+    }
+
+    .session-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2); display: inline-block; }
+    .session-dot.open { background: var(--emerald); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22); }
+    .session-dot.closed { background: var(--rose); box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2); }
+
+    /* Compact Settings Popover & Smaller S / Light / ₹ Buttons */
+    .vault-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: min(256px, calc(100vw - 24px));
+      max-height: min(80dvh, 620px);
+      overflow-y: auto;
+      padding: 12px;
+      z-index: 80;
+    }
+    .scan-box-btn {
+      position: relative;
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 10px;
+      background: linear-gradient(145deg, #ff7a4d, #ff5722 55%, #e64a19);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 14px -4px rgba(255, 87, 34, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .scan-box-btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .scan-box-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .funds-box-btn {
+      position: relative;
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 10px;
+      background: linear-gradient(145deg, #334155, #1e293b 65%, #0f172a);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .funds-box-btn:hover { transform: translateY(-1px); }
+    .funds-box-btn.active {
+      background: linear-gradient(145deg, #638eff, #387ed1);
+    }
+
+    .live-dot-btn {
+      position: relative;
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(16, 185, 129, 0.14);
+      box-shadow: 0 6px 12px -4px rgba(16, 185, 129, 0.3), inset 0 1px 1px #fff;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .live-dot-btn .light {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22), 0 0 8px rgba(16, 185, 129, 0.6);
+    }
+    .live-dot-btn.paused {
+      background: rgba(226, 232, 240, 0.75);
+      box-shadow: none;
+    }
+    .live-dot-btn.paused .light { background: #94a3b8; box-shadow: none; }
+
+    .hover-tip::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(20, 23, 31, 0.92);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+      z-index: 90;
+    }
+    .hover-tip:hover::after, .hover-tip:focus-visible::after { opacity: 1; visibility: visible; }
+
+    /* Signal Cards */
+    .signal-card {
+      position: relative;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-left-width: 4px;
+      padding: 10px 13px;
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .signal-card:hover { transform: translateY(-2px); }
+
+    .signal-card.dir-long {
+      border-left-color: #10b981;
+      background: linear-gradient(105deg, rgba(16, 185, 129, 0.15) 0%, rgba(255, 255, 255, 0.56) 55%, rgba(255, 255, 255, 0.68) 100%);
+      box-shadow: 0 10px 24px -12px rgba(16, 185, 129, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    .signal-card.dir-short {
+      border-left-color: #ef4444;
+      background: linear-gradient(105deg, rgba(239, 68, 68, 0.13) 0%, rgba(255, 255, 255, 0.56) 55%, rgba(255, 255, 255, 0.68) 100%);
+      box-shadow: 0 10px 24px -12px rgba(239, 68, 68, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .level-box {
+      padding: 5px 7px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      min-width: 0;
+    }
+    .level-box span { display: block; font-size: 8px; font-weight: 600; color: var(--subtle); text-transform: uppercase; }
+    .level-box b { display: block; font-size: 10.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .prob-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 52px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+    }
+    .prob-badge.high {
+      color: #fff;
+      background: linear-gradient(145deg, #2dd4bf, #10b981 55%, #059669);
+      box-shadow: 0 6px 14px -5px rgba(16, 185, 129, 0.5);
+    }
+    .prob-badge.mid {
+      color: #5c3a00;
+      background: linear-gradient(145deg, #fef08a, #f59e0b);
+      box-shadow: 0 6px 14px -5px rgba(245, 158, 11, 0.42);
+    }
+
+    .dir-tag { padding: 2px 8px; border-radius: 999px; font-size: 9px; font-weight: 600; letter-spacing: 0.04em; }
+    .dir-tag.long { color: #047857; background: rgba(16, 185, 129, 0.15); }
+    .dir-tag.short { color: #be123c; background: rgba(239, 68, 68, 0.15); }
+
+    .zone-tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 9px; font-weight: 600; }
+    .zone-tag.near { color: #c2410c; background: rgba(255, 87, 34, 0.14); }
+    .zone-tag.profit { color: #047857; background: rgba(16, 185, 129, 0.15); }
+    .zone-tag.sl { color: #be123c; background: rgba(239, 68, 68, 0.15); }
+    .zone-tag.wait { color: var(--muted); background: rgba(255, 255, 255, 0.65); }
+
+    .funds-vault {
+      padding: 12px;
+      border-radius: 14px;
+      color: #fff;
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%);
+      box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .chart-frame {
+      position: relative;
+      height: 410px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .chart-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.88);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      z-index: 5;
+    }
+
+    .lg-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1050;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: rgba(15, 23, 42, 0.30);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .toast-stack {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 1100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: min(340px, calc(100vw - 24px));
+      pointer-events: none;
+    }
+
+    @media (max-width: 767px) {
+      .topbar { position: relative; top: 0; }
+      .chart-frame { height: 330px; }
+    }
+
+    .workspace-tab {
+      flex: 0 0 auto;
+      border: 1px solid rgba(100, 112, 135, 0.16);
+      border-radius: 999px;
+      padding: 5px 12px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(14px);
+      font-size: 11px;
+      font-weight: 500;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .workspace-tab:hover { transform: translateY(-1px); border-color: rgba(124, 92, 255, 0.55); }
+    .workspace-tab.active {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.35);
+      background: linear-gradient(135deg, rgba(116, 84, 220, 0.85), rgba(56, 126, 209, 0.82));
+      box-shadow: 0 6px 14px -4px rgba(75, 48, 155, 0.35);
+    }
+    .workspace-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(26px) saturate(165%);
+      -webkit-backdrop-filter: blur(26px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 14px;
+    }
+
+    .freq-pill {
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--ink);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      line-height: 1.3;
+      cursor: pointer;
+    }
+    .freq-pill.active {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.4);
+      background: linear-gradient(145deg, #638eff 0%, #387ed1 60%, #2563b8 100%);
+    }
+
+    .kpi-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+    }
+
+    /* Dark Mode Glass + Accessibility Parity */
+    body.damru-dark-body {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(180, 120, 82, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(99, 102, 241, 0.18) 0%, transparent 48%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.14) 0%, transparent 50%),
+        #111216 !important;
+      background-attachment: fixed !important;
+      color: #f5f4f2;
+    }
+    .damru-dark {
+      color: #f5f4f2;
+      min-height: 100vh;
+      --ink: #f5f4f2;
+      --muted: rgba(245, 244, 242, 0.68);
+      --subtle: rgba(245, 244, 242, 0.52);
+    }
+    .damru-dark .lg-panel, .damru-dark .vault-popover, .damru-dark .workspace-panel {
+      background: rgba(34, 32, 30, 0.54) !important;
+      color: #f5f4f2 !important;
+      border: 1px solid rgba(255, 255, 255, 0.20) !important;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+    }
+    .damru-dark .lg-subcard, .damru-dark button.lg-subcard {
+      background: rgba(46, 43, 40, 0.48) !important;
+      color: #f8f7f5 !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+    }
+    .damru-dark .signal-card.dir-long {
+      border-color: rgba(16, 185, 129, 0.28) !important;
+      border-left-color: #10b981 !important;
+      background: linear-gradient(105deg, rgba(16, 185, 129, 0.16) 0%, rgba(34, 32, 30, 0.56) 55%, rgba(28, 27, 26, 0.62) 100%) !important;
+      box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+    }
+    .damru-dark .signal-card.dir-short {
+      border-color: rgba(239, 68, 68, 0.28) !important;
+      border-left-color: #ef4444 !important;
+      background: linear-gradient(105deg, rgba(239, 68, 68, 0.16) 0%, rgba(34, 32, 30, 0.56) 55%, rgba(28, 27, 26, 0.62) 100%) !important;
+      box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+    }
+    .damru-dark .level-box {
+      background: rgba(20, 20, 22, 0.52) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+    }
+    .damru-dark .level-box b { color: #f8f7f5 !important; }
+    .damru-dark .level-box span { color: rgba(248, 247, 245, 0.58) !important; }
+    .damru-dark .zone-tag.wait { background: rgba(255, 255, 255, 0.10) !important; color: #e2e8f0 !important; }
+    .damru-dark .bg-white { background-color: rgba(34, 32, 30, 0.72) !important; color: #f5f4f2 !important; border-color: rgba(255, 255, 255, 0.16) !important; }
+
+    /* Dark Mode Pills, Peak/Base Tints & Form Inputs */
+    .damru-dark .lg-pill:not(.active-blue):not(.tint-high):not(.tint-mid),
+    .damru-dark .icon-glass-btn,
+    .damru-dark .form-control,
+    .damru-dark .form-select,
+    .damru-dark .lg-search,
+    .damru-dark .freq-pill:not(.active),
+    .damru-dark .workspace-tab:not(.active) {
+      background: rgba(255, 255, 255, 0.09) !important;
+      color: #f5f4f2 !important;
+      border-color: rgba(255, 255, 255, 0.20) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+    }
+    .damru-dark .lg-pill.tint-high:not(.active-blue) {
+      background: rgba(16, 185, 129, 0.22) !important;
+      border-color: rgba(52, 211, 153, 0.45) !important;
+      color: #6ee7b7 !important;
+      box-shadow: 0 4px 12px -4px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(110, 231, 183, 0.2) !important;
+    }
+    .damru-dark .lg-pill.tint-mid:not(.active-blue) {
+      background: rgba(245, 158, 11, 0.22) !important;
+      border-color: rgba(251, 191, 36, 0.45) !important;
+      color: #fcd34d !important;
+      box-shadow: 0 4px 12px -4px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(252, 211, 77, 0.2) !important;
+    }
+    .damru-dark .tier-chip-peak { color: #6ee7b7 !important; }
+    .damru-dark .tier-chip-base { color: #fcd34d !important; }
+    .damru-dark .form-control::placeholder,
+    .damru-dark .lg-search::placeholder,
+    .damru-dark input::placeholder,
+    .damru-dark textarea::placeholder {
+      color: rgba(245, 244, 242, 0.56) !important;
+      opacity: 1 !important;
+    }
+    .damru-dark .form-select option {
+      background: #1c1d24;
+      color: #f5f4f2;
+    }
+    .damru-dark .kpi-chip, .damru-dark .setups-wide-bar {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+      color: #f5f4f2 !important;
+    }
+    .damru-dark .regime-pill.bullish {
+      color: #6ee7b7;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(16, 185, 129, 0.10));
+      border-color: rgba(52, 211, 153, 0.38);
+    }
+    .damru-dark .regime-pill.bearish {
+      color: #fda4af;
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.22), rgba(244, 63, 94, 0.10));
+      border-color: rgba(251, 113, 133, 0.38);
+    }
+    .damru-dark .regime-pill.neutral {
+      color: #c7d2fe;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(99, 102, 241, 0.10));
+      border-color: rgba(129, 140, 248, 0.38);
+    }
+    .damru-dark .chart-frame { background: rgba(15, 23, 42, 0.72); border-color: rgba(255, 255, 255, 0.14); }
+    .damru-dark .chart-overlay { background: rgba(15, 23, 42, 0.85); color: #cbd5e1; }
+    .damru-dark .text-dark,
+    .damru-dark .fw-semibold,
+    .damru-dark .fw-bold,
+    .damru-dark .fw-bolder,
+    .damru-dark h1, .damru-dark h2, .damru-dark h3 {
+      color: #f8f7f5 !important;
+    }
+    .damru-dark .text-success { color: #34d399 !important; }
+    .damru-dark .text-danger { color: #fb7185 !important; }
+    .damru-dark .text-primary { color: #7cb3ff !important; }
+    .damru-dark .text-muted { color: rgba(248, 247, 245, 0.64) !important; }
+    .damru-dark .btn-close { filter: invert(1) grayscale(100%) brightness(200%); }
+    .damru-dark .border-top, .damru-dark .border-bottom, .damru-dark .table { border-color: rgba(255, 255, 255, 0.14) !important; color: #f5f4f2 !important; }
+    .damru-dark .table > :not(caption) > * > * { background-color: transparent !important; color: #f5f4f2 !important; border-bottom-color: rgba(255, 255, 255, 0.12) !important; }
+
+    .session-label-text { font-size: 10px; font-weight: 650; color: var(--muted); white-space: nowrap; }
+    .mode-safety-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mode-safety-card { border-radius: 16px; padding: 11px 13px; border: 1px solid var(--line); background: rgba(255,255,255,.58); }
+    .mode-safety-card.live { border-color: rgba(239,68,68,.25); background: rgba(254,242,242,.72); }
+    .mode-safety-card.paper { border-color: rgba(16,185,129,.24); background: rgba(236,253,245,.72); }
+    .damru-dark .mode-safety-card { background: rgba(15,23,42,.45); }
+    .mode-kicker { font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .mode-copy { font-size: 10.5px; color: var(--muted); line-height: 1.35; }
+    .execution-lock { border: 1px solid rgba(239,68,68,.24); background: rgba(254,242,242,.85); border-radius: 14px; padding: 10px 12px; font-size: 11px; }
+    .damru-dark .execution-lock { background: rgba(127,29,29,.18); }
+    .journal-table { min-width: 760px; font-size: 10.5px; }
+    .journal-table th { color: var(--muted); font-size: 9px; letter-spacing: .05em; text-transform: uppercase; }
+    .replay-note { border-left: 3px solid #8b5cf6; background: rgba(139,92,246,.07); border-radius: 10px; padding: 10px 12px; font-size: 11px; }
+    @media (max-width: 700px) { .mode-safety-grid { grid-template-columns: 1fr; } .session-label-text { display: none; } }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js" crossorigin></script>
+  <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
+  <script src="https://kite.trade/publisher.js?v=3"></script>
+  <script>
+    const KITE_API_KEY = __KITE_API_KEY__;
+    const html = htm.bind(React.createElement);
+    const { useState, useEffect, useRef, useMemo, useCallback } = React;
+
+    const LOGO_DATA_URI = "/assets/damru-logo.png";
+
+    const finite = (v, fb = 0) => { const n = Number(v); return Number.isFinite(n) ? n : fb; };
+    const posNum = (v, fb) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : fb; };
+    const money = (v, dec = 2) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", minimumFractionDigits: dec, maximumFractionDigits: dec }).format(finite(v));
+    const numFmt = (v, dec = 2) => new Intl.NumberFormat("en-IN", { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(finite(v));
+    const parseMoney = (v) => typeof v === "number" ? v : finite(String(v ?? "").replace(/[^0-9.-]/g, ""), 0);
+    const fmtLevel = (v) => (typeof v === "string" && v.trim()) ? v : money(v);
+    const normName = (v) => String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+
+    function tvSymbolFor(value) {
+      const raw = String(value || "NIFTY 50").trim().toUpperCase();
+      const map = {
+        "NIFTY 50": "NSE:NIFTY", "NIFTY": "NSE:NIFTY", "SENSEX": "BSE:SENSEX",
+        "BANK NIFTY": "NSE:BANKNIFTY", "BANKNIFTY": "NSE:BANKNIFTY",
+        "FINNIFTY": "NSE:CNXFINANCE", "GIFT NIFTY": "NSEIX:NIFTY",
+        "NIFTY FIN SERVICE": "NSE:CNXFINANCE"
+      };
+      if (raw.includes(":")) return raw.replace(/\s+/g, "");
+      return map[raw] || `NSE:${raw.replace(/[^A-Z0-9&-]/g, "")}`;
+    }
+
+    function kiteChartLinksFor(symbol, meta) {
+      const raw = String(symbol || "NIFTY 50").trim().toUpperCase();
+      const idxMap = {
+        "NIFTY 50": { exchange: "NSE", tradingsymbol: "NIFTY 50", token: 256265 },
+        "NIFTY": { exchange: "NSE", tradingsymbol: "NIFTY 50", token: 256265 },
+        "BANK NIFTY": { exchange: "NSE", tradingsymbol: "NIFTY BANK", token: 260105 },
+        "BANKNIFTY": { exchange: "NSE", tradingsymbol: "NIFTY BANK", token: 260105 },
+        "FINNIFTY": { exchange: "NSE", tradingsymbol: "NIFTY FIN SERVICE", token: 257801 },
+        "NIFTY FIN SERVICE": { exchange: "NSE", tradingsymbol: "NIFTY FIN SERVICE", token: 257801 },
+        "SENSEX": { exchange: "BSE", tradingsymbol: "SENSEX", token: 265 }
+      };
+      const known = idxMap[raw] || null;
+      const exchange = (meta && meta.exchange) || (known && known.exchange) || (raw.includes(":") ? raw.split(":")[0] : "NSE");
+      const kSym = (meta && meta.kite_tradingsymbol) || (known && known.tradingsymbol) || (raw.includes(":") ? raw.split(":")[1] : raw);
+      const token = (meta && meta.instrument_token) || (known && known.token) || null;
+      const pathTail = token
+        ? `𝑒𝑛𝑐𝑜𝑑𝑒𝑈𝑅𝐼𝐶𝑜𝑚𝑝𝑜𝑛𝑒𝑛𝑡(𝑒𝑥𝑐ℎ𝑎𝑛𝑔𝑒)/{encodeURIComponent(kSym)}/${encodeURIComponent(token)}`
+        : `𝑒𝑛𝑐𝑜𝑑𝑒𝑈𝑅𝐼𝐶𝑜𝑚𝑝𝑜𝑛𝑒𝑛𝑡(𝑒𝑥𝑐ℎ𝑎𝑛𝑔𝑒)/{encodeURIComponent(kSym)}`;
+
+      const webUrl = `https://kite.zerodha.com/chart/ext/tvc/${pathTail}`;
+      const ua = typeof navigator !== "undefined" ? (navigator.userAgent || "") : "";
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(ua) || (typeof navigator !== "undefined" && navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      return { href: webUrl, webUrl, isMobile };
+    }
+
+    function openInKiteApp(e, symbol, meta) {
+      const { webUrl, isMobile } = kiteChartLinksFor(symbol, meta);
+      if (isMobile) {
+        // Direct HTTPS navigation: hands off to Kite app if supported, otherwise opens Kite Web chart directly (never Play Store)
+        return;
+      }
+      if (e && e.preventDefault) e.preventDefault();
+      window.open(webUrl, "_blank", "noopener,noreferrer");
+    }
+
+    function zoneTone(v) {
+      const z = String(v || "").toUpperCase();
+      if (z.includes("NEAR")) return "near";
+      if (z.includes("PROFIT") || z.includes("T1") || z.includes("T2")) return "profit";
+      if (z.includes("SL")) return "sl";
+      return "wait";
+    }
+
+    function playAlertChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const master = ctx.createGain();
+        master.gain.value = 0.42;
+        master.connect(ctx.destination);
+        const now = ctx.currentTime;
+        [{f:196, t:0, d:.18}, {f:294, t:.13, d:.20}, {f:220, t:.29, d:.27}].forEach(({f,t,d}) => {
+          const osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(f, now+t);
+          osc.frequency.exponentialRampToValueAtTime(f*.72, now+t+d);
+          filter.type = "lowpass"; filter.frequency.value = 900;
+          gain.gain.setValueAtTime(.0001, now+t);
+          gain.gain.exponentialRampToValueAtTime(.8, now+t+.008);
+          gain.gain.exponentialRampToValueAtTime(.0001, now+t+d);
+          osc.connect(filter); filter.connect(gain); gain.connect(master);
+          osc.start(now+t); osc.stop(now+t+d+.02);
+        });
+        setTimeout(() => ctx.close(), 800);
+      } catch {}
+    }
+
+    let swRegistration = null;
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").then(reg => {
+        swRegistration = reg;
+      }).catch(() => {});
+    }
+
+    async function showBrowserNotification(title, options = {}) {
+      if (!("Notification" in window) || Notification.permission !== "granted") return false;
+      const opts = {
+        icon: LOGO_DATA_URI,
+        vibrate: [200, 100, 200],
+        ...options
+      };
+      if ("serviceWorker" in navigator) {
+        try {
+          const reg = swRegistration || (await navigator.serviceWorker.ready);
+          if (reg && reg.showNotification) {
+            await reg.showNotification(title, opts);
+            return true;
+          }
+        } catch {
+          try {
+            const reg = swRegistration || (await navigator.serviceWorker.ready);
+            const { icon, ...noIconOpts } = opts;
+            await reg.showNotification(title, noIconOpts);
+            return true;
+          } catch {}
+        }
+      }
+      try {
+        const n = new Notification(title, opts);
+        n.onclick = () => { window.focus(); n.close(); };
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function RegimeIcon({ tone }) {
+      if (tone === "bullish") {
+        return html`
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+            <polyline points="16 7 22 7 22 13" />
+          </svg>
+        `;
+      }
+      if (tone === "bearish") {
+        return html`
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="22 17 13.5 8.5 8.5 13.5 2 7" />
+            <polyline points="16 17 22 17 22 11" />
+          </svg>
+        `;
+      }
+      return html`
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <polyline points="2 12 6 12 9 6 15 18 18 12 22 12" />
+        </svg>
+      `;
+    }
+
+    function KiteChart({ symbol, tf, activeSignal, onInstrumentMeta }) {
+      const containerRef = useRef(null);
+      const chartRef = useRef(null);
+      const seriesRef = useRef(null);
+      const [status, setStatus] = useState("Loading NSE candles…");
+
+      useEffect(() => {
+        const el = containerRef.current;
+        if (!el || typeof window.LightweightCharts === "undefined") return;
+
+        const chart = window.LightweightCharts.createChart(el, {
+          width: el.clientWidth,
+          height: el.clientHeight,
+          layout: { background: { color: "transparent" }, textColor: "#64748b" },
+          grid: { vertLines: { color: "rgba(148,163,184,0.12)" }, horzLines: { color: "rgba(148,163,184,0.12)" } },
+          rightPriceScale: { borderColor: "rgba(148,163,184,0.2)" },
+          timeScale: { borderColor: "rgba(148,163,184,0.2)", timeVisible: true, secondsVisible: false },
+          crosshair: { mode: 1 }
+        });
+        const series = chart.addCandlestickSeries({
+          upColor: "#10b981",
+          downColor: "#ef4444",
+          borderVisible: false,
+          wickUpColor: "#10b981",
+          wickDownColor: "#ef4444"
+        });
+        chartRef.current = chart;
+        seriesRef.current = series;
+
+        const ro = new ResizeObserver(() => {
+          if (el && chartRef.current) {
+            chartRef.current.applyOptions({ width: el.clientWidth, height: el.clientHeight });
+          }
+        });
+        ro.observe(el);
+
+        return () => {
+          ro.disconnect();
+          chart.remove();
+          chartRef.current = null;
+          seriesRef.current = null;
+        };
+      }, []);
+
+      useEffect(() => {
+        let cancelled = false;
+        async function loadCandles() {
+          setStatus(`Loading 𝑠𝑦𝑚𝑏𝑜𝑙({tf === "D" ? "1D" : tf + "m"})…`);
+          try {
+            const resp = await fetch(`/api/candles?${new URLSearchParams({ symbol, tf })}`, { cache: "no-store" });
+            const json = await resp.json();
+            if (cancelled) return;
+            if (onInstrumentMeta && (json.instrument_token || json.kite_tradingsymbol)) {
+              onInstrumentMeta({
+                symbol,
+                instrument_token: json.instrument_token || null,
+                exchange: json.exchange || "NSE",
+                kite_tradingsymbol: json.kite_tradingsymbol || symbol
+              });
+            }
+            if (!json.ok || !Array.isArray(json.candles) || json.candles.length === 0) {
+              setStatus(json.error || "No candle data available. Login to Kite or tap TV ↗.");
+              if (seriesRef.current) seriesRef.current.setData([]);
+              return;
+            }
+            if (seriesRef.current) {
+              seriesRef.current.setData(json.candles);
+              if (activeSignal && normName(activeSignal.symbol) === normName(symbol)) {
+                [
+                  [activeSignal.entry_num, "#387ed1", "Entry"],
+                  [activeSignal.sl_num, "#ef4444", "SL"],
+                  [activeSignal.t1_num, "#10b981", "T1"]
+                ].forEach(([px, color, title]) => {
+                  if (px > 0) {
+                    seriesRef.current.createPriceLine({
+                      price: px, color, lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title
+                    });
+                  }
+                });
+              }
+              chartRef.current?.timeScale().fitContent();
+            }
+            setStatus("");
+          } catch {
+            if (!cancelled) setStatus("Could not load Kite candles. Tap TV ↗ to open TradingView.");
+          }
+        }
+        loadCandles();
+        return () => { cancelled = true; };
+      }, [symbol, tf, activeSignal, onInstrumentMeta]);
+
+      return html`
+        <div className="chart-frame">
+          <div ref=𝑐𝑜𝑛𝑡𝑎𝑖𝑛𝑒𝑟𝑅𝑒𝑓𝑠𝑡𝑦𝑙𝑒={{ width: "100%", height: "100%" }}></div>
+          ${status && html`<div className="chart-overlay">${status}</div>`}
+        </div>
+      `;
+    }
+
+    function App() {
+      const [data, setData] = useState(null);
+      const [darkMode, setDarkMode] = useState(() => localStorage.getItem("damru.theme") === "dark");
+      useEffect(() => {
+        document.body.classList.toggle("damru-dark-body", darkMode);
+      }, [darkMode]);
+      const [feedError, setFeedError] = useState(false);
+      const [filter, setFilter] = useState("all");
+      const [streamTab, setStreamTab] = useState("all");
+      const [livePrices, setLivePrices] = useState({});
+      const [wsConnected, setWsConnected] = useState(false);
+      const [paperBusyKey, setPaperBusyKey] = useState(null);
+      const [search, setSearch] = useState("");
+      const [searchOpen, setSearchOpen] = useState(false);
+      const [sort, setSort] = useState(() => localStorage.getItem("ta.sort") || "confidence");
+      const [live, setLive] = useState(() => localStorage.getItem("ta.live") !== "false");
+      const [audio, setAudio] = useState(() => ("Notification" in window) && Notification.permission === "granted" && localStorage.getItem("ta.audio") === "true");
+      const [riskPerTrade, setRiskPerTrade] = useState(() => posNum(localStorage.getItem("ta.risk"), 1000));
+      const [lossCap, setLossCap] = useState(() => posNum(localStorage.getItem("ta.lossCap"), 2000));
+      const [vaultOpen, setVaultOpen] = useState(false);
+      const [fundsExpanded, setFundsExpanded] = useState(false);
+      const [scanning, setScanning] = useState(false);
+      const [scanFrequency, setScanFrequency] = useState(() => localStorage.getItem("damru.scanFrequency") || "5");
+      const [customScanMinutes, setCustomScanMinutes] = useState(() => localStorage.getItem("damru.customScanMinutes") || "5");
+      const [activeSection, setActiveSection] = useState(() => (window.location.hash === "#paper" ? "Paper Trading" : "Overview"));
+      const [expandedKey, setExpandedKey] = useState(null);
+      const [chartSymbol, setChartSymbol] = useState("NIFTY 50");
+      const [chartTf, setChartTf] = useState("5");
+      const [chartMetaMap, setChartMetaMap] = useState({});
+      const [orderItem, setOrderItem] = useState(null);
+      const [toasts, setToasts] = useState([]);
+
+      const supportsNotif = typeof window !== "undefined" && "Notification" in window;
+      const [notifPerm, setNotifPerm] = useState(() => supportsNotif ? Notification.permission : "unsupported");
+      const [notifEnabled, setNotifEnabled] = useState(() => supportsNotif && Notification.permission === "granted" && localStorage.getItem("ta.notif") === "true");
+
+      useEffect(() => {
+        const refreshNotificationPermission = () => {
+          if (!supportsNotif) return;
+          const permission = Notification.permission;
+          setNotifPerm(permission);
+          const enabled = permission === "granted" && localStorage.getItem("ta.notif") === "true";
+          setNotifEnabled(enabled);
+          if (!enabled) localStorage.setItem("ta.notif", "false");
+        };
+        window.addEventListener("focus", refreshNotificationPermission);
+        document.addEventListener("visibilitychange", refreshNotificationPermission);
+        return () => {
+          window.removeEventListener("focus", refreshNotificationPermission);
+          document.removeEventListener("visibilitychange", refreshNotificationPermission);
+        };
+      }, [supportsNotif]);
+
+      const seenOpportunitiesRef = useRef(new Map());
+      const firstLoadRef = useRef(true);
+      const fetchingRef = useRef(false);
+      const autoLoginTriedRef = useRef(false);
+      const vaultRef = useRef(null);
+      const searchRef = useRef(null);
+
+      const addToast = useCallback((msg, error = false) => {
+        const id = Date.now() + Math.random();
+        setToasts(prev => [...prev, { id, msg, error }]);
+        setTimeout(() => setToasts(prev => prev.filter(t => t.id !== id)), 4200);
+      }, []);
+
+      const sendOpportunityNotification = useCallback((item, reasonTag = "NEW") => {
+        if (!supportsNotif || Notification.permission !== "granted" || !notifEnabled) return;
+        const dir = String(item.direction || "LONG").toUpperCase();
+        const isShort = dir === "SHORT";
+        const biasWord = isShort ? "Bearish" : "Bullish";
+        const icon = isShort ? "📉" : "📈";
+        const conf = finite(item.confidence).toFixed(0);
+        const plan = item.trade_plan || {};
+        const contract = plan.tradingsymbol || item.strike || item.symbol;
+        const zone = item.zone_status || "ACTIVE";
+
+        const title = `${icon} ${item.symbol} — 𝑏𝑖𝑎𝑠𝑊𝑜𝑟𝑑𝑂𝑝𝑝𝑜𝑟𝑡𝑢𝑛𝑖𝑡𝑦({conf}%)`;
+        const body = `${dir} • ${contract} | Entry: ${fmtLevel(item.entry)} | SL: ${fmtLevel(item.sl)} | T1: ${fmtLevel(item.t1)} • ${zone}`;
+        const uniqueTag = `ta-𝑖𝑡𝑒𝑚.𝑠𝑦𝑚𝑏𝑜𝑙−{dir}-𝑟𝑒𝑎𝑠𝑜𝑛𝑇𝑎𝑔−{Date.now()}`;
+
+        showBrowserNotification(title, { body, tag: uniqueTag, renotify: true });
+      }, [supportsNotif, notifEnabled]);
+
+      const handleToggleAlerts = useCallback(async () => {
+        // Alerts are ON only when the browser has actually granted notification permission.
+        if (notifEnabled) {
+          setNotifEnabled(false);
+          setAudio(false);
+          localStorage.setItem("ta.notif", "false");
+          localStorage.setItem("ta.audio", "false");
+          addToast("System alerts disabled.");
+          return;
+        }
+
+        if (!supportsNotif) {
+          setNotifEnabled(false);
+          localStorage.setItem("ta.notif", "false");
+          addToast("This browser does not support system notifications. Try Chrome or Edge.", true);
+          return;
+        }
+        if (!window.isSecureContext) {
+          setNotifEnabled(false);
+          localStorage.setItem("ta.notif", "false");
+          addToast("System notifications require HTTPS. Open Damru using its secure HTTPS address.", true);
+          return;
+        }
+
+        let permission = Notification.permission;
+        if (permission === "default") {
+          // This call is intentionally made directly from the user's button click.
+          try {
+            permission = await Notification.requestPermission();
+          } catch (err) {
+            permission = Notification.permission;
+          }
+        }
+        setNotifPerm(permission);
+
+        if (permission !== "granted") {
+          setNotifEnabled(false);
+          setAudio(false);
+          localStorage.setItem("ta.notif", "false");
+          localStorage.setItem("ta.audio", "false");
+          if (permission === "denied") {
+            addToast("Alerts remain OFF because permission is blocked. Open your browser's Site Settings → Notifications → Allow, then try again.", true);
+          } else {
+            addToast("Notification permission was not granted. Alerts remain OFF.", true);
+          }
+          return;
+        }
+
+        // A granted permission is the only condition that enables the alert state.
+        setNotifEnabled(true);
+        setAudio(true);
+        localStorage.setItem("ta.notif", "true");
+        localStorage.setItem("ta.audio", "true");
+        playAlertChime();
+
+        const registered = await showBrowserNotification("🔔 Damru Alerts Enabled", {
+          body: "System notifications are enabled for qualified Damru opportunities.",
+          tag: "damru-alerts-enabled",
+          renotify: true
+        });
+        if (registered) addToast("Alerts ON — system notifications and Damru sound enabled.");
+        else addToast("Permission is granted, but this device could not display a test notification. Check browser and phone notification settings.", true);
+      }, [notifEnabled, supportsNotif, addToast]);
+
+      const processWatchlistAlerts = useCallback((watchlist) => {
+        const seen = seenOpportunitiesRef.current;
+        watchlist.forEach(item => {
+          const key = `𝑖𝑡𝑒𝑚.𝑠𝑦𝑚𝑏𝑜𝑙|{item.direction}|${item.confirmed_at || ""}`;
+          const zone = String(item.zone_status || "").toUpperCase();
+          const prevZone = seen.get(key);
+
+          if (!firstLoadRef.current) {
+            if (!prevZone) {
+              sendOpportunityNotification(item, "NEW");
+              if (audio) playAlertChime();
+              if (notifEnabled || audio) addToast(`New setup: 𝑖𝑡𝑒𝑚.𝑠𝑦𝑚𝑏𝑜𝑙({item.direction})`);
+            } else if (zone === "NEAR ENTRY" && prevZone !== "NEAR ENTRY") {
+              sendOpportunityNotification(item, "ENTRY");
+              if (audio && finite(item.confidence) >= 88) playAlertChime();
+              addToast(`${item.symbol} entered NEAR ENTRY`);
+            }
+          }
+          seen.set(key, zone);
+        });
+      }, [audio, notifEnabled, sendOpportunityNotification, addToast]);
+
+      const fetchDashboard = useCallback(async () => {
+        if (fetchingRef.current) return;
+        fetchingRef.current = true;
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 12000);
+          const resp = await fetch("/api/dashboard-data", {
+            headers: { Accept: "application/json" },
+            cache: "no-store",
+            signal: ctrl.signal
+          });
+          clearTimeout(t);
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          const payload = await resp.json();
+          const watchlist = Array.isArray(payload?.watchlist)
+            ? payload.watchlist.filter(i => finite(i?.confidence, -1) >= 70)
+            : [];
+          const normalized = {
+            ...payload,
+            watchlist,
+            indices: Array.isArray(payload?.indices) ? payload.indices : [],
+            open_positions: Array.isArray(payload?.open_positions) ? payload.open_positions : [],
+            funds: payload?.funds || {}
+          };
+          setFeedError(false);
+          setData(normalized);
+          if (normalized.scan_interval_minutes) {
+            const mStr = String(normalized.scan_interval_minutes);
+            if (["1", "5", "15"].includes(mStr)) {
+              setScanFrequency(mStr);
+            } else {
+              setScanFrequency("custom");
+              setCustomScanMinutes(mStr);
+            }
+          }
+          processWatchlistAlerts(watchlist);
+          firstLoadRef.current = false;
+          if (!normalized.kite_token_ready && normalized.kite_auto_login_configured && !autoLoginTriedRef.current) {
+            autoLoginTriedRef.current = true;
+            addToast("Kite login needed — authenticating via TOTP…");
+            fetch("/kite-auto-login?force=false", { cache: "no-store" })
+              .then(r => r.json())
+              .then(res => {
+                if (res && res.ok) {
+                  addToast("Kite TOTP auto-login succeeded!");
+                  setTimeout(() => fetchDashboard(), 600);
+                } else if (res && res.error) {
+                  addToast(`Kite auto-login: ${res.error}`, true);
+                }
+              })
+              .catch(() => {});
+          }
+        } catch {
+          setFeedError(true);
+        } finally {
+          fetchingRef.current = false;
+        }
+      }, [processWatchlistAlerts]);
+
+      const saveScanFrequency = useCallback(async (freqMode, customVal) => {
+        setScanFrequency(freqMode);
+        localStorage.setItem("damru.scanFrequency", freqMode);
+        const mins = freqMode === "custom" ? Math.max(1, Math.min(240, Number(customVal) || 5)) : Number(freqMode);
+        if (freqMode === "custom") {
+          setCustomScanMinutes(String(mins));
+          localStorage.setItem("damru.customScanMinutes", String(mins));
+        }
+        try {
+          await fetch("/api/scan-frequency", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ minutes: mins })
+          });
+          addToast(`Auto-scan frequency set to ${mins} min.`);
+        } catch {}
+      }, [addToast]);
+
+      const runScan = useCallback(async () => {
+        if (scanning) return;
+        setScanning(true);
+        try {
+          const resp = await fetch("/run?force=true&dedup=false", { headers: { Accept: "application/json" }, cache: "no-store" });
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          const res = await resp.json();
+          if (res.status === "waiting_for_kite_login") {
+            addToast("Manual scan needs today's Kite login. Open Login, authenticate, then scan again.", true);
+          } else if (res.status === "skipped") {
+            addToast(`Scan skipped: ${String(res.reason || "not ready").replaceAll("_", " ")}.`, true);
+          } else if (res.status === "error") {
+            addToast(res.error || "AI scan failed.", true);
+          } else {
+            addToast(`Manual AI scan complete: 𝑟𝑒𝑠.𝑎𝑙𝑒𝑟𝑡𝑠𝑠𝑒𝑛𝑡||0𝑞𝑢𝑎𝑙𝑖𝑓𝑖𝑒𝑑𝑠𝑒𝑡𝑢𝑝{res.alerts_sent === 1 ? "" : "s"}.`);
+          }
+          await fetchDashboard();
+        } catch {
+          addToast("Scan failed — check Login or Render logs.", true);
+        } finally {
+          setScanning(false);
+        }
+      }, [scanning, addToast, fetchDashboard]);
+
+      useEffect(() => { fetchDashboard(); }, [fetchDashboard]);
+      useEffect(() => {
+        if (!live) return;
+        const id = setInterval(fetchDashboard, 20000);
+        return () => clearInterval(id);
+      }, [live, fetchDashboard]);
+
+      const wsRef = useRef(null);
+      useEffect(() => {
+        if (!live) {
+          if (wsRef.current) { try { wsRef.current.close(); } catch {} wsRef.current = null; }
+          setWsConnected(false);
+          return;
+        }
+        let closed = false;
+        let retryTimer = null;
+        let delay = 1500;
+
+        const connect = () => {
+          if (closed) return;
+          const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
+          const ws = new WebSocket(`𝑝𝑟𝑜𝑡𝑜//{window.location.host}/ws/prices`);
+          wsRef.current = ws;
+          ws.onopen = () => {
+            delay = 1500;
+            setWsConnected(true);
+            const syms = ["NIFTY 50", "BANK NIFTY", "FINNIFTY", "SENSEX"];
+            (data?.watchlist || []).forEach(i => { if (i.symbol) syms.push(i.symbol); });
+            try { ws.send(JSON.stringify({ type: "subscribe", symbols: [...new Set(syms)] })); } catch {}
+          };
+          ws.onmessage = (evt) => {
+            try {
+              const msg = JSON.parse(evt.data);
+              if (msg.type === "ticks" && msg.ticks) {
+                setLivePrices(prev => {
+                  const next = { ...prev };
+                  Object.entries(msg.ticks).forEach(([sym, info]) => {
+                    const k = normName(sym);
+                    const prevLtp = prev[k]?.ltp ?? null;
+                    const newLtp = Number(info.ltp);
+                    if (!Number.isFinite(newLtp) || newLtp <= 0) return;
+                    const dir = prevLtp == null ? "flat" : (newLtp > prevLtp ? "up" : (newLtp < prevLtp ? "down" : (prev[k]?.dir || "flat")));
+                    next[k] = {
+                      ltp: newLtp,
+                      prevLtp,
+                      dir,
+                      pct: info.pct_change != null ? Number(info.pct_change) : prev[k]?.pct,
+                      ts: info.ts || Date.now()
+                    };
+                  });
+                  return next;
+                });
+              }
+            } catch {}
+          };
+          ws.onclose = () => {
+            setWsConnected(false);
+            if (!closed) {
+              retryTimer = setTimeout(connect, delay);
+              delay = Math.min(12000, Math.round(delay * 1.6));
+            }
+          };
+          ws.onerror = () => { try { ws.close(); } catch {} };
+        };
+
+        connect();
+        return () => {
+          closed = true;
+          clearTimeout(retryTimer);
+          if (wsRef.current) { try { wsRef.current.close(); } catch {} wsRef.current = null; }
+        };
+      }, [live]);
+
+      useEffect(() => {
+        const ws = wsRef.current;
+        if (!ws || ws.readyState !== 1) return;
+        const syms = ["NIFTY 50", "BANK NIFTY", "FINNIFTY", "SENSEX"];
+        (data?.watchlist || []).forEach(i => { if (i.symbol) syms.push(i.symbol); });
+        if (orderItem?.trade_plan?.tradingsymbol) {
+          const ex = orderItem.trade_plan.exchange || "NSE";
+          syms.push(`𝑒𝑥:{orderItem.trade_plan.tradingsymbol}`);
+        }
+        try { ws.send(JSON.stringify({ type: "subscribe", symbols: [...new Set(syms)] })); } catch {}
+      }, [data?.watchlist, orderItem]);
+
+      const openQuickPaperTrade = useCallback(async (item, rowKey) => {
+        if (paperBusyKey) return;
+        setPaperBusyKey(rowKey);
+        try {
+          const dir = String(item.direction || "LONG").toUpperCase();
+          const sym = String(item.symbol || "").toUpperCase().trim();
+          const liveTick = livePrices[normName(sym)]?.ltp;
+          const entrySetup = posNum(item.entry_num, parseMoney(item.entry));
+          const stop = posNum(item.sl_num, parseMoney(item.sl));
+          const target = posNum(item.t1_num, parseMoney(item.t1));
+
+          // Prefer live market price if it satisfies stop/entry/target geometry; else fallback to setup entry
+          let entry = posNum(liveTick, posNum(item.ltp, entrySetup));
+          if (dir === "LONG" && !(stop < entry && entry < target)) entry = entrySetup;
+          if (dir === "SHORT" && !(target < entry && entry < stop)) entry = entrySetup;
+
+          const riskPts = Math.max(0.05, Math.abs(entry - stop));
+          const qty = Math.max(1, Math.floor(riskPerTrade / riskPts));
+
+          const resp = await fetch("/api/paper-trades", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              symbol: sym,
+              side: dir,
+              entry: Number(entry.toFixed(2)),
+              stop: Number(stop.toFixed(2)),
+              target: Number(target.toFixed(2)),
+              quantity: qty,
+              scenario: `${item.type || "SETUP"} ${finite(item.confidence).toFixed(0)}%`,
+              notes: item.reason || "Opened from Opportunity Card"
+            })
+          });
+          const res = await resp.json();
+          if (resp.ok && res.ok) {
+            addToast(`📝 Paper ${dir} opened: ${sym} × 𝑞𝑡𝑦@₹{numFmt(entry)}`);
+          } else {
+            addToast(res.error || "Could not open paper trade.", true);
+          }
+        } catch {
+          addToast("Network error opening paper trade.", true);
+        } finally {
+          setPaperBusyKey(null);
+        }
+      }, [paperBusyKey, livePrices, riskPerTrade, addToast]);
+
+      useEffect(() => {
+        const minutes = scanFrequency === "custom" ? Number(customScanMinutes) : Number(scanFrequency);
+        if (!live || !Number.isFinite(minutes) || minutes < 1 || minutes > 240) return;
+        const isNseOpenNow = () => {
+          const now = new Date();
+          const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(now);
+          const get = k => parts.find(p => p.type === k)?.value;
+          const day = get("weekday"), hour = Number(get("hour")), minute = Number(get("minute"));
+          const mins = hour * 60 + minute;
+          return !["Sat", "Sun"].includes(day) && mins >= 555 && mins <= 930;
+        };
+        const id = setInterval(() => {
+          if (isNseOpenNow()) runScan();
+        }, minutes * 60000);
+        return () => clearInterval(id);
+      }, [live, scanFrequency, customScanMinutes, runScan]);
+
+      useEffect(() => {
+        if (searchOpen) setTimeout(() => searchRef.current?.focus(), 40);
+      }, [searchOpen]);
+
+      useEffect(() => {
+        const onDocClick = (e) => {
+          if (vaultOpen && vaultRef.current && !vaultRef.current.contains(e.target)) {
+            setVaultOpen(false);
+            setFundsExpanded(false);
+          }
+        };
+        const onKey = (e) => {
+          if (e.key === "Escape") {
+            setOrderItem(null);
+            setVaultOpen(false);
+            setFundsExpanded(false);
+            if (!search) setSearchOpen(false);
+            return;
+          }
+          if (e.target.closest?.("input, textarea, select")) return;
+          if (e.key === "/") { e.preventDefault(); setSearchOpen(true); }
+          if (e.key.toLowerCase() === "s") { e.preventDefault(); runScan(); }
+          if (e.key.toLowerCase() === "v") { e.preventDefault(); setVaultOpen(v => !v); }
+        };
+        document.addEventListener("click", onDocClick);
+        document.addEventListener("keydown", onKey);
+        return () => {
+          document.removeEventListener("click", onDocClick);
+          document.removeEventListener("keydown", onKey);
+        };
+      }, [vaultOpen, search, runScan]);
+
+      const freshCount = useMemo(
+        () => (data?.watchlist || []).filter(i => i.is_fresh).length,
+        [data]
+      );
+
+      const visibleSignals = useMemo(() => {
+        const list = (data?.watchlist || []).filter(item => {
+          const conf = finite(item.confidence, -1);
+          if (conf < 70) return false;
+          if (streamTab === "fresh" && !item.is_fresh) return false;
+          if (filter === "high" && conf < 88) return false;
+          if (filter === "mid" && (conf < 70 || conf >= 88)) return false;
+          if (filter === "index" && String(item.type).toUpperCase() !== "INDEX") return false;
+          if (filter === "stock" && String(item.type).toUpperCase() !== "STOCK") return false;
+          if (search) {
+            const hay = [item.symbol, item.trade_plan?.tradingsymbol, item.direction, item.reason, item.type, item.zone_status].join(" ").toLowerCase();
+            if (!hay.includes(search)) return false;
+          }
+          return true;
+        });
+        const zRank = v => ({ "NEAR ENTRY": 0, "IN PROFIT": 1, "T1 HIT": 2, "T2 HIT": 3, "ACTIVE": 4, "WAIT": 5, "PULLBACK": 6, "SL HIT": 7 }[String(v || "").toUpperCase()] ?? 8);
+        return [...list].sort((a, b) => {
+          if (sort === "symbol") return String(a.symbol).localeCompare(String(b.symbol));
+          if (sort === "zone") return zRank(a.zone_status) - zRank(b.zone_status) || finite(b.confidence) - finite(a.confidence);
+          if (sort === "newest") return String(b.confirmed_at || "").localeCompare(String(a.confirmed_at || "")) || finite(b.confidence) - finite(a.confidence);
+          return finite(b.confidence) - finite(a.confidence) || String(a.symbol).localeCompare(String(b.symbol));
+        });
+      }, [data, filter, streamTab, search, sort]);
+
+      const activeChartSignal = useMemo(
+        () => (data?.watchlist || []).find(i => normName(i.symbol) === normName(chartSymbol)) || null,
+        [data, chartSymbol]
+      );
+
+      const handleInstrumentMeta = useCallback((meta) => {
+        if (!meta || !meta.symbol) return;
+        const key = normName(meta.symbol);
+        setChartMetaMap(prev => {
+          const cur = prev[key];
+          if (cur && cur.instrument_token === meta.instrument_token && cur.exchange === meta.exchange) return prev;
+          return { ...prev, [key]: meta };
+        });
+      }, []);
+
+      const activeChartMeta = useMemo(() => {
+        const key = normName(chartSymbol);
+        if (chartMetaMap[key]) return chartMetaMap[key];
+        const fromIdx = (data?.indices || []).find(i => normName(i.name) === key);
+        if (fromIdx && (fromIdx.instrument_token || fromIdx.kite_tradingsymbol)) return fromIdx;
+        if (activeChartSignal && (activeChartSignal.instrument_token || activeChartSignal.kite_tradingsymbol)) return activeChartSignal;
+        return null;
+      }, [chartSymbol, chartMetaMap, data, activeChartSignal]);
+
+      const pnl = finite(data?.open_pnl_total);
+      const eligible = data?.watchlist || [];
+      const peakCnt = eligible.filter(i => finite(i.confidence) >= 88).length;
+      const baseCnt = eligible.filter(i => finite(i.confidence) >= 70 && finite(i.confidence) < 88).length;
+
+      const indicesNormalized = useMemo(() => {
+        const src = data?.indices || [];
+        return ["NIFTY 50", "BANK NIFTY", "FINNIFTY", "SENSEX"].map(name =>
+          src.find(i => normName(i.name) === normName(name)) || { name, ltp: null, pct_change: null }
+        );
+      }, [data]);
+
+      const pulseInfo = useMemo(() => {
+        const moves = (data?.indices || []).map(i => Number(i.pct_change)).filter(Number.isFinite);
+        if (!moves.length) return { label: "Syncing", tone: "neutral", pct: "", sub: "Waiting for index breadth" };
+        const up = moves.filter(v => v > 0).length;
+        const dn = moves.filter(v => v < 0).length;
+        const avg = moves.reduce((a, b) => a + b, 0) / moves.length;
+        const label = up === moves.length ? "Bullish" : dn === moves.length ? "Bearish" : avg > 0.12 ? "Bullish" : avg < -0.12 ? "Bearish" : "Mixed";
+        const tone = avg > 0.12 ? "bullish" : avg < -0.12 ? "bearish" : "neutral";
+        const pct = `𝑎𝑣𝑔>=0?"+":""{avg.toFixed(2)}%`;
+        return { label, tone, pct, sub: `Breadth ${up}↑ ${dn}↓ · Avg ${pct}` };
+      }, [data]);
+
+      const sessionLabel = String(data?.session_label || "");
+      const dotState = /closed|pre-market|pre-open/i.test(sessionLabel) ? "closed" : (/nse live/i.test(sessionLabel) && data?.kite_live_quotes && !feedError) ? "open" : "";
+      const liveExecution = data?.live_execution || { enabled: false, authenticated: false, zero_ip_ready: false, market_open: false, can_execute: false, default_mode: "SIMULATION" };
+
+      const copyTVList = async () => {
+        const syms = [...new Set(eligible.map(i => tvSymbolFor(i.symbol)))];
+        if (!syms.length) { addToast("No qualified symbols yet today.", true); return; }
+        try {
+          await navigator.clipboard.writeText(syms.join(", "));
+          addToast(`𝑠𝑦𝑚𝑠.𝑙𝑒𝑛𝑔𝑡ℎ𝑇𝑟𝑎𝑑𝑖𝑛𝑔𝑉𝑖𝑒𝑤𝑠𝑦𝑚𝑏𝑜𝑙{syms.length === 1 ? "" : "s"} copied.`);
+        } catch {
+          addToast("Clipboard copy blocked.", true);
+        }
+      };
+
+      return html`
+        <div className=${`container-xxl py-2 py-md-3 px-2 px-md-4 ${darkMode ? "damru-dark" : ""}`}>
+          <!-- Top Navigation with Modern Dynamic Radar Regime Pulse -->
+          <nav className="topbar lg-panel mb-3">
+            <div className="topbar-grid">
+              <div className="topbar-left">
+                <h1 className="m-0 fw-semibold" style=${{ fontSize: "clamp(16px, 1.6vw, 20px)", letterSpacing: "-0.025em" }}>
+                  Damru
+                </h1>
+                <span className="hover-tip d-inline-flex align-items-center gap-2" data-tip=${sessionLabel || (feedError ? "Feed unavailable" : "Connecting…")} tabIndex="0">
+                  <span className=${`session-dot ${dotState}`}></span>
+                  <span className="session-label-text">${sessionLabel || "Connecting…"}</span>
+                </span>
+              </div>
+
+              <div className="topbar-center">
+                <div className=${`regime-pill hover-tip ${pulseInfo.tone}`} data-tip=${pulseInfo.sub} tabIndex="0">
+                  <span className="regime-orb"><𝑅𝑒𝑔𝑖𝑚𝑒𝐼𝑐𝑜𝑛𝑡𝑜𝑛𝑒={pulseInfo.tone} /></span>
+                  <span>${pulseInfo.label}</span>
+                  ${pulseInfo.pct && html`<span className="regime-pct d-none d-sm-inline">${pulseInfo.pct}</span>`}
+                </div>
+              </div>
+
+              <div className="topbar-right">
+                <a href="/ai" className="icon-glass-btn text-decoration-none hover-tip" data-tip="Damru AI" aria-label="Open Damru AI" style=${{ fontSize: "13px" }}>✦</a>
+                <button type="button" className="icon-glass-btn" aria-label=𝑑𝑎𝑟𝑘𝑀𝑜𝑑𝑒?"𝑆𝑤𝑖𝑡𝑐ℎ𝑡𝑜𝑙𝑖𝑔ℎ𝑡𝑚𝑜𝑑𝑒":"𝑆𝑤𝑖𝑡𝑐ℎ𝑡𝑜𝑑𝑎𝑟𝑘𝑚𝑜𝑑𝑒"𝑡𝑖𝑡𝑙𝑒={darkMode ? "Light mode" : "Dark mode"}
+                  onClick=()=>𝑐𝑜𝑛𝑠𝑡𝑛𝑒𝑥𝑡=!𝑑𝑎𝑟𝑘𝑀𝑜𝑑𝑒;𝑠𝑒𝑡𝐷𝑎𝑟𝑘𝑀𝑜𝑑𝑒(𝑛𝑒𝑥𝑡);𝑙𝑜𝑐𝑎𝑙𝑆𝑡𝑜𝑟𝑎𝑔𝑒.𝑠𝑒𝑡𝐼𝑡𝑒𝑚("𝑑𝑎𝑚𝑟𝑢.𝑡ℎ𝑒𝑚𝑒",𝑛𝑒𝑥𝑡?"𝑑𝑎𝑟𝑘":"𝑙𝑖𝑔ℎ{darkMode ? "🌙" : "☀"}</button>
+                <button
+                  type="button"
+                  className="icon-glass-btn hover-tip"
+                  data-tip="Search"
+                  aria-label="Toggle search"
+                  onClick=${() => setSearchOpen(v => !v)}
+                >
+                  <svg viewBox="0 0 24 24" fill="none" width="15" height="15">
+                    <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="2"/>
+                    <path d="m16 16 4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                  </svg>
+                </button>
+
+                <!-- Settings Popover -->
+                <div className="position-relative" ref=${vaultRef}>
+                  <button
+                    type="button"
+                    className="logo-btn"
+                    aria-label="Settings"
+                    aria-expanded=${vaultOpen}
+                    onClick=${e => { e.stopPropagation(); setVaultOpen(v => { if (v) setFundsExpanded(false); return !v; }); }}
+                  >
+                    <img className="graphic-logo" src=${LOGO_DATA_URI} alt="Damru logo" />
+                  </button>
+
+                  ${vaultOpen && html`
+                    <section className="vault-popover lg-panel" onClick=${e => e.stopPropagation()}>
+                      <div className="d-flex align-items-center justify-content-between gap-2 mb-2">
+                        <h2 className="m-0 fw-semibold" style=${{ fontSize: "14px" }}>Settings</h2>
+                        <div className="d-flex align-items-center gap-2">
+                          <span className=${`badge rounded-pill ${data?.kite_token_ready ? "text-bg-success" : "text-bg-warning"}`} style=${{ fontSize: "9px" }}>
+                            ${data?.kite_token_ready ? "KITE LIVE" : "LOGIN NEEDED"}
+                          </span>
+                          <button type="button" className="btn-close" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"9𝑝𝑥"𝑜𝑛𝐶𝑙𝑖𝑐𝑘={() => { setVaultOpen(false); setFundsExpanded(false); }}></button>
+                        </div>
+                      </div>
+
+                      <div className="lg-subcard p-2 mb-2">
+                        <div className="d-flex align-items-center justify-content-between gap-1 flex-wrap">
+                          <span className="fw-semibold text-muted" style=${{ fontSize: "9.5px", letterSpacing: "0.03em" }}>AUTO SCAN</span>
+                          <div className="d-flex gap-1 align-items-center">
+                            ${["1", "5", "15"].map(v => html`<button key=${v} type="button" className=${`freq-pill ${scanFrequency === v ? "active" : ""}`} onClick=${() => saveScanFrequency(v, customScanMinutes)}>${v}m</button>`)}
+                            <button type="button" className=${`freq-pill ${scanFrequency === "custom" ? "active" : ""}`} onClick=${() => saveScanFrequency("custom", customScanMinutes)}>Custom</button>
+                          </div>
+                        </div>
+                        ${scanFrequency === "custom" && html`
+                          <div className="d-flex align-items-center gap-2 mt-2">
+                            <input aria-label="Custom scan interval in minutes" className="form-control form-control-sm rounded-pill" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"11𝑝𝑥"𝑡𝑦𝑝𝑒="𝑛𝑢𝑚𝑏𝑒𝑟"𝑚𝑖𝑛="1"𝑚𝑎𝑥="240"𝑣𝑎𝑙𝑢𝑒={customScanMinutes} onChange=𝑒=>𝑠𝑒𝑡𝐶𝑢𝑠𝑡𝑜𝑚𝑆𝑐𝑎𝑛𝑀𝑖𝑛𝑢𝑡𝑒𝑠(𝑒.𝑡𝑎𝑟𝑔𝑒𝑡.𝑣𝑎𝑙𝑢𝑒)𝑜𝑛𝐵𝑙𝑢𝑟={e => saveScanFrequency("custom", e.target.value)} />
+                            <button type="button" className="freq-pill active" onClick=${() => saveScanFrequency("custom", customScanMinutes)}>Set</button>
+                          </div>
+                        `}
+                      </div>
+
+                      <div className="d-flex align-items-center gap-2 mb-2">
+                        <button type="button" className="scan-box-btn hover-tip" data-tip="Scan" disabled=𝑠𝑐𝑎𝑛𝑛𝑖𝑛𝑔𝑜𝑛𝐶𝑙𝑖𝑐𝑘={runScan}>S</button>
+                        <button
+                          type="button"
+                          className=${`live-dot-btn hover-tip ${live ? "" : "paused"}`}
+                          data-tip=${live ? "Live sync" : "Sync paused"}
+                          onClick=${() => {
+                            const next = !live;
+                            setLive(next);
+                            localStorage.setItem("ta.live", String(next));
+                            if (next) fetchDashboard();
+                          }}
+                        >
+                          <span className="light"></span>
+                        </button>
+                        <button
+                          type="button"
+                          className=${`funds-box-btn hover-tip ${fundsExpanded ? "active" : ""}`}
+                          data-tip=${fundsExpanded ? "Hide funds" : "Show funds"}
+                          onClick=${() => setFundsExpanded(v => !v)}
+                        >
+                          ₹
+                        </button>
+                        <button
+                          type="button"
+                          className=${`lg-pill ms-auto ${notifEnabled ? "active-blue" : ""}`}
+                          style=${{ fontSize: "10.5px", padding: "4px 10px" }}
+                          onClick=${handleToggleAlerts}
+                        >
+                          ${notifEnabled ? "🔕 Alerts ON" : "🔔 Alerts OFF"}
+                        </button>
+                      </div>
+
+                      ${fundsExpanded && html`
+                        <div className="funds-vault mb-2">
+                          <div className="d-flex justify-content-between align-items-center mb-2">
+                            <span style=${{ fontSize: "9px", fontWeight: 600, letterSpacing: "0.06em", opacity: 0.78 }}>PRIVATE KITE FUNDS</span>
+                            <button type="button" className="btn btn-sm btn-outline-light rounded-pill py-0 px-2" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"9.5𝑝𝑥"𝑜𝑛𝐶𝑙𝑖𝑐𝑘={() => setFundsExpanded(false)}>
+                              Hide
+                            </button>
+                          </div>
+                          <div className="row g-2">
+                            <div className="col-4">
+                              <div style=${{ fontSize: "8.5px", opacity: 0.65 }}>Available</div>
+                              <div className="fw-semibold text-truncate" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"11.5𝑝𝑥">{data?.funds?.ok ? money(data.funds.available_cash) : "₹—"}</div>
+                            </div>
+                            <div className="col-4">
+                              <div style=${{ fontSize: "8.5px", opacity: 0.65 }}>Net Margin</div>
+                              <div className="fw-semibold text-truncate" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"11.5𝑝𝑥">{data?.funds?.ok ? money(data.funds.total_margin) : "₹—"}</div>
+                            </div>
+                            <div className="col-4">
+                              <div style=${{ fontSize: "8.5px", opacity: 0.65 }}>Utilised</div>
+                              <div className="fw-semibold text-truncate" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"11.5𝑝𝑥">{data?.funds?.ok ? money(data.funds.utilised) : "₹—"}</div>
+                            </div>
+                          </div>
+                        </div>
+                      `}
+
+                      <button type="button" className="lg-pill w-100" onClick=${copyTVList}>Stocks</button>
+                    </section>
+                  `}
+                </div>
+              </div>
+            </div>
+
+            ${searchOpen && html`
+              <div className="position-relative mt-2">
+                <svg viewBox="0 0 24 24" fill="none" width="15" height="15" style=${{ position: "absolute", left: 13, top: "50%", transform: "translateY(-50%)", color: "#7a8399", pointerEvents: "none" }}>
+                  <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.8"/>
+                  <path d="m16 16 4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
+                </svg>
+                <input
+                  ref=${searchRef}
+                  className="lg-search"
+                  type="search"
+                  value=${search}
+                  onInput=${e => setSearch(e.target.value.trim().toLowerCase())}
+                  placeholder="Search symbol, strike, direction…"
+                />
+                <button
+                  type="button"
+                  aria-label="Close search"
+                  onClick=${() => { setSearch(""); setSearchOpen(false); }}
+                  style=${{ position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)", border: 0, background: "transparent", color: "#647087", fontWeight: 600, cursor: "pointer" }}
+                >
+                  ✕
+                </button>
+              </div>
+            `}
+          </nav>
+
+          <!-- Navigation Tabs + Stream Filters (Peak & Base, no dots) -->
+          <section className="lg-panel p-2 px-3 mb-2 d-flex flex-wrap align-items-center justify-content-between gap-2" aria-label="Damru navigation and filters">
+            <div className="nav-tabs-strip">
+              ${[
+                ["Overview", "Live indices, opportunity stream & chart"],
+                ["Market Watch", "Index breadth & live candlestick chart"],
+                ["Opportunity Radar", "Compact setup breakdown"],
+                ["Paper Trading", "Simulated trade desk & P&L ledger"],
+                ["Portfolio", "Read-only Kite intraday positions"],
+                ["Risk Center", "Risk per trade & daily loss cap"],
+                ["AI Lab", "Scanner diagnostics & manual trigger"],
+                ["Signal Journal", "Auditable scanner decisions & risk outcomes"],
+                ["Replay Lab", "Simulation-only CSV replay & backtesting"],
+                ["Trading Journal", "Simulated trade history & notes"]
+              ].map(([name, tip]) => html`
+                <button
+                  key=${name}
+                  type="button"
+                  title=${tip}
+                  className=${`workspace-tab ${activeSection === name ? "active" : ""}`}
+                  aria-current=${activeSection === name ? "page" : undefined}
+                  onClick=${() => setActiveSection(name)}
+                >
+                  ${name}
+                </button>
+              `)}
+            </div>
+
+            ${activeSection === "Overview" && html`
+              <div className="d-flex flex-wrap align-items-center gap-1 ms-auto">
+                ${[
+                  ["all", "All", ""],
+                  ["high", "Peak", "tint-high"],
+                  ["mid", "Base", "tint-mid"],
+                  ["index", "Indices", ""],
+                  ["stock", "Stocks", ""]
+                ].map(([key, label, tint]) => html`
+                  <button key=𝑘𝑒𝑦𝑡𝑦𝑝𝑒="𝑏𝑢𝑡𝑡𝑜𝑛"𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒={`lg-pill ${filter === key ? "active-blue" : tint}`} style=${{ padding: "4px 10px", fontSize: "10.5px" }} onClick=${() => setFilter(key)}>
+                    ${label}
+                  </button>
+                `)}
+                <select className="form-select form-select-sm rounded-pill fw-medium border-0 shadow-sm ms-1" style=${{ width: "auto", fontSize: "10.5px", padding: "3px 24px 3px 10px" }}
+                  value=𝑠𝑜𝑟𝑡𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e => { setSort(e.target.value); localStorage.setItem("ta.sort", e.target.value); }}>
+                  <option value="confidence">Probability</option>
+                  <option value="zone">Entry Zone</option>
+                  <option value="newest">Newest</option>
+                  <option value="symbol">A–Z</option>
+                </select>
+              </div>
+            `}
+          </section>
+
+          <section className="lg-panel p-2 mb-3" aria-label="Execution mode safety">
+            <div className="mode-safety-grid">
+              <div className="mode-safety-card live">
+                <div className="d-flex justify-content-between align-items-center gap-2 mb-1">
+                  <span className="mode-kicker text-danger">Live execution · real money</span>
+                  <span className=${`badge rounded-pill ${liveExecution.can_execute ? "text-bg-danger" : "text-bg-secondary"}`}>${liveExecution.can_execute ? "ARMED" : "LOCKED"}</span>
+                </div>
+                <div className="mode-copy">Off by default. It becomes available only when Render enables live trading, today's Kite session is authenticated, the static-IP route is ready, and the NSE session is open. Every order requires a final confirmation.</div>
+              </div>
+              <div className="mode-safety-card paper">
+                <div className="d-flex justify-content-between align-items-center gap-2 mb-1">
+                  <span className="mode-kicker text-success">Paper trading · simulation</span>
+                  <span className="badge rounded-pill text-bg-success">DEFAULT</span>
+                </div>
+                <div className="mode-copy">Use Paper from any setup or open the Paper Trading desk. Live quotes may mark simulated P&L, but no broker order is sent.</div>
+              </div>
+            </div>
+          </section>
+
+          <div style=${{display: activeSection === "Overview" ? "block" : "none"}}>
+
+          <!-- Live Indices + Condensed P&L / Setups / Peak / Base / Updated Bar -->
+          <section className="lg-panel p-2 mb-3">
+            <div className="row g-2">
+              ${indicesNormalized.map(idx => {
+                const tick = livePrices[normName(idx.name)];
+                const ltpVal = tick?.ltp ?? idx.ltp;
+                const pct = Number(tick?.pct ?? idx.pct_change);
+                const cls = Number.isFinite(pct) ? (pct > 0 ? "text-success" : pct < 0 ? "text-danger" : "text-muted") : "text-muted";
+                const arrow = Number.isFinite(pct) ? (pct > 0 ? "▲" : pct < 0 ? "▼" : "•") : "•";
+                const tickCls = tick?.dir === "up" ? "tick-up" : (tick?.dir === "down" ? "tick-down" : "");
+                return html`
+                  <div className="col-6 col-md-3" key=${idx.name}>
+                    <button type="button" className="lg-subcard p-2 px-3 w-100 h-100 text-start border-0" onClick=${() => setChartSymbol(idx.name)}>
+                      <div className="text-muted fw-medium text-truncate" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"10𝑝𝑥",𝑙𝑒𝑡𝑡𝑒𝑟𝑆𝑝𝑎𝑐𝑖𝑛𝑔:"0.03𝑒𝑚">{idx.name}</div>
+                      <div className="d-flex align-items-baseline justify-content-between gap-1 mt-1">
+                        <span className=${`fw-semibold ${tickCls}`} style=${{ fontSize: "clamp(13px, 1.3vw, 16px)" }}>${ltpVal == null ? "—" : numFmt(ltpVal)}</span>
+                        <span className=${`fw-medium ${cls}`} style=${{ fontSize: "10.5px" }}>𝑎𝑟𝑟𝑜𝑤{Number.isFinite(pct) ? `${Math.abs(pct).toFixed(2)}%` : "—"}</span>
+                      </div>
+                    </button>
+                  </div>
+                `;
+              })}
+            </div>
+
+            <div className="metrics-strip">
+              <span className="kpi-chip hover-tip" data-tip=${`Daily loss cap: ${money(lossCap, 0)}`}>
+                <span className="text-muted">P&L</span>
+                <span className=${`fw-semibold ${pnl > 0 ? "text-success" : pnl < 0 ? "text-danger" : ""}`}>${pnl > 0 ? "+" : ""}${money(pnl)}</span>
+              </span>
+
+              <div className="setups-wide-bar">
+                <div className="d-flex align-items-center gap-3 flex-wrap">
+                  <span><span className="text-muted me-1">Setups</span><b>${eligible.length}</b></span>
+                  <span><span className="tier-chip-peak me-1">Peak</span><b>${peakCnt}</b></span>
+                  <span><span className="tier-chip-base me-1">Base</span><b>${baseCnt}</b></span>
+                </div>
+                ${wsConnected && html`<span className="d-inline-flex align-items-center gap-1 text-success" style=${{ fontSize: "10px", fontWeight: 600 }}><span className="tick-dot"></span>Live</span>`}
+              </div>
+            </div>
+            <div className="stats-panel-foot">
+              <span className="updated-inline">Updated ${data?.updated_at ? String(data.updated_at).replace(/\s*IST\b/gi, "").trim() : "Waiting…"}</span>
+            </div>
+          </section>
+
+          <!-- Smart Opportunity Stream -->
+          <section className="lg-panel p-3 mb-3">
+            <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <div className="d-flex align-items-center gap-2 flex-wrap">
+                <h2 className="m-0 fw-semibold" style=${{ fontSize: "16px" }}>Smart Opportunity Stream</h2>
+                <div className="stream-tabs" role="tablist" aria-label="Opportunity stream scope">
+                  <button type="button" role="tab" aria-selected=𝑠𝑡𝑟𝑒𝑎𝑚𝑇𝑎𝑏==="𝑓𝑟𝑒𝑠ℎ"𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒={`stream-tab ${streamTab === "fresh" ? "active" : ""}`} onClick=${() => setStreamTab("fresh")}>
+                    Fresh <span>(${freshCount})</span>
+                  </button>
+                  <button type="button" role="tab" aria-selected=𝑠𝑡𝑟𝑒𝑎𝑚𝑇𝑎𝑏==="𝑎𝑙𝑙"𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒={`stream-tab ${streamTab === "all" ? "active" : ""}`} onClick=${() => setStreamTab("all")}>
+                    All <span>(${eligible.length})</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            ${visibleSignals.length === 0 ? html`
+              <div className="text-center py-4 text-muted">
+                <div className="fw-semibold text-dark mb-1">No matching qualified setups</div>
+                <div style=${{ fontSize: "12px" }}>Try another filter or press <b>S</b> to run a fresh Kite scan.</div>
+              </div>
+            ` : html`
+              <div className="d-flex flex-column gap-2">
+                ${visibleSignals.map((item, idx) => {
+                  const conf = finite(item.confidence);
+                  const tier = conf >= 88 ? "high" : "mid";
+                  const dir = String(item.direction || "LONG").toUpperCase();
+                  const isShort = dir === "SHORT";
+                  const plan = item.trade_plan || {};
+                  const price = finite(plan.limit_price);
+                  const canTrade = price > 0 && plan.affordable !== false;
+                  const tick = livePrices[normName(item.symbol)];
+                  const displayLtp = tick?.ltp ?? item.ltp;
+                  const tickCls = tick?.dir === "up" ? "tick-up" : (tick?.dir === "down" ? "tick-down" : "");
+                  const pct = (displayLtp != null && item.entry_num > 0) ? (((displayLtp - item.entry_num) / item.entry_num) * 100) : item.pct_from_entry;
+                  const rowKey = `𝑖𝑡𝑒𝑚.𝑠𝑦𝑚𝑏𝑜𝑙−{idx}`;
+                  const isOpen = expandedKey === rowKey;
+
+                  return html`
+                    <article
+                      key=${rowKey}
+                      className=${`signal-card ${isShort ? "dir-short" : "dir-long"}`}
+                      onClick=${() => { setExpandedKey(isOpen ? null : rowKey); setChartSymbol(item.symbol); }}
+                    >
+                      <div className="row g-2 align-items-center">
+                        <div className="col-7 col-md-4 col-xl-2">
+                          <div className="d-flex align-items-center gap-2 flex-wrap">
+                            <span className="fw-semibold" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"14𝑝𝑥">{item.symbol}</span>
+                            <span className=${`dir-tag ${isShort ? "short" : "long"}`}>${dir}</span>
+                          </div>
+                          <div className="text-muted mt-1" style=${{ fontSize: "10px" }}>
+                            <span className="badge bg-white text-secondary border me-1" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"8.5𝑝𝑥">{item.type || "—"}</span>
+                            ${item.confirmed_at || ""}
+                          </div>
+                        </div>
+
+                        <div className="col-5 col-md-2 col-xl-1 text-end text-md-start">
+                          <span className=${`prob-badge ${tier}`}>${conf.toFixed(0)}%</span>
+                          <div className="text-muted mt-1" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"9.5𝑝𝑥">{tier === "high" ? "Peak" : "Base"}</div>
+                        </div>
+
+                        <div className="col-12 col-md-6 col-xl-3">
+                          <div className="fw-semibold text-primary text-break" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"12𝑝𝑥">{plan.tradingsymbol || item.strike || "Pending"}</div>
+                          <div className="text-muted" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"10𝑝𝑥">{plan.note || "Login Kite to auto-budget"}</div>
+                          <span className="badge rounded-pill mt-1" style=${{ fontSize: "9px", background: "rgba(56,126,209,0.12)", color: "#2563b8" }}>
+                            ${plan.label || (plan.exchange === "NSE" ? "NSE MIS" : "Budgeted")}
+                          </span>
+                        </div>
+
+                        <div className="col-6 col-md-4 col-xl-2">
+                          <div className="d-flex align-items-baseline gap-1 flex-wrap">
+                            <span className=${`fw-semibold ${tickCls}`} style=${{ fontSize: "13px" }}>${displayLtp == null ? "—" : money(displayLtp)}</span>
+                            ${pct != null && html`
+                              <span className=${`fw-medium ${finite(pct) >= 0 ? "text-success" : "text-danger"}`} style=${{ fontSize: "10px" }}>
+                                𝑓𝑖𝑛𝑖𝑡𝑒(𝑝𝑐𝑡)>=0?"+":""{finite(pct).toFixed(2)}%
+                              </span>
+                            `}
+                          </div>
+                          <span className=${`zone-tag mt-1 ${zoneTone(item.zone_status)}`}>${item.zone_status || "ACTIVE"}</span>
+                        </div>
+
+                        <div className="col-12 col-md-8 col-xl-2">
+                          <div className="row g-1">
+                            <div className="col-3"><div className="level-box"><span>Entry</span><b>${fmtLevel(item.entry)}</b></div></div>
+                            <div className="col-3"><div className="level-box"><span>SL</span><b>${fmtLevel(item.sl)}</b></div></div>
+                            <div className="col-3"><div className="level-box"><span>T1</span><b>${fmtLevel(item.t1)}</b></div></div>
+                            <div className="col-3"><div className="level-box"><span>T2</span><b>${fmtLevel(item.t2)}</b></div></div>
+                          </div>
+                          <div className="text-muted mt-1" style=${{ fontSize: "9.5px" }}>
+                            R:R <b className="text-dark">${item.rr_t1 ? `1:${finite(item.rr_t1).toFixed(2)}` : "—"}</b>
+                          </div>
+                        </div>
+
+                        <div className="col-12 col-xl-2" onClick=${e => e.stopPropagation()}>
+                          <div className="d-flex gap-1 flex-wrap flex-xl-nowrap">
+                            <button
+                              type="button"
+                              className="lg-trade-btn flex-grow-1"
+                              disabled=${!canTrade}
+                              onClick=${() => setOrderItem(item)}
+                            >
+                              ${canTrade ? `⚡ Live Review` : "Low Cash"}
+                            </button>
+                            <button
+                              type="button"
+                              className="lg-paper-btn"
+                              title="Open simulated Paper Trade"
+                              disabled=${paperBusyKey === rowKey}
+                              onClick=${() => openQuickPaperTrade(item, rowKey)}
+                            >
+                              ${paperBusyKey === rowKey ? "…" : "📝 Paper"}
+                            </button>
+                            <button
+                              type="button"
+                              className="lg-pill"
+                              title="Open in Market Chart"
+                              style=${{ borderRadius: "13px", padding: "6px 10px" }}
+                              onClick=${() => {
+                                setChartSymbol(item.symbol);
+                                document.getElementById("chart-section")?.scrollIntoView({ behavior: "smooth" });
+                              }}
+                            >
+                              📈
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      ${isOpen && html`
+                        <div className="mt-2 p-2 px-3 rounded-3 bg-white bg-opacity-75 border" style=${{ fontSize: "11.5px", lineHeight: 1.5 }}>
+                          <b className="text-primary me-1">AI Reasoning:</b>
+                          <span>${item.reason || "No reasoning supplied for this setup."}</span>
+                        </div>
+                      `}
+                    </article>
+                  `;
+                })}
+              </div>
+            `}
+          </section>
+
+          <!-- Bottom Row: Chart + Active Positions -->
+          <div className="row g-3">
+            <div className="col-12 col-lg-8" id="chart-section">
+              <article className="lg-panel p-3 h-100">
+                <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                  <h2 className="m-0 fw-semibold" style=${{ fontSize: "15.5px" }}>Market Chart</h2>
+                  <div className="d-flex align-items-center gap-2 flex-wrap">
+                    <div className="d-flex gap-1" role="group">
+                      ${[["1", "1m"], ["3", "3m"], ["5", "5m"], ["15", "15m"], ["30", "30m"], ["60", "1h"], ["D", "1D"]].map(([tf, lbl]) => html`
+                        <button key=𝑡𝑓𝑡𝑦𝑝𝑒="𝑏𝑢𝑡𝑡𝑜𝑛"𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒={`lg-pill ${chartTf === tf ? "active-blue" : ""}`} style=${{ padding: "4px 10px", fontSize: "10.5px" }} onClick=${() => setChartTf(tf)}>
+                          ${lbl}
+                        </button>
+                      `)}
+                    </div>
+                    <span className="badge rounded-pill text-bg-light border text-primary px-2 py-1">${chartSymbol}</span>
+                    <a className="lg-pill text-decoration-none" style=${{ padding: "4px 10px", fontSize: "10.5px" }}
+                      title=${`Launch ${chartSymbol} chart in Kite app`}
+                      href=${kiteChartLinksFor(chartSymbol, activeChartMeta).href}
+                      onClick=${e => openInKiteApp(e, chartSymbol, activeChartMeta)}>
+                      TV ↗
+                    </a>
+                  </div>
+                </div>
+                <𝐾𝑖𝑡𝑒𝐶ℎ𝑎𝑟𝑡𝑠𝑦𝑚𝑏𝑜𝑙={chartSymbol} tf=𝑐ℎ𝑎𝑟𝑡𝑇𝑓𝑎𝑐𝑡𝑖𝑣𝑒𝑆𝑖𝑔𝑛𝑎𝑙={activeChartSignal} onInstrumentMeta=${handleInstrumentMeta} />
+              </article>
+            </div>
+
+            <div className="col-12 col-lg-4">
+              <aside className="lg-panel p-3 h-100">
+                <div className="d-flex align-items-center justify-content-between mb-3">
+                  <div>
+                    <h2 className="m-0 fw-semibold" style=${{ fontSize: "15.5px" }}>Active Positions</h2>
+                    <div className="text-muted" style=${{ fontSize: "11px" }}>Live intraday & F&O monitor</div>
+                  </div>
+                  <button type="button" className="lg-pill" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"11𝑝𝑥"𝑜𝑛𝐶𝑙𝑖𝑐𝑘={e => { e.stopPropagation(); setVaultOpen(true); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
+                    ⚙ Settings
+                  </button>
+                </div>
+
+                ${(data?.open_positions || []).length === 0 ? html`
+                  <div className="lg-subcard p-3 text-center mb-3">
+                    <div className="fw-semibold" style=${{ fontSize: "12px" }}>No open intraday positions</div>
+                    <div className="text-muted" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"10.5𝑝𝑥">{sessionLabel || "Scanner mode active"}</div>
+                  </div>
+                ` : html`
+                  <div className="d-flex flex-column gap-2 mb-3">
+                    ${data.open_positions.map((pos, i) => {
+                      const pPnl = finite(pos.pnl ?? pos.live_pnl ?? pos.m2m);
+                      const side = String(pos.side || pos.transaction_type || (finite(pos.quantity ?? pos.qty) < 0 ? "SELL" : "BUY")).toUpperCase();
+                      const qty = Math.abs(finite(pos.qty ?? pos.quantity));
+                      return html`
+                        <div key=${i} className="lg-subcard p-2 px-3">
+                          <div className="d-flex justify-content-between fw-semibold" style=${{ fontSize: "12px" }}>
+                            <span className="text-truncate">${pos.tradingsymbol || pos.symbol}</span>
+                            <span className=𝑝𝑃𝑛𝑙>=0?"𝑡𝑒𝑥𝑡−𝑠𝑢𝑐𝑐𝑒𝑠𝑠":"𝑡𝑒𝑥𝑡−𝑑𝑎𝑛𝑔𝑒𝑟">{pPnl >= 0 ? "+" : ""}${money(pPnl)}</span>
+                          </div>
+                          <div className="d-flex justify-content-between text-muted mt-1" style=${{ fontSize: "10px" }}>
+                            <span>${side} • Qty ${numFmt(qty, 0)}</span>
+                            <span>LTP ${money(pos.ltp ?? pos.last_price)}</span>
+                          </div>
+                        </div>
+                      `;
+                    })}
+                  </div>
+                `}
+
+                <div className="lg-subcard p-2 px-3">
+                  <div className="fw-semibold mb-2" style=${{ fontSize: "11px" }}>Quick Shortcuts</div>
+                  <div className="d-flex justify-content-between text-muted" style=${{ fontSize: "10px" }}>
+                    <span><kbd className="bg-light text-dark border">/</kbd> Search</span>
+                    <span><kbd className="bg-light text-dark border">S</kbd> Scan</span>
+                    <span><kbd className="bg-light text-dark border">V</kbd> Settings</span>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          </div>
+
+          ${activeSection !== "Overview" && html`
+            <section className="workspace-panel mb-3">
+              ${activeSection === "Market Watch" && html`<h2 className="h6 fw-semibold mb-3">Market Watch</h2><div className="row g-2">${indicesNormalized.map(idx => html`<div className="col-6 col-lg-3"><div className="lg-subcard p-3"><div className="text-muted small">𝑖𝑑𝑥.𝑛𝑎𝑚𝑒</𝑑𝑖𝑣><𝑑𝑖𝑣𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒="𝑓𝑤−𝑠𝑒𝑚𝑖𝑏𝑜𝑙𝑑">{idx.ltp == null ? "—" : money(idx.ltp)}</div><div className=𝑁𝑢𝑚𝑏𝑒𝑟(𝑖𝑑𝑥.𝑝𝑐𝑡𝑐ℎ𝑎𝑛𝑔𝑒)>=0?"𝑡𝑒𝑥𝑡−𝑠𝑢𝑐𝑐𝑒𝑠𝑠":"𝑡𝑒𝑥𝑡−𝑑𝑎𝑛𝑔𝑒𝑟">{idx.pct_change==null?"—":`𝑁𝑢𝑚𝑏𝑒𝑟(𝑖𝑑𝑥.𝑝𝑐𝑡𝑐ℎ𝑎𝑛𝑔𝑒)>0?"+":""{Number(idx.pct_change).toFixed(2)}%`}</div></div></div>`)}</div><div className="mt-3"><𝐾𝑖𝑡𝑒𝐶ℎ𝑎𝑟𝑡𝑠𝑦𝑚𝑏𝑜𝑙={chartSymbol} tf=𝑐ℎ𝑎𝑟𝑡𝑇𝑓𝑎𝑐𝑡𝑖𝑣𝑒𝑆𝑖𝑔𝑛𝑎𝑙={activeChartSignal} /></div>`}
+              ${activeSection === "Opportunity Radar" && html`<h2 className="h6 fw-semibold mb-3">Opportunity Radar</h2><div className="text-muted small mb-2">${visibleSignals.length} qualified setups · use Scan for a fresh evaluation</div>${visibleSignals.length ? visibleSignals.map(item=>html`<div className="lg-subcard p-3 mb-2 d-flex flex-wrap justify-content-between gap-2"><div><b>${item.symbol}</b> · 𝑖𝑡𝑒𝑚.𝑑𝑖𝑟𝑒𝑐𝑡𝑖𝑜𝑛<𝑠𝑝𝑎𝑛𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒="𝑡𝑒𝑥𝑡−𝑚𝑢𝑡𝑒𝑑">{item.type||""}</span><div className="small text-muted">𝑖𝑡𝑒𝑚.𝑟𝑒𝑎𝑠𝑜𝑛||"𝑁𝑜𝐴𝐼𝑒𝑥𝑝𝑙𝑎𝑛𝑎𝑡𝑖𝑜𝑛𝑠𝑢𝑝𝑝𝑙𝑖𝑒𝑑."</𝑑𝑖𝑣></𝑑𝑖𝑣><𝑑𝑖𝑣𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒="𝑡𝑒𝑥𝑡−𝑒𝑛𝑑"><𝑏>{finite(item.confidence).toFixed(0)}%</b><div className="small">Entry ${fmtLevel(item.entry)} · SL ${fmtLevel(item.sl)} · T1 ${fmtLevel(item.t1)}</div></div></div>`):html`<p className="text-muted">No qualified opportunities currently. Try Manual Scan.</p>`}`}
+              ${activeSection === "Paper Trading" && html`<${PaperTradingPanel} mode="desk" livePrices=𝑙𝑖𝑣𝑒𝑃𝑟𝑖𝑐𝑒𝑠𝑎𝑑𝑑𝑇𝑜𝑎𝑠𝑡={addToast} />`}
+              ${activeSection === "Portfolio" && html`<h2 className="h6 fw-semibold mb-3">Portfolio · Kite positions (read-only)</h2>${(data?.open_positions||[]).length ? data.open_positions.map(pos=>html`<div className="lg-subcard p-3 mb-2 d-flex justify-content-between"><b>𝑝𝑜𝑠.𝑡𝑟𝑎𝑑𝑖𝑛𝑔𝑠𝑦𝑚𝑏𝑜𝑙||𝑝𝑜𝑠.𝑠𝑦𝑚𝑏𝑜𝑙</𝑏><𝑠𝑝𝑎𝑛>{money(pos.pnl??pos.live_pnl??pos.m2m)}</span></div>`):html`<p className="text-muted">No open Kite positions.</p>`}`}
+              ${activeSection === "Risk Center" && html`<h2 className="h6 fw-semibold mb-3">Risk Center</h2><div className="row g-2"><div className="col-6"><div className="lg-subcard p-3"><div className="small text-muted">Risk per trade</div><b>${money(riskPerTrade)}</b></div></div><div className="col-6"><div className="lg-subcard p-3"><div className="small text-muted">Daily loss cap</div><b>𝑚𝑜𝑛𝑒𝑦(𝑙𝑜𝑠𝑠𝐶𝑎𝑝)</𝑏></𝑑𝑖𝑣></𝑑𝑖𝑣><𝑑𝑖𝑣𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒="𝑐𝑜𝑙−12"><𝑑𝑖𝑣𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒="𝑙𝑔−𝑠𝑢𝑏𝑐𝑎𝑟{pnl>=0?"text-success":"text-danger"}>${money(pnl)}</b><div className="small text-muted">Risk controls shown here are dashboard settings; they do not authorize or submit live orders.</div></div></div></div>`}
+              ${activeSection === "AI Lab" && html`<h2 className="h6 fw-semibold mb-3">AI Lab · Scan diagnostics</h2><div className="lg-subcard p-3"><div>Session: <b>${sessionLabel||"Unknown"}</b></div><div>Last dashboard update: <b>𝑑𝑎𝑡𝑎?.𝑢𝑝𝑑𝑎𝑡𝑒𝑑𝑎𝑡||"𝑊𝑎𝑖𝑡𝑖𝑛𝑔"</𝑏></𝑑𝑖𝑣><𝑑𝑖𝑣>𝑄𝑢𝑎𝑙𝑖𝑓𝑖𝑒𝑑𝑠𝑒𝑡𝑢𝑝𝑠:<𝑏>{eligible.length}</b></div><button className="lg-pill mt-3" onClick=𝑟𝑢𝑛𝑆𝑐𝑎𝑛𝑑𝑖𝑠𝑎𝑏𝑙𝑒𝑑={scanning}>${scanning?"Scanning…":"Run manual scan"}</button></div>`}
+              ${activeSection === "Signal Journal" && html`<${SignalJournalPanel} addToast=${addToast} />`}
+              ${activeSection === "Replay Lab" && html`<${ReplayLab} addToast=${addToast} />`}
+              ${activeSection === "Trading Journal" && html`<${PaperTradingPanel} mode="journal" livePrices=𝑙𝑖𝑣𝑒𝑃𝑟𝑖𝑐𝑒𝑠𝑎𝑑𝑑𝑇𝑜𝑎𝑠𝑡={addToast} />`}
+            </section>
+          `}
+
+          ${orderItem && html`
+            <${OrderModal}
+              item=${orderItem}
+              funds=${data?.funds || {}}
+              riskPerTrade=${riskPerTrade}
+              fundsVisible=${fundsExpanded}
+              zeroIpReady=${Boolean(data?.zero_ip_ready)}
+              execution=${liveExecution}
+              livePrices=${livePrices}
+              onClose=${() => setOrderItem(null)}
+              onSuccess=${() => { setOrderItem(null); fetchDashboard(); }}
+              addToast=${addToast}
+            />
+          `}
+
+          <div className="toast-stack">
+            ${toasts.map(t => html`
+              <div key=𝑡.𝑖𝑑𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒={`lg-panel px-3 py-2 fw-medium ${t.error ? "text-danger" : ""}`} style=${{ fontSize: "11.5px", borderRadius: "14px" }}>
+                ${t.msg}
+              </div>
+            `)}
+          </div>
+        </div>
+      `;
+    }
+
+    function OrderModal({ item, funds, riskPerTrade, fundsVisible, zeroIpReady, execution, livePrices, onClose, onSuccess, addToast }) {
+      const plan = item.trade_plan || {};
+      const exchange = String(plan.exchange || "NSE").toUpperCase();
+      const tradingsymbol = plan.tradingsymbol || item.symbol;
+      const transaction = exchange === "NFO" || String(item.direction).toUpperCase() === "LONG" ? "BUY" : "SELL";
+      const lot = Math.max(1, Math.floor(finite(plan.lot_size, 1)));
+      const availCash = Math.max(0, finite(funds.available_cash));
+      const initPrice = Math.max(0.05, finite(plan.limit_price, finite(item.ltp, parseMoney(item.entry))));
+
+      const calcInitQty = () => {
+        if (exchange === "NFO") return lot;
+        const riskPts = Math.max(0.05, finite(item.risk_pts, Math.abs(parseMoney(item.entry) - parseMoney(item.sl)) || initPrice));
+        const rQty = Math.max(1, Math.floor(riskPerTrade / riskPts));
+        const fQty = availCash > 0 ? Math.max(1, Math.floor((availCash * 4) / initPrice)) : rQty;
+        return Math.max(1, Math.min(rQty, fQty));
+      };
+
+      const [orderType, setOrderType] = useState("MARKET");
+      const [qty, setQty] = useState(calcInitQty);
+      const [price, setPrice] = useState(initPrice.toFixed(2));
+      const [liveQuote, setLiveQuote] = useState({ ltp: initPrice, prevLtp: initPrice, dir: "flat", pct: null });
+      const [syncingPrice, setSyncingPrice] = useState(false);
+      const [placing, setPlacing] = useState(false);
+      const [confirmLive, setConfirmLive] = useState(false);
+      const btnWrapRef = useRef(null);
+
+      // Update live ticker from WebSocket stream when ticks arrive
+      useEffect(() => {
+        const tick = livePrices?.[normName(`𝑒𝑥𝑐ℎ𝑎𝑛𝑔𝑒:{tradingsymbol}`)] || livePrices?.[normName(tradingsymbol)] || livePrices?.[normName(item.symbol)];
+        if (tick && tick.ltp > 0) {
+          setLiveQuote(prev => ({
+            ltp: tick.ltp,
+            prevLtp: prev.ltp,
+            dir: tick.ltp > prev.ltp ? "up" : (tick.ltp < prev.ltp ? "down" : prev.dir),
+            pct: tick.pct ?? prev.pct
+          }));
+        }
+      }, [livePrices, exchange, tradingsymbol, item.symbol]);
+
+      const syncLiveMarketPrice = useCallback(async (swapToLimit = false) => {
+        setSyncingPrice(true);
+        try {
+          const qs = new URLSearchParams({ symbol: tradingsymbol, exchange });
+          const resp = await fetch(`/api/live-price?${qs}`, { cache: "no-store" });
+          const res = await resp.json();
+          if (res.ok && Number(res.ltp) > 0) {
+            const newPx = Number(res.ltp);
+            setLiveQuote(prev => ({
+              ltp: newPx,
+              prevLtp: prev.ltp,
+              dir: newPx > prev.ltp ? "up" : (newPx < prev.ltp ? "down" : "flat"),
+              pct: res.pct_change != null ? Number(res.pct_change) : prev.pct
+            }));
+            setPrice(newPx.toFixed(2));
+            if (swapToLimit) setOrderType(prev => prev === "MARKET" ? "LIMIT" : "MARKET");
+          } else {
+            addToast(res.error || "Live market price unavailable.", true);
+          }
+        } catch {
+          addToast("Could not fetch live market price.", true);
+        } finally {
+          setSyncingPrice(false);
+        }
+      }, [tradingsymbol, exchange, addToast]);
+
+      useEffect(() => { syncLiveMarketPrice(false); }, [syncLiveMarketPrice]);
+
+      const safeQty = exchange === "NFO" ? Math.max(lot, Math.floor(finite(qty, lot) / lot) * lot) : Math.max(1, Math.floor(finite(qty, 1)));
+      const effectivePrice = orderType === "MARKET" ? Math.max(0.05, finite(liveQuote.ltp, initPrice)) : Math.max(0, finite(price));
+      const estMargin = exchange === "NSE" ? (safeQty * effectivePrice) / 4 : (safeQty * effectivePrice);
+      const fits = !funds.ok || estMargin <= availCash;
+
+      const executeDirectOrder = async () => {
+        if (!execution?.can_execute || !confirmLive || placing || safeQty <= 0 || (orderType === "LIMIT" && effectivePrice <= 0)) return;
+        setPlacing(true);
+        try {
+          const resp = await fetch("/api/place-order", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              exchange,
+              tradingsymbol,
+              transaction_type: transaction,
+              quantity: safeQty,
+              price: orderType === "MARKET" ? 0 : effectivePrice,
+              product: "MIS",
+              order_type: orderType
+            })
+          });
+          const res = await resp.json();
+          if (res.ok) {
+            addToast(`✅ Direct ${orderType} order placed via Zero IP! Order ID: ${res.order_id}`);
+            onSuccess();
+          } else {
+            addToast(`Order rejected: ${res.error || "Unknown error"}`, true);
+          }
+        } catch {
+          addToast("Network error placing direct order.", true);
+        } finally {
+          setPlacing(false);
+        }
+      };
+
+      useEffect(() => {
+        const wrap = btnWrapRef.current;
+        if (!wrap) return;
+        wrap.innerHTML = "";
+        if (!execution?.can_execute || !confirmLive) return;
+        const btn = document.createElement("button");
+        btn.id = "kite-launch-btn";
+        btn.type = "button";
+        btn.className = "lg-pill";
+        btn.textContent = "Kite Popup ↗";
+        btn.disabled = safeQty <= 0 || (orderType === "LIMIT" && effectivePrice <= 0);
+        wrap.appendChild(btn);
+
+        if (!KITE_API_KEY || typeof window.KiteConnect === "undefined") {
+          btn.onclick = () => addToast(!KITE_API_KEY ? "KITE_API_KEY missing in config." : "Kite Publisher JS still loading.", true);
+          return;
+        }
+        window.KiteConnect.ready(() => {
+          const kite = new window.KiteConnect(KITE_API_KEY);
+          const orderObj = {
+            exchange,
+            tradingsymbol,
+            transaction_type: transaction,
+            quantity: safeQty,
+            product: "MIS",
+            order_type: orderType
+          };
+          if (orderType === "LIMIT") orderObj.price = effectivePrice;
+          kite.add(orderObj);
+          kite.finished(status => { if (status === "success") onSuccess(); });
+          kite.link("#kite-launch-btn");
+        });
+      }, [safeQty, effectivePrice, orderType, exchange, tradingsymbol, transaction, execution?.can_execute, confirmLive, addToast, onSuccess]);
+
+      const tickColor = liveQuote.dir === "up" ? "tick-up" : (liveQuote.dir === "down" ? "tick-down" : "");
+      const tickArrow = liveQuote.dir === "up" ? "▲" : (liveQuote.dir === "down" ? "▼" : "•");
+
+      return html`
+        <div className="lg-modal-backdrop" onClick=${e => { if (e.target === e.currentTarget) onClose(); }}>
+          <section className="lg-panel p-3 p-md-4" style=${{ width: "min(580px, 100%)", maxHeight: "90dvh", overflowY: "auto" }}>
+            <div className="d-flex justify-content-between align-items-start mb-3">
+              <div>
+                <h2 className="m-0 fw-semibold" style=${{ fontSize: "17px" }}>Review Kite ${orderType === "MARKET" ? "Market" : "Limit"} Order</h2>
+                <div className="text-muted" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"11𝑝𝑥">{zeroIpReady ? "Direct API execution via Zero IP static IPv6 (or use Kite Popup)." : "Set ZERO_IP_API_KEY & ZERO_IP_IPV6 on Render for 1-tap direct orders, or use Kite Popup."}</div>
+              </div>
+              <button type="button" className="btn-close" onClick=${onClose}></button>
+            </div>
+
+
+            ${!execution?.can_execute && html`
+              <div className="execution-lock mb-3">
+                <b className="text-danger">🔒 Live execution locked.</b> ${!execution?.enabled ? "LIVE_TRADING_ENABLED is off." : !execution?.authenticated ? "Authenticate Kite for today." : !execution?.zero_ip_ready ? "The static-IP order route is not ready." : "The market session is closed."} Use the green Paper button for simulation.
+              </div>
+            `}
+
+            <!-- Real-Time Live Price Ticker + Sync/Swap Control -->
+            <div className="live-ticker-bar mb-3">
+              <div className="d-flex align-items-center gap-2">
+                <span className="tick-dot"></span>
+                <span className="text-muted fw-semibold" style=${{ fontSize: "10.5px" }}>LIVE MARKET</span>
+                <span className=${`fw-bold ${tickColor}`} style=${{ fontSize: "16px" }}>
+                  ${money(liveQuote.ltp)} ${tickArrow}
+                </span>
+                ${liveQuote.pct != null && html`
+                  <span className=${`fw-semibold ${liveQuote.pct >= 0 ? "text-success" : "text-danger"}`} style=${{ fontSize: "11px" }}>
+                    (𝑙𝑖𝑣𝑒𝑄𝑢𝑜𝑡𝑒.𝑝𝑐𝑡>=0?"+":""{liveQuote.pct.toFixed(2)}%)
+                  </span>
+                `}
+              </div>
+              <div className="d-flex align-items-center gap-1">
+                <button
+                  type="button"
+                  className="lg-pill"
+                  style=${{ padding: "4px 10px", fontSize: "10.5px" }}
+                  disabled=${syncingPrice}
+                  title="Fetch live market price & swap Market/Limit"
+                  onClick=${() => syncLiveMarketPrice(true)}
+                >
+                  ${syncingPrice ? "Syncing…" : `⇄ ${orderType === "MARKET" ? "Sync & Swap to Limit" : "Sync & Swap to Market"}`}
+                </button>
+              </div>
+            </div>
+
+            <div className="row g-2 mb-3">
+              <div className="col-12 col-sm-6"><div className="lg-subcard p-2"><span className="text-muted d-block" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"9𝑝𝑥">𝑆𝑌𝑀𝐵𝑂𝐿</𝑠𝑝𝑎𝑛><𝑏𝑠𝑡𝑦𝑙𝑒={{ fontSize: "12px" }}>${tradingsymbol}</b></div></div>
+              <div className="col-6 col-sm-3"><div className="lg-subcard p-2"><span className="text-muted d-block" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"9𝑝𝑥">𝐸𝑋𝐶𝐻𝐴𝑁𝐺𝐸</𝑠𝑝𝑎𝑛><𝑏𝑠𝑡𝑦𝑙𝑒={{ fontSize: "12px" }}>${exchange}</b></div></div>
+              <div className="col-6 col-sm-3"><div className="lg-subcard p-2"><span className="text-muted d-block" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"9𝑝𝑥">𝑆𝐼𝐷𝐸</𝑠𝑝𝑎𝑛><𝑏𝑠𝑡𝑦𝑙𝑒={{ fontSize: "12px" }}>${transaction}</b></div></div>
+
+              <div className="col-6 col-sm-4">
+                <div className="lg-subcard p-2">
+                  <span className="text-muted d-block mb-1" style=${{ fontSize: "9px" }}>QUANTITY</span>
+                  <input type="number" className="form-control form-control-sm fw-semibold" min=𝑒𝑥𝑐ℎ𝑎𝑛𝑔𝑒==="𝑁𝐹𝑂"?𝑙𝑜𝑡:1𝑠𝑡𝑒𝑝={exchange === "NFO" ? lot : 1} value=𝑞𝑡𝑦𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e => setQty(e.target.value)} />
+                </div>
+              </div>
+              <div className="col-6 col-sm-4">
+                <div className="lg-subcard p-2">
+                  <div className="d-flex justify-content-between align-items-center mb-1">
+                    <span className="text-muted" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"9𝑝𝑥">{orderType === "MARKET" ? "MARKET PRICE (LIVE)" : "LIMIT PRICE (₹)"}</span>
+                    <button type="button" className="border-0 bg-transparent p-0 text-primary fw-semibold" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"9.5𝑝𝑥",𝑐𝑢𝑟𝑠𝑜𝑟:"𝑝𝑜𝑖𝑛𝑡𝑒𝑟"𝑜𝑛𝐶𝑙𝑖𝑐𝑘={() => syncLiveMarketPrice(false)}>↻ Sync</button>
+                  </div>
+                  ${orderType === "MARKET" ? html`
+                    <div className="form-control form-control-sm fw-semibold bg-transparent text-muted" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"12𝑝𝑥">𝑀𝑎𝑟𝑘𝑒𝑡({money(liveQuote.ltp)})</div>
+                  ` : html`
+                    <input type="number" className="form-control form-control-sm fw-semibold" min="0.05" step="0.05" value=𝑝𝑟𝑖𝑐𝑒𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e => setPrice(e.target.value)} />
+                  `}
+                </div>
+              </div>
+              <div className="col-12 col-sm-4">
+                <div className="lg-subcard p-2 h-100 d-flex flex-column justify-content-center">
+                  <span className="text-muted d-block mb-1" style=${{ fontSize: "9px" }}>ORDER TYPE</span>
+                  <div className="d-flex gap-1">
+                    <button type="button" className=${`freq-pill flex-grow-1 ${orderType === "MARKET" ? "active" : ""}`} onClick=${() => setOrderType("MARKET")}>MARKET</button>
+                    <button type="button" className=${`freq-pill flex-grow-1 ${orderType === "LIMIT" ? "active" : ""}`} onClick=${() => { setPrice(liveQuote.ltp.toFixed(2)); setOrderType("LIMIT"); }}>LIMIT</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg-subcard p-3 mb-2 d-flex justify-content-between align-items-center">
+              <div>
+                <div className="text-muted" style=${{ fontSize: "10px" }}>Estimated Requirement</div>
+                <div className=${`fw-semibold ${fits ? "text-success" : "text-danger"}`} style=${{ fontSize: "15px" }}>${money(estMargin)}</div>
+              </div>
+              <div className="text-end">
+                <div className="text-muted" style=${{ fontSize: "10px" }}>Available Cash</div>
+                <div className="fw-semibold" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"15𝑝𝑥">{fundsVisible && funds.ok ? money(availCash) : "₹•••••"}</div>
+              </div>
+            </div>
+
+            <label className="lg-subcard p-2 px-3 mt-2 d-flex gap-2 align-items-start" style=${{ fontSize: "10.5px" }}>
+              <input type="checkbox" className="form-check-input mt-0" checked=𝑐𝑜𝑛𝑓𝑖𝑟𝑚𝐿𝑖𝑣𝑒𝑑𝑖𝑠𝑎𝑏𝑙𝑒𝑑={!execution?.can_execute} onChange=${e => setConfirmLive(e.target.checked)} />
+              <span><b>Real-money confirmation:</b> I reviewed symbol, side, quantity, order type, price, margin and market session. Send a live broker order.</span>
+            </label>
+
+            <div className="d-flex flex-wrap justify-content-end gap-2 mt-3">
+              <button type="button" className="lg-pill" onClick=${onClose}>Cancel</button>
+              <div ref=${btnWrapRef}></div>
+              <button type="button" className="lg-trade-btn" disabled=𝑝𝑙𝑎𝑐𝑖𝑛𝑔||𝑠𝑎𝑓𝑒𝑄𝑡𝑦<=0||(𝑜𝑟𝑑𝑒𝑟𝑇𝑦𝑝𝑒==="𝐿𝐼𝑀𝐼𝑇"&&𝑒𝑓𝑓𝑒𝑐𝑡𝑖𝑣𝑒𝑃𝑟𝑖𝑐𝑒<=0)𝑜𝑛𝐶𝑙𝑖𝑐𝑘={executeDirectOrder}>
+                ${placing ? "Placing Order…" : `⚡ Place ${orderType} Order`}
+              </button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function PaperTradingPanel({ mode = "desk", livePrices = {}, addToast }) {
+      const [trades, setTrades] = useState([]);
+      const [loading, setLoading] = useState(true);
+      const [syncingPrices, setSyncingPrices] = useState(false);
+      const [closingId, setClosingId] = useState(null);
+      const [form, setForm] = useState({ symbol: "", side: "LONG", entry: "", stop: "", target: "", quantity: "1", scenario: "", notes: "" });
+
+      const loadTrades = useCallback(async () => {
+        try {
+          const r = await fetch("/api/paper-trades", { cache: "no-store" });
+          const d = await r.json();
+          setTrades(Array.isArray(d?.trades) ? d.trades : []);
+        } catch {
+          addToast("Could not load paper trades.", true);
+        } finally {
+          setLoading(false);
+        }
+      }, [addToast]);
+
+      useEffect(() => {
+        loadTrades();
+        const id = setInterval(loadTrades, 15000);
+        return () => clearInterval(id);
+      }, [loadTrades]);
+
+      const syncOpenLivePrices = useCallback(async () => {
+        const openSyms = [...new Set(trades.filter(t => t.status === "OPEN").map(t => t.symbol).filter(Boolean))];
+        if (!openSyms.length) {
+          addToast("No open paper trades to sync.");
+          return;
+        }
+        setSyncingPrices(true);
+        try {
+          const resp = await fetch(`/api/live-price?${new URLSearchParams({ symbols: openSyms.join(",") })}`, { cache: "no-store" });
+          const res = await resp.json();
+          if (!res.ok || !res.prices) {
+            addToast(res.error || "Live market prices unavailable.", true);
+            return;
+          }
+          const priceMap = {};
+          Object.entries(res.prices).forEach(([sym, info]) => {
+            if (info && Number(info.ltp) > 0) priceMap[sym] = Number(info.ltp);
+          });
+          if (Object.keys(priceMap).length) {
+            await fetch("/api/paper-trades/mark", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ prices: priceMap })
+            });
+            addToast(`Live prices synced for 𝑂𝑏𝑗𝑒𝑐𝑡.𝑘𝑒𝑦𝑠(𝑝𝑟𝑖𝑐𝑒𝑀𝑎𝑝).𝑙𝑒𝑛𝑔𝑡ℎ𝑜𝑝𝑒𝑛𝑡𝑟𝑎𝑑𝑒{Object.keys(priceMap).length === 1 ? "" : "s"}.`);
+            await loadTrades();
+          } else {
+            addToast("No live prices returned from Kite.", true);
+          }
+        } catch {
+          addToast("Network error fetching live prices.", true);
+        } finally {
+          setSyncingPrices(false);
+        }
+      }, [trades, addToast, loadTrades]);
+
+      const getLiveTradePrice = (t) => {
+        const wsTick = livePrices?.[normName(t.symbol)]?.ltp;
+        return wsTick != null ? Number(wsTick) : (t.ltp != null ? Number(t.ltp) : null);
+      };
+
+      const openTrades = trades.filter(t => t.status === "OPEN");
+      const closedTrades = trades.filter(t => t.status === "CLOSED");
+      const closedPnl = closedTrades.reduce((s, t) => s + finite(t.pnl), 0);
+      const unrealPnl = openTrades.reduce((s, t) => {
+        const ltp = getLiveTradePrice(t);
+        if (ltp != null) {
+          return s + (ltp - finite(t.entry)) * finite(t.quantity) * (t.side === "LONG" ? 1 : -1);
+        }
+        return s + finite(t.unrealized_pnl);
+      }, 0);
+
+      const submitTrade = async (e) => {
+        e.preventDefault();
+        try {
+          const r = await fetch("/api/paper-trades", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(form)
+          });
+          const d = await r.json();
+          if (!r.ok) {
+            addToast(d.error || "Could not create paper trade.", true);
+            return;
+          }
+          addToast(`Simulated ${form.side} trade opened for ${form.symbol.toUpperCase()}.`);
+          setForm({ symbol: "", side: "LONG", entry: "", stop: "", target: "", quantity: "1", scenario: "", notes: "" });
+          loadTrades();
+        } catch {
+          addToast("Network error creating paper trade.", true);
+        }
+      };
+
+      const closeAtMarket = async (trade) => {
+        if (closingId) return;
+        setClosingId(trade.id);
+        try {
+          let exitPx = null;
+          try {
+            const r = await fetch(`/api/live-price?${new URLSearchParams({ symbol: trade.symbol })}`, { cache: "no-store" });
+            const res = await r.json();
+            if (res.ok && Number(res.ltp) > 0) exitPx = Number(res.ltp);
+          } catch {}
+          if (exitPx == null) exitPx = getLiveTradePrice(trade);
+          if (exitPx == null || exitPx <= 0) {
+            addToast(`Live market price unavailable for ${trade.symbol}. Use Custom exit or login to Kite.`, true);
+            return;
+          }
+          const resp = await fetch(`/api/paper-trades/${trade.id}/close`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ exit: exitPx, notes: "Closed @ Market" })
+          });
+          const res = await resp.json();
+          if (!resp.ok) {
+            addToast(res.error || "Could not close paper trade.", true);
+            return;
+          }
+          addToast(`Closed 𝑡𝑟𝑎𝑑𝑒.𝑠𝑦𝑚𝑏𝑜𝑙@𝑀𝑎𝑟𝑘𝑒𝑡₹{numFmt(exitPx)} (P&L ${money(res.trade?.pnl || 0)})`);
+          loadTrades();
+        } catch {
+          addToast("Network error closing paper trade.", true);
+        } finally {
+          setClosingId(null);
+        }
+      };
+
+      const closeAtCustomPrice = async (id) => {
+        const px = window.prompt("Custom simulated exit price?");
+        if (px === null || !px.trim()) return;
+        try {
+          const r = await fetch(`/api/paper-trades/${id}/close`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ exit: Number(px), notes: "Closed @ Custom Price" })
+          });
+          const d = await r.json();
+          if (!r.ok) {
+            addToast(d.error || "Could not close paper trade.", true);
+            return;
+          }
+          addToast("Paper trade closed.");
+          loadTrades();
+        } catch {
+          addToast("Network error closing paper trade.", true);
+        }
+      };
+
+      return html`
+        <div>
+          <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <div>
+              <h2 className="h6 fw-semibold m-0">${mode === "journal" ? "Trading Journal" : "Paper Trading Desk"}</h2>
+              <div className="text-muted" style=${{ fontSize: "11px" }}>Simulation only · 1-tap live market price sync & close</div>
+            </div>
+            <div className="d-flex gap-2">
+              <button type="button" className="lg-pill active-blue" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"10.5𝑝𝑥"𝑑𝑖𝑠𝑎𝑏𝑙𝑒𝑑={syncingPrices} onClick=${syncOpenLivePrices}>
+                ${syncingPrices ? "Syncing…" : "⚡ Live Prices"}
+              </button>
+              <button type="button" className="lg-pill" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"10.5𝑝𝑥"𝑜𝑛𝐶𝑙𝑖𝑐𝑘={loadTrades}>↻ Refresh</button>
+            </div>
+          </div>
+
+          <div className="row g-2 mb-3">
+            <div className="col-6 col-md-3">
+              <div className="lg-subcard p-3">
+                <div className="text-muted" style=${{ fontSize: "10px" }}>CLOSED P&L</div>
+                <div className=${`fw-semibold fs-5 ${closedPnl >= 0 ? "text-success" : "text-danger"}`}>${money(closedPnl)}</div>
+              </div>
+            </div>
+            <div className="col-6 col-md-3">
+              <div className="lg-subcard p-3">
+                <div className="text-muted" style=${{ fontSize: "10px" }}>OPEN TRADES</div>
+                <div className="fw-semibold fs-5">${openTrades.length}</div>
+              </div>
+            </div>
+            <div className="col-6 col-md-3">
+              <div className="lg-subcard p-3">
+                <div className="text-muted" style=${{ fontSize: "10px" }}>UNREALIZED P&L</div>
+                <div className=${`fw-semibold fs-5 ${unrealPnl >= 0 ? "text-success" : "text-danger"}`}>${money(unrealPnl)}</div>
+              </div>
+            </div>
+            <div className="col-6 col-md-3">
+              <div className="lg-subcard p-3">
+                <div className="text-muted" style=${{ fontSize: "10px" }}>CLOSED TRADES</div>
+                <div className="fw-semibold fs-5">${closedTrades.length}</div>
+              </div>
+            </div>
+          </div>
+
+          ${mode === "desk" && html`
+            <form className="lg-subcard p-3 mb-3" onSubmit=${submitTrade}>
+              <div className="fw-semibold mb-2" style=${{ fontSize: "12.5px" }}>Open Simulated Trade</div>
+              <div className="row g-2">
+                <div className="col-6 col-md-3"><input className="form-control form-control-sm" placeholder="Symbol (e.g. RELIANCE)" required value=𝑓𝑜𝑟𝑚.𝑠𝑦𝑚𝑏𝑜𝑙𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e => setForm({ ...form, symbol: e.target.value })} /></div>
+                <div className="col-6 col-md-2">
+                  <select className="form-select form-select-sm" value=𝑓𝑜𝑟𝑚.𝑠𝑖𝑑𝑒𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e => setForm({ ...form, side: e.target.value })}>
+                    <option value="LONG">LONG</option>
+                    <option value="SHORT">SHORT</option>
+                  </select>
+                </div>
+                <div className="col-4 col-md-2"><input className="form-control form-control-sm" type="number" step="0.01" placeholder="Entry" required value=𝑓𝑜𝑟𝑚.𝑒𝑛𝑡𝑟𝑦𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e => setForm({ ...form, entry: e.target.value })} /></div>
+                <div className="col-4 col-md-2"><input className="form-control form-control-sm" type="number" step="0.01" placeholder="Stop Loss" required value=𝑓𝑜𝑟𝑚.𝑠𝑡𝑜𝑝𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e => setForm({ ...form, stop: e.target.value })} /></div>
+                <div className="col-4 col-md-2"><input className="form-control form-control-sm" type="number" step="0.01" placeholder="Target" required value=𝑓𝑜𝑟𝑚.𝑡𝑎𝑟𝑔𝑒𝑡𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e => setForm({ ...form, target: e.target.value })} /></div>
+                <div className="col-4 col-md-1"><input className="form-control form-control-sm" type="number" min="1" placeholder="Qty" required value=𝑓𝑜𝑟𝑚.𝑞𝑢𝑎𝑛𝑡𝑖𝑡𝑦𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e => setForm({ ...form, quantity: e.target.value })} /></div>
+                <div className="col-8 col-md-4"><input className="form-control form-control-sm" placeholder="Setup / Scenario" value=𝑓𝑜𝑟𝑚.𝑠𝑐𝑒𝑛𝑎𝑟𝑖𝑜𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e => setForm({ ...form, scenario: e.target.value })} /></div>
+                <div className="col-12 col-md-5"><input className="form-control form-control-sm" placeholder="Trade thesis / journal notes" value=𝑓𝑜𝑟𝑚.𝑛𝑜𝑡𝑒𝑠𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e => setForm({ ...form, notes: e.target.value })} /></div>
+                <div className="col-12 col-md-3 d-grid"><button type="submit" className="lg-trade-btn">Create Paper Trade</button></div>
+              </div>
+            </form>
+          `}
+
+          <div className="lg-subcard p-3">
+            <div className="fw-semibold mb-2" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"12.5𝑝𝑥">{mode === "journal" ? "Trade History & Notes" : "Simulated Trade Ledger"}</div>
+            <div className="table-responsive">
+              <table className="table table-sm align-middle mb-0" style=${{ fontSize: "12px" }}>
+                <thead>
+                  <tr>
+                    <th>Symbol</th><th>Side</th><th>Entry</th><th>SL</th><th>Target</th><th>Qty</th><th>Live/Exit</th><th>P&L</th><th>Status</th><th>Notes</th><th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${loading ? html`<tr><td colSpan="11" className="text-muted text-center py-3">Loading paper trades…</td></tr>` :
+                    trades.length === 0 ? html`<tr><td colSpan="11" className="text-muted text-center py-3">No simulated trades yet.</td></tr>` :
+                    trades.slice().reverse().map(t => {
+                      const liveLtp = t.status === "OPEN" ? getLiveTradePrice(t) : null;
+                      const wsDir = livePrices?.[normName(t.symbol)]?.dir;
+                      const tickCls = wsDir === "up" ? "tick-up" : (wsDir === "down" ? "tick-down" : "");
+                      const val = t.status === "OPEN"
+                        ? (liveLtp != null ? (liveLtp - finite(t.entry)) * finite(t.quantity) * (t.side === "LONG" ? 1 : -1) : finite(t.unrealized_pnl))
+                        : finite(t.pnl);
+                      return html`
+                        <tr key=${t.id}>
+                          <td className="fw-semibold">${t.symbol}</td>
+                          <td><span className=${`dir-tag ${t.side === "SHORT" ? "short" : "long"}`}>${t.side}</span></td>
+                          <td>${numFmt(t.entry)}</td>
+                          <td>${numFmt(t.stop)}</td>
+                          <td>${numFmt(t.target)}</td>
+                          <td>${t.quantity}</td>
+                          <td className=${`fw-semibold ${t.status === "OPEN" ? tickCls : ""}`}>${t.status === "OPEN" ? (liveLtp != null ? numFmt(liveLtp) : "—") : numFmt(t.exit)}</td>
+                          <td className=${`fw-semibold ${val >= 0 ? "text-success" : "text-danger"}`}>${money(val)}</td>
+                          <td><span className=${`badge rounded-pill ${t.status === "OPEN" ? "text-bg-primary" : "text-bg-secondary"}`}>${t.status}</span></td>
+                          <td className="text-muted" style=𝑚𝑎𝑥𝑊𝑖𝑑𝑡ℎ:"180𝑝𝑥">{t.notes || t.scenario || "—"}</td>
+                          <td>
+                            ${t.status === "OPEN" ? html`
+                              <div className="d-flex gap-1 align-items-center">
+                                <button
+                                  type="button"
+                                  className="lg-pill active-blue"
+                                  style=${{ padding: "3px 9px", fontSize: "10px", whiteSpace: "nowrap" }}
+                                  disabled=${closingId === t.id}
+                                  onClick=${() => closeAtMarket(t)}
+                                >
+                                  ${closingId === t.id ? "Closing…" : "Close @ Mkt"}
+                                </button>
+                                <button
+                                  type="button"
+                                  className="lg-pill"
+                                  title="Close at custom price"
+                                  style=${{ padding: "3px 7px", fontSize: "10px" }}
+                                  onClick=${() => closeAtCustomPrice(t.id)}
+                                >
+                                  ✎
+                                </button>
+                              </div>
+                            ` : "—"}
+                          </td>
+                        </tr>
+                      `;
+                    })
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function SignalJournalPanel({ addToast }) {
+      const [rows, setRows] = useState([]);
+      const [loading, setLoading] = useState(true);
+      const [stage, setStage] = useState("all");
+      const load = useCallback(async () => {
+        setLoading(true);
+        try {
+          const r = await fetch("/api/signal-journal?limit=200", { cache: "no-store" });
+          const d = await r.json();
+          if (!r.ok || !d.ok) throw new Error(d.error || "Journal unavailable");
+          setRows(Array.isArray(d.records) ? [...d.records].reverse() : []);
+        } catch (e) { addToast(e.message || "Could not load signal journal.", true); }
+        finally { setLoading(false); }
+      }, [addToast]);
+      useEffect(() => { load(); }, [load]);
+      const filtered = rows.filter(r => stage === "all" || r.stage === stage);
+      return html`
+        <div>
+          <div className="d-flex flex-wrap justify-content-between gap-2 align-items-center mb-3">
+            <div><h2 className="h6 fw-semibold m-0">Signal Journal</h2><div className="text-muted" style=${{fontSize:"11px"}}>Scanner evidence and risk outcomes · not an order ledger</div></div>
+            <div className="d-flex gap-2"><select className="form-select form-select-sm" value=𝑠𝑡𝑎𝑔𝑒𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e=>setStage(e.target.value)}><option value="all">All stages</option><option value="QUANT_SHORTLIST">Quant shortlist</option><option value="AI_RISK_REVIEW">AI risk review</option></select><button className="lg-pill" onClick=${load}>↻ Refresh</button></div>
+          </div>
+          <div className="table-responsive lg-subcard p-2">
+            <table className="table table-sm align-middle mb-0 journal-table"><thead><tr><th>Recorded</th><th>Symbol</th><th>Stage</th><th>Status</th><th>Direction</th><th>Confidence</th><th>Entry / SL / Target</th><th>Evidence / Reasons</th></tr></thead>
+              <tbody>${loading ? html`<tr><td colSpan="8" className="text-center py-4 text-muted">Loading journal…</td></tr>` : filtered.length ? filtered.map((r,i)=>html`<tr key=${i}><td>𝑟.𝑟𝑒𝑐𝑜𝑟𝑑𝑒𝑑𝑎𝑡?𝑛𝑒𝑤𝐷𝑎𝑡𝑒(𝑟.𝑟𝑒𝑐𝑜𝑟𝑑𝑒𝑑𝑎𝑡).𝑡𝑜𝐿𝑜𝑐𝑎𝑙𝑒𝑆𝑡𝑟𝑖𝑛𝑔("𝑒𝑛−𝐼𝑁",𝑡𝑖𝑚𝑒𝑍𝑜𝑛𝑒:"𝐴𝑠𝑖𝑎/𝐾𝑜𝑙𝑘𝑎𝑡𝑎"):"—"</𝑡𝑑><𝑡{r.symbol||"—"}</b></td><td>𝑟.𝑠𝑡𝑎𝑔𝑒||"—"</𝑡𝑑><𝑡𝑑><𝑠𝑝𝑎𝑛𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒={`badge rounded-pill ${String(r.status).includes("APPROVED")?"text-bg-success":String(r.status).includes("REJECT")?"text-bg-danger":"text-bg-secondary"}`}>${r.status||"—"}</span></td><td>𝑟.𝑑𝑖𝑟𝑒𝑐𝑡𝑖𝑜𝑛||"—"</𝑡𝑑><𝑡𝑑>{r.ai_confidence!=null?`${finite(r.ai_confidence).toFixed(0)}%`:(r.quant_deep_score!=null?finite(r.quant_deep_score).toFixed(1):"—")}</td><td>${[r.entry,r.stop,r.target].map(v=>v==null?"—":numFmt(v)).join(" / ")}</td><td className="text-muted">${[...(r.risk_reasons||[]), ...(r.quant_evidence||[])].slice(0,3).join(" · ")||"—"}</td></tr>`) : html`<tr><td colSpan="8" className="text-center py-4 text-muted">No signal-journal records yet. Run a scan first.</td></tr>`}</tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function ReplayLab({ addToast }) {
+      const [csvText, setCsvText] = useState("");
+      const [fileName, setFileName] = useState("");
+      const [busy, setBusy] = useState(false);
+      const [result, setResult] = useState(null);
+      const [cfg, setCfg] = useState({capital:"100000",risk_per_trade_pct:"1",max_position_value_pct:"25",opening_range_minutes:"15",reward_risk:"2",slippage_bps:"5",charges_bps:"12"});
+      const pick = e => { const f=e.target.files?.[0]; if(!f)return; if(f.size>1000000){addToast("Replay CSV must be 1 MB or smaller.",true);return;} const reader=new FileReader(); reader.onload=()=>{setCsvText(String(reader.result||""));setFileName(f.name);setResult(null);}; reader.readAsText(f); };
+      const run = async () => { if(!csvText.trim()){addToast("Choose an OHLCV CSV first.",true);return;} setBusy(true); try { const r=await fetch("/api/replay",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({csv_text:csvText,...Object.fromEntries(Object.entries(cfg).map(([k,v])=>[k,Number(v)]))})}); const d=await r.json(); if(!r.ok||!d.ok)throw new Error(d.error||"Replay failed"); setResult(d); addToast(`Replay complete: 𝑑.𝑠𝑢𝑚𝑚𝑎𝑟𝑦.𝑡𝑟𝑎𝑑𝑒𝑐𝑜𝑢𝑛𝑡𝑡𝑟𝑎𝑑𝑒{d.summary.trade_count===1?"":"s"}.`); } catch(e){addToast(e.message||"Replay failed.",true);} finally{setBusy(false);} };
+      const sm=result?.summary;
+      return html`<div>
+        <div className="d-flex justify-content-between align-items-start gap-2 mb-3"><div><h2 className="h6 fw-semibold m-0">Replay Lab · Opening-Range Baseline</h2><div className="text-muted" style=${{fontSize:"11px"}}>Offline, deterministic and isolated from live execution</div></div><span className="badge rounded-pill text-bg-success">SIMULATION ONLY</span></div>
+        <div className="replay-note mb-3"><b>How to use:</b> export point-in-time intraday bars as CSV with <code>timestamp,symbol,open,high,low,close,volume</code>. Upload it, set research assumptions, then Run Replay. Results include brokerage, charges and slippage; when stop and target are both touched in one bar, the engine conservatively assumes stop first.</div>
+        <div className="lg-subcard p-3 mb-3"><div className="row g-2 align-items-end"><div className="col-12 col-md-4"><label className="form-label small">OHLCV CSV (max 1 MB)</label><input type="file" accept=".csv,text/csv" className="form-control form-control-sm" onChange=𝑝𝑖𝑐𝑘/><𝑑𝑖𝑣𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒="𝑠𝑚𝑎𝑙𝑙𝑡𝑒𝑥𝑡−𝑚𝑢𝑡𝑒𝑑𝑚𝑡−1">{fileName||"No file selected"}</div></div>${[["capital","Capital ₹"],["risk_per_trade_pct","Risk % / trade"],["max_position_value_pct","Max position %"],["opening_range_minutes","Opening range min"],["reward_risk","Reward:risk"],["slippage_bps","Slippage bps"],["charges_bps","Charges bps"]].map(([k,l])=>html`<div className="col-6 col-md"><label className="form-label small">${l}</label><input type="number" step="0.01" className="form-control form-control-sm" value=𝑐𝑓𝑔[𝑘]𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e=>setCfg({...cfg,[k]:e.target.value})}/></div>`)}<div className="col-12 col-md-auto"><button className="lg-trade-btn" disabled=𝑏𝑢𝑠𝑦||!𝑐𝑠𝑣𝑇𝑒𝑥𝑡𝑜𝑛𝐶𝑙𝑖𝑐𝑘={run}>${busy?"Running…":"Run Replay"}</button></div></div></div>
+        ${sm&&html`<div><div className="row g-2 mb-3">${[["Trades",sm.trade_count],["Win rate",`𝑠𝑚.𝑤𝑖𝑛𝑟𝑎𝑡𝑒𝑝𝑐𝑡%`],["𝑁𝑒𝑡𝑃&𝐿",𝑚𝑜𝑛𝑒𝑦(𝑠𝑚.𝑛𝑒𝑡𝑝𝑛𝑙)],["𝐶𝑜𝑠𝑡𝑠",𝑚𝑜𝑛𝑒𝑦(𝑠𝑚.𝑐𝑜𝑠𝑡𝑠)],["𝑀𝑎𝑥𝑑𝑟𝑎𝑤𝑑𝑜𝑤𝑛",𝑚𝑜𝑛𝑒𝑦(𝑠𝑚.𝑚{{fontSize:"9px"}}>𝑙</𝑑𝑖𝑣><𝑏>{v}</b></div></div>`)}</div><div className="table-responsive lg-subcard p-2"><table className="table table-sm align-middle mb-0 journal-table"><thead><tr><th>Date</th><th>Symbol</th><th>Entry</th><th>Stop</th><th>Target</th><th>Exit</th><th>Qty</th><th>Reason</th><th>Net P&L</th></tr></thead><tbody>${(result.trades||[]).map((t,i)=>html`<tr key=${i}><td>𝑡.𝑠𝑒𝑠𝑠𝑖𝑜𝑛𝑑𝑎𝑡𝑒</𝑡𝑑><𝑡𝑑><𝑏>{t.symbol}</b></td><td>𝑛𝑢𝑚𝐹𝑚𝑡(𝑡.𝑒𝑛𝑡𝑟𝑦)</𝑡𝑑><𝑡𝑑>{numFmt(t.stop)}</td><td>𝑛𝑢𝑚𝐹𝑚𝑡(𝑡.𝑡𝑎𝑟𝑔𝑒𝑡)</𝑡𝑑><𝑡𝑑>{numFmt(t.exit)}</td><td>𝑡.𝑞𝑢𝑎𝑛𝑡𝑖𝑡𝑦</𝑡𝑑><𝑡𝑑>{t.exit_reason}𝑡.𝑎𝑚𝑏𝑖𝑔𝑢𝑜𝑢𝑠𝑏𝑎𝑟?"⚠":""</𝑡𝑑><𝑡𝑑𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒={t.net_pnl>=0?"text-success":"text-danger"}>${money(t.net_pnl)}</td></tr>`)}</tbody></table></div>${result.truncated&&html`<div className="small text-muted mt-2">Showing the first 250 trades.</div>`}</div>`}
+      </div>`;
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} />`);
+  </script>
+</body>
+</html>
+
+
+

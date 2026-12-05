@@ -19,6 +19,9 @@ KITE_API_KEY=os.getenv("KITE_API_KEY","").strip(); KITE_API_SECRET=os.getenv("KI
 KITE_USER_ID=os.getenv("KITE_USER_ID","").strip(); KITE_PASSWORD=os.getenv("KITE_PASSWORD","").strip()
 KITE_TOTP_SECRET="".join(os.getenv("KITE_TOTP_SECRET","").split()).upper()
 KITE_AUTO_LOGIN_COOLDOWN_SECONDS=_int("KITE_AUTO_LOGIN_COOLDOWN_SECONDS",60)
+LIVE_TRADING_ENABLED=_bool("LIVE_TRADING_ENABLED",False)
+ZERO_IP_API_KEY=os.getenv("ZERO_IP_API_KEY","").strip(); ZERO_IP_IPV6=os.getenv("ZERO_IP_IPV6","").strip()
+ZERO_IP_PROXY_URL=os.getenv("ZERO_IP_PROXY_URL","http://proxy.6.snipy.io:8000").strip()
 KITE_MARKET_OPEN_LOGIN_TIME=os.getenv("KITE_MARKET_OPEN_LOGIN_TIME","09:05").strip()
 TELEGRAM_BOT_TOKEN=os.getenv("TELEGRAM_BOT_TOKEN","").strip(); TELEGRAM_CHAT_ID=os.getenv("TELEGRAM_CHAT_ID","").strip()
 GITHUB_TOKEN=os.getenv("GITHUB_TOKEN","").strip(); GIST_ID=os.getenv("GIST_ID","").strip(); GIST_STATE_FILENAME="kite_assistant_state.json"
@@ -29,6 +32,10 @@ AI_MODEL=os.getenv("AI_MODEL","Gemini 4 Hydrogen").strip().strip('"'); AI_UGDN_I
 AI_WEB_SEARCH=_bool("AI_WEB_SEARCH",False); AI_MAX_TOKENS=_int("AI_MAX_TOKENS",2500); AI_TIMEOUT_SECONDS=_float("AI_TIMEOUT_SECONDS",50.0)
 AI_CHAT_MODELS=["Gemini 4 Hydrogen","Gemini 4 Argon","Gemini 3.1 Pro","GPT 6.2 Astra","Opus 5.5 Fast","Claude Sonnet 5.5","Grok 4.7","Kimi K3.1 Pro","Nano Banana Pro"]
 AI_IMAGE_MODEL=os.getenv("AI_IMAGE_MODEL","Nano Banana Pro").strip().strip('"'); AI_THINKING_BUDGET=_int("AI_THINKING_BUDGET",2048)
+# Conservative capability defaults: broaden only after the upstream provider is verified.
+AI_WEB_SEARCH_MODELS=["Gemini 4 Hydrogen"]
+AI_THINKING_MODELS=[m for m in AI_CHAT_MODELS if m not in {"Grok 4.7", AI_IMAGE_MODEL}]
+AI_DEEP_RESEARCH_MODELS=["Gemini 4 Hydrogen", "Gemini 4 Argon"]
 CHARTINK_REFERER_URL=os.getenv("CHARTINK_REFERER_URL","https://chartink.com/screener/t1-1102396").strip(); CHARTINK_SCAN_CLAUSE=os.getenv("CHARTINK_SCAN_CLAUSE","").strip()
 MARKET_HOURS_ONLY=_bool("MARKET_HOURS_ONLY",True); ENABLE_BACKGROUND_LOOP=_bool("ENABLE_BACKGROUND_LOOP",False); SCHEDULER_AUTO_START=_bool("SCHEDULER_AUTO_START",False)
 SCAN_INTERVAL_SECONDS=_int("SCAN_INTERVAL_SECONDS",300); MIN_SCAN_INTERVAL_SECONDS=_int("MIN_SCAN_INTERVAL_SECONDS",60); MAX_SCAN_INTERVAL_SECONDS=_int("MAX_SCAN_INTERVAL_SECONDS",86400)
@@ -49,3 +56,6 @@ KITE_INDEX_INSTRUMENTS={"NIFTY 50":"NSE:NIFTY 50","BANK NIFTY":"NSE:NIFTY BANK",
 DEFAULT_WATCHLIST_SYMBOLS=["RELIANCE","HDFCBANK","ICICIBANK","INFY","TCS","SBIN","AXISBANK","TATAMOTORS"]
 SCAN_PROFILES={"scalping":{"primary":"1minute,5minute","context":"15minute,60minute","horizon":"minutes"},"intraday":{"primary":"5minute,15minute","context":"60minute,day","horizon":"same_day"},"swing":{"primary":"15minute,60minute,day","context":"week","horizon":"days_to_weeks"},"positional":{"primary":"day,week","context":"month","horizon":"weeks_to_months"}}
 PAPER_BROKERAGE_PER_ORDER=_float("PAPER_BROKERAGE_PER_ORDER",20.0); PAPER_SLIPPAGE_BPS=_float("PAPER_SLIPPAGE_BPS",5.0)
+
+
+
