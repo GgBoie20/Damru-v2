@@ -39,3 +39,8 @@ Damru is a research and paper-trading tool, not a broker execution terminal. The
 ## Tests
 
 Run: `python -m unittest discover -s tests -v`
+
+## Dashboard repair note
+The supplied dashboard and AI page in the v2 archive contained malformed JavaScript template syntax, which prevented the browser from rendering them. This repaired package restores the last syntax-valid dashboard and AI chat pages from the preceding Damru index-fix package while retaining the v2 Python backend and project files.
+
+This build is strictly read-only for broker execution: the `/api/place-order` route and live-order modal were removed. Use the Paper Trading workspace for simulated trades. The UI scripts pass Node syntax checks, all Python files compile, the app imports and creates its routes, and the included test suite passes.

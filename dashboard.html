@@ -152,100 +152,6 @@
       cursor: not-allowed;
     }
 
-    /* Distinct White Paper Trading Button on Opportunity Cards */
-    .lg-paper-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      min-height: 34px;
-      padding: 0 12px;
-      border-radius: 13px;
-      border: 1px solid rgba(15, 23, 42, 0.14);
-      background: #ffffff !important;
-      color: #16181d !important;
-      font-size: 11.5px;
-      font-weight: 600;
-      box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.18), inset 0 1px 0 #ffffff;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .lg-paper-btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 18px -6px rgba(15, 23, 42, 0.24);
-    }
-    .lg-paper-btn:disabled { opacity: 0.6; cursor: wait; }
-
-    /* Fresh / All Stream Segmented Toggle */
-    .stream-tabs {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 3px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.65);
-    }
-    .damru-dark .stream-tabs {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.16);
-    }
-    .stream-tab {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.15s ease;
-    }
-    .stream-tab.active {
-      background: linear-gradient(145deg, #638eff 0%, #387ed1 60%, #2563b8 100%);
-      color: #ffffff !important;
-      box-shadow: 0 4px 12px -4px rgba(56, 126, 209, 0.55);
-    }
-
-    /* Live Price Ticker Movement Badge */
-    .live-ticker-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 12px;
-      border-radius: 14px;
-      background: rgba(15, 23, 42, 0.05);
-      border: 1px solid rgba(15, 23, 42, 0.09);
-    }
-    .damru-dark .live-ticker-bar {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(255, 255, 255, 0.14);
-    }
-    .tick-up { color: #10b981 !important; }
-    .tick-down { color: #ef4444 !important; }
-    .tick-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #10b981;
-      display: inline-block;
-      box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
-    }
-
-    /* Stats Panel Bottom-Right Timestamp */
-    .stats-panel-foot {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 6px;
-      padding: 0 4px;
-    }
-
     /* Topbar: 3-Column Grid with Centered Modern Pulse */
     .topbar {
       position: sticky;
@@ -469,10 +375,10 @@
       position: absolute;
       top: calc(100% + 10px);
       right: 0;
-      width: min(256px, calc(100vw - 24px));
+      width: min(305px, calc(100vw - 24px));
       max-height: min(80dvh, 620px);
       overflow-y: auto;
-      padding: 12px;
+      padding: 13px;
       z-index: 80;
     }
     .scan-box-btn {
@@ -871,21 +777,6 @@
     .damru-dark .btn-close { filter: invert(1) grayscale(100%) brightness(200%); }
     .damru-dark .border-top, .damru-dark .border-bottom, .damru-dark .table { border-color: rgba(255, 255, 255, 0.14) !important; color: #f5f4f2 !important; }
     .damru-dark .table > :not(caption) > * > * { background-color: transparent !important; color: #f5f4f2 !important; border-bottom-color: rgba(255, 255, 255, 0.12) !important; }
-
-    .session-label-text { font-size: 10px; font-weight: 650; color: var(--muted); white-space: nowrap; }
-    .mode-safety-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .mode-safety-card { border-radius: 16px; padding: 11px 13px; border: 1px solid var(--line); background: rgba(255,255,255,.58); }
-    .mode-safety-card.live { border-color: rgba(239,68,68,.25); background: rgba(254,242,242,.72); }
-    .mode-safety-card.paper { border-color: rgba(16,185,129,.24); background: rgba(236,253,245,.72); }
-    .damru-dark .mode-safety-card { background: rgba(15,23,42,.45); }
-    .mode-kicker { font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-    .mode-copy { font-size: 10.5px; color: var(--muted); line-height: 1.35; }
-    .execution-lock { border: 1px solid rgba(239,68,68,.24); background: rgba(254,242,242,.85); border-radius: 14px; padding: 10px 12px; font-size: 11px; }
-    .damru-dark .execution-lock { background: rgba(127,29,29,.18); }
-    .journal-table { min-width: 760px; font-size: 10.5px; }
-    .journal-table th { color: var(--muted); font-size: 9px; letter-spacing: .05em; text-transform: uppercase; }
-    .replay-note { border-left: 3px solid #8b5cf6; background: rgba(139,92,246,.07); border-radius: 10px; padding: 10px 12px; font-size: 11px; }
-    @media (max-width: 700px) { .mode-safety-grid { grid-template-columns: 1fr; } .session-label-text { display: none; } }
   </style>
 </head>
 <body>
@@ -917,45 +808,10 @@
         "NIFTY 50": "NSE:NIFTY", "NIFTY": "NSE:NIFTY", "SENSEX": "BSE:SENSEX",
         "BANK NIFTY": "NSE:BANKNIFTY", "BANKNIFTY": "NSE:BANKNIFTY",
         "FINNIFTY": "NSE:CNXFINANCE", "GIFT NIFTY": "NSEIX:NIFTY",
-        "NIFTY FIN SERVICE": "NSE:CNXFINANCE"
+        "NIFTY FIN SERVICE": "NSE:CNXFINANCE", "SENSEX": "BSE:SENSEX"
       };
       if (raw.includes(":")) return raw.replace(/\s+/g, "");
       return map[raw] || `NSE:${raw.replace(/[^A-Z0-9&-]/g, "")}`;
-    }
-
-    function kiteChartLinksFor(symbol, meta) {
-      const raw = String(symbol || "NIFTY 50").trim().toUpperCase();
-      const idxMap = {
-        "NIFTY 50": { exchange: "NSE", tradingsymbol: "NIFTY 50", token: 256265 },
-        "NIFTY": { exchange: "NSE", tradingsymbol: "NIFTY 50", token: 256265 },
-        "BANK NIFTY": { exchange: "NSE", tradingsymbol: "NIFTY BANK", token: 260105 },
-        "BANKNIFTY": { exchange: "NSE", tradingsymbol: "NIFTY BANK", token: 260105 },
-        "FINNIFTY": { exchange: "NSE", tradingsymbol: "NIFTY FIN SERVICE", token: 257801 },
-        "NIFTY FIN SERVICE": { exchange: "NSE", tradingsymbol: "NIFTY FIN SERVICE", token: 257801 },
-        "SENSEX": { exchange: "BSE", tradingsymbol: "SENSEX", token: 265 }
-      };
-      const known = idxMap[raw] || null;
-      const exchange = (meta && meta.exchange) || (known && known.exchange) || (raw.includes(":") ? raw.split(":")[0] : "NSE");
-      const kSym = (meta && meta.kite_tradingsymbol) || (known && known.tradingsymbol) || (raw.includes(":") ? raw.split(":")[1] : raw);
-      const token = (meta && meta.instrument_token) || (known && known.token) || null;
-      const pathTail = token
-        ? `𝑒𝑛𝑐𝑜𝑑𝑒𝑈𝑅𝐼𝐶𝑜𝑚𝑝𝑜𝑛𝑒𝑛𝑡(𝑒𝑥𝑐ℎ𝑎𝑛𝑔𝑒)/{encodeURIComponent(kSym)}/${encodeURIComponent(token)}`
-        : `𝑒𝑛𝑐𝑜𝑑𝑒𝑈𝑅𝐼𝐶𝑜𝑚𝑝𝑜𝑛𝑒𝑛𝑡(𝑒𝑥𝑐ℎ𝑎𝑛𝑔𝑒)/{encodeURIComponent(kSym)}`;
-
-      const webUrl = `https://kite.zerodha.com/chart/ext/tvc/${pathTail}`;
-      const ua = typeof navigator !== "undefined" ? (navigator.userAgent || "") : "";
-      const isMobile = /Android|iPhone|iPad|iPod/i.test(ua) || (typeof navigator !== "undefined" && navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-      return { href: webUrl, webUrl, isMobile };
-    }
-
-    function openInKiteApp(e, symbol, meta) {
-      const { webUrl, isMobile } = kiteChartLinksFor(symbol, meta);
-      if (isMobile) {
-        // Direct HTTPS navigation: hands off to Kite app if supported, otherwise opens Kite Web chart directly (never Play Store)
-        return;
-      }
-      if (e && e.preventDefault) e.preventDefault();
-      window.open(webUrl, "_blank", "noopener,noreferrer");
     }
 
     function zoneTone(v) {
@@ -1054,7 +910,7 @@
       `;
     }
 
-    function KiteChart({ symbol, tf, activeSignal, onInstrumentMeta }) {
+    function KiteChart({ symbol, tf, activeSignal }) {
       const containerRef = useRef(null);
       const chartRef = useRef(null);
       const seriesRef = useRef(null);
@@ -1101,19 +957,11 @@
       useEffect(() => {
         let cancelled = false;
         async function loadCandles() {
-          setStatus(`Loading 𝑠𝑦𝑚𝑏𝑜𝑙({tf === "D" ? "1D" : tf + "m"})…`);
+          setStatus(`Loading ${symbol} (${tf === "D" ? "1D" : tf + "m"})…`);
           try {
             const resp = await fetch(`/api/candles?${new URLSearchParams({ symbol, tf })}`, { cache: "no-store" });
             const json = await resp.json();
             if (cancelled) return;
-            if (onInstrumentMeta && (json.instrument_token || json.kite_tradingsymbol)) {
-              onInstrumentMeta({
-                symbol,
-                instrument_token: json.instrument_token || null,
-                exchange: json.exchange || "NSE",
-                kite_tradingsymbol: json.kite_tradingsymbol || symbol
-              });
-            }
             if (!json.ok || !Array.isArray(json.candles) || json.candles.length === 0) {
               setStatus(json.error || "No candle data available. Login to Kite or tap TV ↗.");
               if (seriesRef.current) seriesRef.current.setData([]);
@@ -1143,11 +991,11 @@
         }
         loadCandles();
         return () => { cancelled = true; };
-      }, [symbol, tf, activeSignal, onInstrumentMeta]);
+      }, [symbol, tf, activeSignal]);
 
       return html`
         <div className="chart-frame">
-          <div ref=𝑐𝑜𝑛𝑡𝑎𝑖𝑛𝑒𝑟𝑅𝑒𝑓𝑠𝑡𝑦𝑙𝑒={{ width: "100%", height: "100%" }}></div>
+          <div ref=${containerRef} style=${{ width: "100%", height: "100%" }}></div>
           ${status && html`<div className="chart-overlay">${status}</div>`}
         </div>
       `;
@@ -1161,10 +1009,6 @@
       }, [darkMode]);
       const [feedError, setFeedError] = useState(false);
       const [filter, setFilter] = useState("all");
-      const [streamTab, setStreamTab] = useState("all");
-      const [livePrices, setLivePrices] = useState({});
-      const [wsConnected, setWsConnected] = useState(false);
-      const [paperBusyKey, setPaperBusyKey] = useState(null);
       const [search, setSearch] = useState("");
       const [searchOpen, setSearchOpen] = useState(false);
       const [sort, setSort] = useState(() => localStorage.getItem("ta.sort") || "confidence");
@@ -1181,7 +1025,6 @@
       const [expandedKey, setExpandedKey] = useState(null);
       const [chartSymbol, setChartSymbol] = useState("NIFTY 50");
       const [chartTf, setChartTf] = useState("5");
-      const [chartMetaMap, setChartMetaMap] = useState({});
       const [orderItem, setOrderItem] = useState(null);
       const [toasts, setToasts] = useState([]);
 
@@ -1209,7 +1052,6 @@
       const seenOpportunitiesRef = useRef(new Map());
       const firstLoadRef = useRef(true);
       const fetchingRef = useRef(false);
-      const autoLoginTriedRef = useRef(false);
       const vaultRef = useRef(null);
       const searchRef = useRef(null);
 
@@ -1230,9 +1072,9 @@
         const contract = plan.tradingsymbol || item.strike || item.symbol;
         const zone = item.zone_status || "ACTIVE";
 
-        const title = `${icon} ${item.symbol} — 𝑏𝑖𝑎𝑠𝑊𝑜𝑟𝑑𝑂𝑝𝑝𝑜𝑟𝑡𝑢𝑛𝑖𝑡𝑦({conf}%)`;
+        const title = `${icon} ${item.symbol} — ${biasWord} Opportunity (${conf}%)`;
         const body = `${dir} • ${contract} | Entry: ${fmtLevel(item.entry)} | SL: ${fmtLevel(item.sl)} | T1: ${fmtLevel(item.t1)} • ${zone}`;
-        const uniqueTag = `ta-𝑖𝑡𝑒𝑚.𝑠𝑦𝑚𝑏𝑜𝑙−{dir}-𝑟𝑒𝑎𝑠𝑜𝑛𝑇𝑎𝑔−{Date.now()}`;
+        const uniqueTag = `ta-${item.symbol}-${dir}-${reasonTag}-${Date.now()}`;
 
         showBrowserNotification(title, { body, tag: uniqueTag, renotify: true });
       }, [supportsNotif, notifEnabled]);
@@ -1304,7 +1146,7 @@
       const processWatchlistAlerts = useCallback((watchlist) => {
         const seen = seenOpportunitiesRef.current;
         watchlist.forEach(item => {
-          const key = `𝑖𝑡𝑒𝑚.𝑠𝑦𝑚𝑏𝑜𝑙|{item.direction}|${item.confirmed_at || ""}`;
+          const key = `${item.symbol}|${item.direction}|${item.confirmed_at || ""}`;
           const zone = String(item.zone_status || "").toUpperCase();
           const prevZone = seen.get(key);
 
@@ -1312,7 +1154,7 @@
             if (!prevZone) {
               sendOpportunityNotification(item, "NEW");
               if (audio) playAlertChime();
-              if (notifEnabled || audio) addToast(`New setup: 𝑖𝑡𝑒𝑚.𝑠𝑦𝑚𝑏𝑜𝑙({item.direction})`);
+              if (notifEnabled || audio) addToast(`New setup: ${item.symbol} (${item.direction})`);
             } else if (zone === "NEAR ENTRY" && prevZone !== "NEAR ENTRY") {
               sendOpportunityNotification(item, "ENTRY");
               if (audio && finite(item.confidence) >= 88) playAlertChime();
@@ -1360,21 +1202,6 @@
           }
           processWatchlistAlerts(watchlist);
           firstLoadRef.current = false;
-          if (!normalized.kite_token_ready && normalized.kite_auto_login_configured && !autoLoginTriedRef.current) {
-            autoLoginTriedRef.current = true;
-            addToast("Kite login needed — authenticating via TOTP…");
-            fetch("/kite-auto-login?force=false", { cache: "no-store" })
-              .then(r => r.json())
-              .then(res => {
-                if (res && res.ok) {
-                  addToast("Kite TOTP auto-login succeeded!");
-                  setTimeout(() => fetchDashboard(), 600);
-                } else if (res && res.error) {
-                  addToast(`Kite auto-login: ${res.error}`, true);
-                }
-              })
-              .catch(() => {});
-          }
         } catch {
           setFeedError(true);
         } finally {
@@ -1414,7 +1241,7 @@
           } else if (res.status === "error") {
             addToast(res.error || "AI scan failed.", true);
           } else {
-            addToast(`Manual AI scan complete: 𝑟𝑒𝑠.𝑎𝑙𝑒𝑟𝑡𝑠𝑠𝑒𝑛𝑡||0𝑞𝑢𝑎𝑙𝑖𝑓𝑖𝑒𝑑𝑠𝑒𝑡𝑢𝑝{res.alerts_sent === 1 ? "" : "s"}.`);
+            addToast(`Manual AI scan complete: ${res.alerts_sent || 0} qualified setup${res.alerts_sent === 1 ? "" : "s"}.`);
           }
           await fetchDashboard();
         } catch {
@@ -1430,130 +1257,6 @@
         const id = setInterval(fetchDashboard, 20000);
         return () => clearInterval(id);
       }, [live, fetchDashboard]);
-
-      const wsRef = useRef(null);
-      useEffect(() => {
-        if (!live) {
-          if (wsRef.current) { try { wsRef.current.close(); } catch {} wsRef.current = null; }
-          setWsConnected(false);
-          return;
-        }
-        let closed = false;
-        let retryTimer = null;
-        let delay = 1500;
-
-        const connect = () => {
-          if (closed) return;
-          const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
-          const ws = new WebSocket(`𝑝𝑟𝑜𝑡𝑜//{window.location.host}/ws/prices`);
-          wsRef.current = ws;
-          ws.onopen = () => {
-            delay = 1500;
-            setWsConnected(true);
-            const syms = ["NIFTY 50", "BANK NIFTY", "FINNIFTY", "SENSEX"];
-            (data?.watchlist || []).forEach(i => { if (i.symbol) syms.push(i.symbol); });
-            try { ws.send(JSON.stringify({ type: "subscribe", symbols: [...new Set(syms)] })); } catch {}
-          };
-          ws.onmessage = (evt) => {
-            try {
-              const msg = JSON.parse(evt.data);
-              if (msg.type === "ticks" && msg.ticks) {
-                setLivePrices(prev => {
-                  const next = { ...prev };
-                  Object.entries(msg.ticks).forEach(([sym, info]) => {
-                    const k = normName(sym);
-                    const prevLtp = prev[k]?.ltp ?? null;
-                    const newLtp = Number(info.ltp);
-                    if (!Number.isFinite(newLtp) || newLtp <= 0) return;
-                    const dir = prevLtp == null ? "flat" : (newLtp > prevLtp ? "up" : (newLtp < prevLtp ? "down" : (prev[k]?.dir || "flat")));
-                    next[k] = {
-                      ltp: newLtp,
-                      prevLtp,
-                      dir,
-                      pct: info.pct_change != null ? Number(info.pct_change) : prev[k]?.pct,
-                      ts: info.ts || Date.now()
-                    };
-                  });
-                  return next;
-                });
-              }
-            } catch {}
-          };
-          ws.onclose = () => {
-            setWsConnected(false);
-            if (!closed) {
-              retryTimer = setTimeout(connect, delay);
-              delay = Math.min(12000, Math.round(delay * 1.6));
-            }
-          };
-          ws.onerror = () => { try { ws.close(); } catch {} };
-        };
-
-        connect();
-        return () => {
-          closed = true;
-          clearTimeout(retryTimer);
-          if (wsRef.current) { try { wsRef.current.close(); } catch {} wsRef.current = null; }
-        };
-      }, [live]);
-
-      useEffect(() => {
-        const ws = wsRef.current;
-        if (!ws || ws.readyState !== 1) return;
-        const syms = ["NIFTY 50", "BANK NIFTY", "FINNIFTY", "SENSEX"];
-        (data?.watchlist || []).forEach(i => { if (i.symbol) syms.push(i.symbol); });
-        if (orderItem?.trade_plan?.tradingsymbol) {
-          const ex = orderItem.trade_plan.exchange || "NSE";
-          syms.push(`𝑒𝑥:{orderItem.trade_plan.tradingsymbol}`);
-        }
-        try { ws.send(JSON.stringify({ type: "subscribe", symbols: [...new Set(syms)] })); } catch {}
-      }, [data?.watchlist, orderItem]);
-
-      const openQuickPaperTrade = useCallback(async (item, rowKey) => {
-        if (paperBusyKey) return;
-        setPaperBusyKey(rowKey);
-        try {
-          const dir = String(item.direction || "LONG").toUpperCase();
-          const sym = String(item.symbol || "").toUpperCase().trim();
-          const liveTick = livePrices[normName(sym)]?.ltp;
-          const entrySetup = posNum(item.entry_num, parseMoney(item.entry));
-          const stop = posNum(item.sl_num, parseMoney(item.sl));
-          const target = posNum(item.t1_num, parseMoney(item.t1));
-
-          // Prefer live market price if it satisfies stop/entry/target geometry; else fallback to setup entry
-          let entry = posNum(liveTick, posNum(item.ltp, entrySetup));
-          if (dir === "LONG" && !(stop < entry && entry < target)) entry = entrySetup;
-          if (dir === "SHORT" && !(target < entry && entry < stop)) entry = entrySetup;
-
-          const riskPts = Math.max(0.05, Math.abs(entry - stop));
-          const qty = Math.max(1, Math.floor(riskPerTrade / riskPts));
-
-          const resp = await fetch("/api/paper-trades", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              symbol: sym,
-              side: dir,
-              entry: Number(entry.toFixed(2)),
-              stop: Number(stop.toFixed(2)),
-              target: Number(target.toFixed(2)),
-              quantity: qty,
-              scenario: `${item.type || "SETUP"} ${finite(item.confidence).toFixed(0)}%`,
-              notes: item.reason || "Opened from Opportunity Card"
-            })
-          });
-          const res = await resp.json();
-          if (resp.ok && res.ok) {
-            addToast(`📝 Paper ${dir} opened: ${sym} × 𝑞𝑡𝑦@₹{numFmt(entry)}`);
-          } else {
-            addToast(res.error || "Could not open paper trade.", true);
-          }
-        } catch {
-          addToast("Network error opening paper trade.", true);
-        } finally {
-          setPaperBusyKey(null);
-        }
-      }, [paperBusyKey, livePrices, riskPerTrade, addToast]);
 
       useEffect(() => {
         const minutes = scanFrequency === "custom" ? Number(customScanMinutes) : Number(scanFrequency);
@@ -1604,16 +1307,10 @@
         };
       }, [vaultOpen, search, runScan]);
 
-      const freshCount = useMemo(
-        () => (data?.watchlist || []).filter(i => i.is_fresh).length,
-        [data]
-      );
-
       const visibleSignals = useMemo(() => {
         const list = (data?.watchlist || []).filter(item => {
           const conf = finite(item.confidence, -1);
           if (conf < 70) return false;
-          if (streamTab === "fresh" && !item.is_fresh) return false;
           if (filter === "high" && conf < 88) return false;
           if (filter === "mid" && (conf < 70 || conf >= 88)) return false;
           if (filter === "index" && String(item.type).toUpperCase() !== "INDEX") return false;
@@ -1631,31 +1328,12 @@
           if (sort === "newest") return String(b.confirmed_at || "").localeCompare(String(a.confirmed_at || "")) || finite(b.confidence) - finite(a.confidence);
           return finite(b.confidence) - finite(a.confidence) || String(a.symbol).localeCompare(String(b.symbol));
         });
-      }, [data, filter, streamTab, search, sort]);
+      }, [data, filter, search, sort]);
 
       const activeChartSignal = useMemo(
         () => (data?.watchlist || []).find(i => normName(i.symbol) === normName(chartSymbol)) || null,
         [data, chartSymbol]
       );
-
-      const handleInstrumentMeta = useCallback((meta) => {
-        if (!meta || !meta.symbol) return;
-        const key = normName(meta.symbol);
-        setChartMetaMap(prev => {
-          const cur = prev[key];
-          if (cur && cur.instrument_token === meta.instrument_token && cur.exchange === meta.exchange) return prev;
-          return { ...prev, [key]: meta };
-        });
-      }, []);
-
-      const activeChartMeta = useMemo(() => {
-        const key = normName(chartSymbol);
-        if (chartMetaMap[key]) return chartMetaMap[key];
-        const fromIdx = (data?.indices || []).find(i => normName(i.name) === key);
-        if (fromIdx && (fromIdx.instrument_token || fromIdx.kite_tradingsymbol)) return fromIdx;
-        if (activeChartSignal && (activeChartSignal.instrument_token || activeChartSignal.kite_tradingsymbol)) return activeChartSignal;
-        return null;
-      }, [chartSymbol, chartMetaMap, data, activeChartSignal]);
 
       const pnl = finite(data?.open_pnl_total);
       const eligible = data?.watchlist || [];
@@ -1677,20 +1355,19 @@
         const avg = moves.reduce((a, b) => a + b, 0) / moves.length;
         const label = up === moves.length ? "Bullish" : dn === moves.length ? "Bearish" : avg > 0.12 ? "Bullish" : avg < -0.12 ? "Bearish" : "Mixed";
         const tone = avg > 0.12 ? "bullish" : avg < -0.12 ? "bearish" : "neutral";
-        const pct = `𝑎𝑣𝑔>=0?"+":""{avg.toFixed(2)}%`;
+        const pct = `${avg >= 0 ? "+" : ""}${avg.toFixed(2)}%`;
         return { label, tone, pct, sub: `Breadth ${up}↑ ${dn}↓ · Avg ${pct}` };
       }, [data]);
 
       const sessionLabel = String(data?.session_label || "");
-      const dotState = /closed|pre-market|pre-open/i.test(sessionLabel) ? "closed" : (/nse live/i.test(sessionLabel) && data?.kite_live_quotes && !feedError) ? "open" : "";
-      const liveExecution = data?.live_execution || { enabled: false, authenticated: false, zero_ip_ready: false, market_open: false, can_execute: false, default_mode: "SIMULATION" };
+      const dotState = /closed/i.test(sessionLabel) ? "closed" : (/live session|midday chop/i.test(sessionLabel) && data?.kite_live_quotes && !feedError) ? "open" : "";
 
       const copyTVList = async () => {
         const syms = [...new Set(eligible.map(i => tvSymbolFor(i.symbol)))];
         if (!syms.length) { addToast("No qualified symbols yet today.", true); return; }
         try {
           await navigator.clipboard.writeText(syms.join(", "));
-          addToast(`𝑠𝑦𝑚𝑠.𝑙𝑒𝑛𝑔𝑡ℎ𝑇𝑟𝑎𝑑𝑖𝑛𝑔𝑉𝑖𝑒𝑤𝑠𝑦𝑚𝑏𝑜𝑙{syms.length === 1 ? "" : "s"} copied.`);
+          addToast(`${syms.length} TradingView symbol${syms.length === 1 ? "" : "s"} copied.`);
         } catch {
           addToast("Clipboard copy blocked.", true);
         }
@@ -1705,15 +1382,14 @@
                 <h1 className="m-0 fw-semibold" style=${{ fontSize: "clamp(16px, 1.6vw, 20px)", letterSpacing: "-0.025em" }}>
                   Damru
                 </h1>
-                <span className="hover-tip d-inline-flex align-items-center gap-2" data-tip=${sessionLabel || (feedError ? "Feed unavailable" : "Connecting…")} tabIndex="0">
+                <span className="hover-tip" data-tip=${sessionLabel || (feedError ? "Feed unavailable" : "Connecting…")} tabIndex="0">
                   <span className=${`session-dot ${dotState}`}></span>
-                  <span className="session-label-text">${sessionLabel || "Connecting…"}</span>
                 </span>
               </div>
 
               <div className="topbar-center">
                 <div className=${`regime-pill hover-tip ${pulseInfo.tone}`} data-tip=${pulseInfo.sub} tabIndex="0">
-                  <span className="regime-orb"><𝑅𝑒𝑔𝑖𝑚𝑒𝐼𝑐𝑜𝑛𝑡𝑜𝑛𝑒={pulseInfo.tone} /></span>
+                  <span className="regime-orb"><${RegimeIcon} tone=${pulseInfo.tone} /></span>
                   <span>${pulseInfo.label}</span>
                   ${pulseInfo.pct && html`<span className="regime-pct d-none d-sm-inline">${pulseInfo.pct}</span>`}
                 </div>
@@ -1721,8 +1397,8 @@
 
               <div className="topbar-right">
                 <a href="/ai" className="icon-glass-btn text-decoration-none hover-tip" data-tip="Damru AI" aria-label="Open Damru AI" style=${{ fontSize: "13px" }}>✦</a>
-                <button type="button" className="icon-glass-btn" aria-label=𝑑𝑎𝑟𝑘𝑀𝑜𝑑𝑒?"𝑆𝑤𝑖𝑡𝑐ℎ𝑡𝑜𝑙𝑖𝑔ℎ𝑡𝑚𝑜𝑑𝑒":"𝑆𝑤𝑖𝑡𝑐ℎ𝑡𝑜𝑑𝑎𝑟𝑘𝑚𝑜𝑑𝑒"𝑡𝑖𝑡𝑙𝑒={darkMode ? "Light mode" : "Dark mode"}
-                  onClick=()=>𝑐𝑜𝑛𝑠𝑡𝑛𝑒𝑥𝑡=!𝑑𝑎𝑟𝑘𝑀𝑜𝑑𝑒;𝑠𝑒𝑡𝐷𝑎𝑟𝑘𝑀𝑜𝑑𝑒(𝑛𝑒𝑥𝑡);𝑙𝑜𝑐𝑎𝑙𝑆𝑡𝑜𝑟𝑎𝑔𝑒.𝑠𝑒𝑡𝐼𝑡𝑒𝑚("𝑑𝑎𝑚𝑟𝑢.𝑡ℎ𝑒𝑚𝑒",𝑛𝑒𝑥𝑡?"𝑑𝑎𝑟𝑘":"𝑙𝑖𝑔ℎ{darkMode ? "🌙" : "☀"}</button>
+                <button type="button" className="icon-glass-btn" aria-label=${darkMode ? "Switch to light mode" : "Switch to dark mode"} title=${darkMode ? "Light mode" : "Dark mode"}
+                  onClick=${() => { const next = !darkMode; setDarkMode(next); localStorage.setItem("damru.theme", next ? "dark" : "light"); }}>${darkMode ? "🌙" : "☀️"}</button>
                 <button
                   type="button"
                   className="icon-glass-btn hover-tip"
@@ -1756,7 +1432,7 @@
                           <span className=${`badge rounded-pill ${data?.kite_token_ready ? "text-bg-success" : "text-bg-warning"}`} style=${{ fontSize: "9px" }}>
                             ${data?.kite_token_ready ? "KITE LIVE" : "LOGIN NEEDED"}
                           </span>
-                          <button type="button" className="btn-close" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"9𝑝𝑥"𝑜𝑛𝐶𝑙𝑖𝑐𝑘={() => { setVaultOpen(false); setFundsExpanded(false); }}></button>
+                          <button type="button" className="btn-close" style=${{ fontSize: "9px" }} onClick=${() => { setVaultOpen(false); setFundsExpanded(false); }}></button>
                         </div>
                       </div>
 
@@ -1770,14 +1446,14 @@
                         </div>
                         ${scanFrequency === "custom" && html`
                           <div className="d-flex align-items-center gap-2 mt-2">
-                            <input aria-label="Custom scan interval in minutes" className="form-control form-control-sm rounded-pill" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"11𝑝𝑥"𝑡𝑦𝑝𝑒="𝑛𝑢𝑚𝑏𝑒𝑟"𝑚𝑖𝑛="1"𝑚𝑎𝑥="240"𝑣𝑎𝑙𝑢𝑒={customScanMinutes} onChange=𝑒=>𝑠𝑒𝑡𝐶𝑢𝑠𝑡𝑜𝑚𝑆𝑐𝑎𝑛𝑀𝑖𝑛𝑢𝑡𝑒𝑠(𝑒.𝑡𝑎𝑟𝑔𝑒𝑡.𝑣𝑎𝑙𝑢𝑒)𝑜𝑛𝐵𝑙𝑢𝑟={e => saveScanFrequency("custom", e.target.value)} />
+                            <input aria-label="Custom scan interval in minutes" className="form-control form-control-sm rounded-pill" style=${{ fontSize: "11px" }} type="number" min="1" max="240" value=${customScanMinutes} onChange=${e => setCustomScanMinutes(e.target.value)} onBlur=${e => saveScanFrequency("custom", e.target.value)} />
                             <button type="button" className="freq-pill active" onClick=${() => saveScanFrequency("custom", customScanMinutes)}>Set</button>
                           </div>
                         `}
                       </div>
 
                       <div className="d-flex align-items-center gap-2 mb-2">
-                        <button type="button" className="scan-box-btn hover-tip" data-tip="Scan" disabled=𝑠𝑐𝑎𝑛𝑛𝑖𝑛𝑔𝑜𝑛𝐶𝑙𝑖𝑐𝑘={runScan}>S</button>
+                        <button type="button" className="scan-box-btn hover-tip" data-tip="Scan" disabled=${scanning} onClick=${runScan}>S</button>
                         <button
                           type="button"
                           className=${`live-dot-btn hover-tip ${live ? "" : "paused"}`}
@@ -1813,28 +1489,46 @@
                         <div className="funds-vault mb-2">
                           <div className="d-flex justify-content-between align-items-center mb-2">
                             <span style=${{ fontSize: "9px", fontWeight: 600, letterSpacing: "0.06em", opacity: 0.78 }}>PRIVATE KITE FUNDS</span>
-                            <button type="button" className="btn btn-sm btn-outline-light rounded-pill py-0 px-2" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"9.5𝑝𝑥"𝑜𝑛𝐶𝑙𝑖𝑐𝑘={() => setFundsExpanded(false)}>
+                            <button type="button" className="btn btn-sm btn-outline-light rounded-pill py-0 px-2" style=${{ fontSize: "9.5px" }} onClick=${() => setFundsExpanded(false)}>
                               Hide
                             </button>
                           </div>
                           <div className="row g-2">
                             <div className="col-4">
                               <div style=${{ fontSize: "8.5px", opacity: 0.65 }}>Available</div>
-                              <div className="fw-semibold text-truncate" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"11.5𝑝𝑥">{data?.funds?.ok ? money(data.funds.available_cash) : "₹—"}</div>
+                              <div className="fw-semibold text-truncate" style=${{ fontSize: "11.5px" }}>${data?.funds?.ok ? money(data.funds.available_cash) : "₹—"}</div>
                             </div>
                             <div className="col-4">
                               <div style=${{ fontSize: "8.5px", opacity: 0.65 }}>Net Margin</div>
-                              <div className="fw-semibold text-truncate" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"11.5𝑝𝑥">{data?.funds?.ok ? money(data.funds.total_margin) : "₹—"}</div>
+                              <div className="fw-semibold text-truncate" style=${{ fontSize: "11.5px" }}>${data?.funds?.ok ? money(data.funds.total_margin) : "₹—"}</div>
                             </div>
                             <div className="col-4">
                               <div style=${{ fontSize: "8.5px", opacity: 0.65 }}>Utilised</div>
-                              <div className="fw-semibold text-truncate" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"11.5𝑝𝑥">{data?.funds?.ok ? money(data.funds.utilised) : "₹—"}</div>
+                              <div className="fw-semibold text-truncate" style=${{ fontSize: "11.5px" }}>${data?.funds?.ok ? money(data.funds.utilised) : "₹—"}</div>
                             </div>
                           </div>
                         </div>
                       `}
 
-                      <button type="button" className="lg-pill w-100" onClick=${copyTVList}>Stocks</button>
+                      <div className="lg-subcard p-2 mb-2">
+                        <div className="row g-2">
+                          <div className="col-6">
+                            <label className="form-label mb-1 text-muted fw-semibold" style=${{ fontSize: "9.5px" }}>Risk / Trade (₹)</label>
+                            <input type="number" className="form-control form-control-sm rounded-3 fw-semibold" value=${riskPerTrade} min="100" step="100"
+                              onChange=${e => { const v = posNum(e.target.value, 1000); setRiskPerTrade(v); localStorage.setItem("ta.risk", v); }} />
+                          </div>
+                          <div className="col-6">
+                            <label className="form-label mb-1 text-muted fw-semibold" style=${{ fontSize: "9.5px" }}>Max Loss (₹)</label>
+                            <input type="number" className="form-control form-control-sm rounded-3 fw-semibold" value=${lossCap} min="500" step="100"
+                              onChange=${e => { const v = posNum(e.target.value, 2000); setLossCap(v); localStorage.setItem("ta.lossCap", v); }} />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="row g-2">
+                        <div className="col-6"><button type="button" className="lg-pill w-100" onClick=${copyTVList}>Stocks</button></div>
+                        <div className="col-6"><a href="/kite-login" className="lg-trade-btn w-100 text-decoration-none">Login</a></div>
+                      </div>
                     </section>
                   `}
                 </div>
@@ -1878,8 +1572,6 @@
                 ["Portfolio", "Read-only Kite intraday positions"],
                 ["Risk Center", "Risk per trade & daily loss cap"],
                 ["AI Lab", "Scanner diagnostics & manual trigger"],
-                ["Signal Journal", "Auditable scanner decisions & risk outcomes"],
-                ["Replay Lab", "Simulation-only CSV replay & backtesting"],
                 ["Trading Journal", "Simulated trade history & notes"]
               ].map(([name, tip]) => html`
                 <button
@@ -1899,17 +1591,17 @@
               <div className="d-flex flex-wrap align-items-center gap-1 ms-auto">
                 ${[
                   ["all", "All", ""],
-                  ["high", "Peak", "tint-high"],
-                  ["mid", "Base", "tint-mid"],
+                  ["high", "Peak 88%+", "tint-high"],
+                  ["mid", "Base 70–87%", "tint-mid"],
                   ["index", "Indices", ""],
                   ["stock", "Stocks", ""]
                 ].map(([key, label, tint]) => html`
-                  <button key=𝑘𝑒𝑦𝑡𝑦𝑝𝑒="𝑏𝑢𝑡𝑡𝑜𝑛"𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒={`lg-pill ${filter === key ? "active-blue" : tint}`} style=${{ padding: "4px 10px", fontSize: "10.5px" }} onClick=${() => setFilter(key)}>
+                  <button key=${key} type="button" className=${`lg-pill ${filter === key ? "active-blue" : tint}`} style=${{ padding: "4px 10px", fontSize: "10.5px" }} onClick=${() => setFilter(key)}>
                     ${label}
                   </button>
                 `)}
                 <select className="form-select form-select-sm rounded-pill fw-medium border-0 shadow-sm ms-1" style=${{ width: "auto", fontSize: "10.5px", padding: "3px 24px 3px 10px" }}
-                  value=𝑠𝑜𝑟𝑡𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e => { setSort(e.target.value); localStorage.setItem("ta.sort", e.target.value); }}>
+                  value=${sort} onChange=${e => { setSort(e.target.value); localStorage.setItem("ta.sort", e.target.value); }}>
                   <option value="confidence">Probability</option>
                   <option value="zone">Entry Zone</option>
                   <option value="newest">Newest</option>
@@ -1919,44 +1611,22 @@
             `}
           </section>
 
-          <section className="lg-panel p-2 mb-3" aria-label="Execution mode safety">
-            <div className="mode-safety-grid">
-              <div className="mode-safety-card live">
-                <div className="d-flex justify-content-between align-items-center gap-2 mb-1">
-                  <span className="mode-kicker text-danger">Live execution · real money</span>
-                  <span className=${`badge rounded-pill ${liveExecution.can_execute ? "text-bg-danger" : "text-bg-secondary"}`}>${liveExecution.can_execute ? "ARMED" : "LOCKED"}</span>
-                </div>
-                <div className="mode-copy">Off by default. It becomes available only when Render enables live trading, today's Kite session is authenticated, the static-IP route is ready, and the NSE session is open. Every order requires a final confirmation.</div>
-              </div>
-              <div className="mode-safety-card paper">
-                <div className="d-flex justify-content-between align-items-center gap-2 mb-1">
-                  <span className="mode-kicker text-success">Paper trading · simulation</span>
-                  <span className="badge rounded-pill text-bg-success">DEFAULT</span>
-                </div>
-                <div className="mode-copy">Use Paper from any setup or open the Paper Trading desk. Live quotes may mark simulated P&L, but no broker order is sent.</div>
-              </div>
-            </div>
-          </section>
-
           <div style=${{display: activeSection === "Overview" ? "block" : "none"}}>
 
           <!-- Live Indices + Condensed P&L / Setups / Peak / Base / Updated Bar -->
           <section className="lg-panel p-2 mb-3">
             <div className="row g-2">
               ${indicesNormalized.map(idx => {
-                const tick = livePrices[normName(idx.name)];
-                const ltpVal = tick?.ltp ?? idx.ltp;
-                const pct = Number(tick?.pct ?? idx.pct_change);
+                const pct = Number(idx.pct_change);
                 const cls = Number.isFinite(pct) ? (pct > 0 ? "text-success" : pct < 0 ? "text-danger" : "text-muted") : "text-muted";
                 const arrow = Number.isFinite(pct) ? (pct > 0 ? "▲" : pct < 0 ? "▼" : "•") : "•";
-                const tickCls = tick?.dir === "up" ? "tick-up" : (tick?.dir === "down" ? "tick-down" : "");
                 return html`
                   <div className="col-6 col-md-3" key=${idx.name}>
                     <button type="button" className="lg-subcard p-2 px-3 w-100 h-100 text-start border-0" onClick=${() => setChartSymbol(idx.name)}>
-                      <div className="text-muted fw-medium text-truncate" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"10𝑝𝑥",𝑙𝑒𝑡𝑡𝑒𝑟𝑆𝑝𝑎𝑐𝑖𝑛𝑔:"0.03𝑒𝑚">{idx.name}</div>
+                      <div className="text-muted fw-medium text-truncate" style=${{ fontSize: "10px", letterSpacing: "0.03em" }}>${idx.name}</div>
                       <div className="d-flex align-items-baseline justify-content-between gap-1 mt-1">
-                        <span className=${`fw-semibold ${tickCls}`} style=${{ fontSize: "clamp(13px, 1.3vw, 16px)" }}>${ltpVal == null ? "—" : numFmt(ltpVal)}</span>
-                        <span className=${`fw-medium ${cls}`} style=${{ fontSize: "10.5px" }}>𝑎𝑟𝑟𝑜𝑤{Number.isFinite(pct) ? `${Math.abs(pct).toFixed(2)}%` : "—"}</span>
+                        <span className="fw-semibold" style=${{ fontSize: "clamp(13px, 1.3vw, 16px)" }}>${idx.ltp == null ? "—" : numFmt(idx.ltp)}</span>
+                        <span className=${`fw-medium ${cls}`} style=${{ fontSize: "10.5px" }}>${arrow}${Number.isFinite(pct) ? `${Math.abs(pct).toFixed(2)}%` : "—"}</span>
                       </div>
                     </button>
                   </div>
@@ -1976,28 +1646,16 @@
                   <span><span className="tier-chip-peak me-1">Peak</span><b>${peakCnt}</b></span>
                   <span><span className="tier-chip-base me-1">Base</span><b>${baseCnt}</b></span>
                 </div>
-                ${wsConnected && html`<span className="d-inline-flex align-items-center gap-1 text-success" style=${{ fontSize: "10px", fontWeight: 600 }}><span className="tick-dot"></span>Live</span>`}
+                <span className="updated-inline">Updated ${data?.updated_at || "Waiting…"}</span>
               </div>
-            </div>
-            <div className="stats-panel-foot">
-              <span className="updated-inline">Updated ${data?.updated_at ? String(data.updated_at).replace(/\s*IST\b/gi, "").trim() : "Waiting…"}</span>
             </div>
           </section>
 
           <!-- Smart Opportunity Stream -->
           <section className="lg-panel p-3 mb-3">
-            <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-              <div className="d-flex align-items-center gap-2 flex-wrap">
-                <h2 className="m-0 fw-semibold" style=${{ fontSize: "16px" }}>Smart Opportunity Stream</h2>
-                <div className="stream-tabs" role="tablist" aria-label="Opportunity stream scope">
-                  <button type="button" role="tab" aria-selected=𝑠𝑡𝑟𝑒𝑎𝑚𝑇𝑎𝑏==="𝑓𝑟𝑒𝑠ℎ"𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒={`stream-tab ${streamTab === "fresh" ? "active" : ""}`} onClick=${() => setStreamTab("fresh")}>
-                    Fresh <span>(${freshCount})</span>
-                  </button>
-                  <button type="button" role="tab" aria-selected=𝑠𝑡𝑟𝑒𝑎𝑚𝑇𝑎𝑏==="𝑎𝑙𝑙"𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒={`stream-tab ${streamTab === "all" ? "active" : ""}`} onClick=${() => setStreamTab("all")}>
-                    All <span>(${eligible.length})</span>
-                  </button>
-                </div>
-              </div>
+            <div className="d-flex align-items-center justify-content-between mb-3">
+              <h2 className="m-0 fw-semibold" style=${{ fontSize: "16px" }}>Smart Opportunity Stream</h2>
+              <span className="lg-pill" style=${{ fontSize: "10.5px", padding: "4px 10px", cursor: "default" }}>${visibleSignals.length} visible</span>
             </div>
 
             ${visibleSignals.length === 0 ? html`
@@ -2015,11 +1673,8 @@
                   const plan = item.trade_plan || {};
                   const price = finite(plan.limit_price);
                   const canTrade = price > 0 && plan.affordable !== false;
-                  const tick = livePrices[normName(item.symbol)];
-                  const displayLtp = tick?.ltp ?? item.ltp;
-                  const tickCls = tick?.dir === "up" ? "tick-up" : (tick?.dir === "down" ? "tick-down" : "");
-                  const pct = (displayLtp != null && item.entry_num > 0) ? (((displayLtp - item.entry_num) / item.entry_num) * 100) : item.pct_from_entry;
-                  const rowKey = `𝑖𝑡𝑒𝑚.𝑠𝑦𝑚𝑏𝑜𝑙−{idx}`;
+                  const pct = item.pct_from_entry;
+                  const rowKey = `${item.symbol}-${idx}`;
                   const isOpen = expandedKey === rowKey;
 
                   return html`
@@ -2031,23 +1686,23 @@
                       <div className="row g-2 align-items-center">
                         <div className="col-7 col-md-4 col-xl-2">
                           <div className="d-flex align-items-center gap-2 flex-wrap">
-                            <span className="fw-semibold" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"14𝑝𝑥">{item.symbol}</span>
+                            <span className="fw-semibold" style=${{ fontSize: "14px" }}>${item.symbol}</span>
                             <span className=${`dir-tag ${isShort ? "short" : "long"}`}>${dir}</span>
                           </div>
                           <div className="text-muted mt-1" style=${{ fontSize: "10px" }}>
-                            <span className="badge bg-white text-secondary border me-1" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"8.5𝑝𝑥">{item.type || "—"}</span>
+                            <span className="badge bg-white text-secondary border me-1" style=${{ fontSize: "8.5px" }}>${item.type || "—"}</span>
                             ${item.confirmed_at || ""}
                           </div>
                         </div>
 
                         <div className="col-5 col-md-2 col-xl-1 text-end text-md-start">
                           <span className=${`prob-badge ${tier}`}>${conf.toFixed(0)}%</span>
-                          <div className="text-muted mt-1" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"9.5𝑝𝑥">{tier === "high" ? "Peak" : "Base"}</div>
+                          <div className="text-muted mt-1" style=${{ fontSize: "9.5px" }}>${tier === "high" ? "Peak prob" : "Base prob"}</div>
                         </div>
 
                         <div className="col-12 col-md-6 col-xl-3">
-                          <div className="fw-semibold text-primary text-break" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"12𝑝𝑥">{plan.tradingsymbol || item.strike || "Pending"}</div>
-                          <div className="text-muted" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"10𝑝𝑥">{plan.note || "Login Kite to auto-budget"}</div>
+                          <div className="fw-semibold text-primary text-break" style=${{ fontSize: "12px" }}>${plan.tradingsymbol || item.strike || "Pending"}</div>
+                          <div className="text-muted" style=${{ fontSize: "10px" }}>${plan.note || "Login Kite to auto-budget"}</div>
                           <span className="badge rounded-pill mt-1" style=${{ fontSize: "9px", background: "rgba(56,126,209,0.12)", color: "#2563b8" }}>
                             ${plan.label || (plan.exchange === "NSE" ? "NSE MIS" : "Budgeted")}
                           </span>
@@ -2055,10 +1710,10 @@
 
                         <div className="col-6 col-md-4 col-xl-2">
                           <div className="d-flex align-items-baseline gap-1 flex-wrap">
-                            <span className=${`fw-semibold ${tickCls}`} style=${{ fontSize: "13px" }}>${displayLtp == null ? "—" : money(displayLtp)}</span>
+                            <span className="fw-semibold" style=${{ fontSize: "13px" }}>${item.ltp == null ? "—" : money(item.ltp)}</span>
                             ${pct != null && html`
                               <span className=${`fw-medium ${finite(pct) >= 0 ? "text-success" : "text-danger"}`} style=${{ fontSize: "10px" }}>
-                                𝑓𝑖𝑛𝑖𝑡𝑒(𝑝𝑐𝑡)>=0?"+":""{finite(pct).toFixed(2)}%
+                                ${finite(pct) >= 0 ? "+" : ""}${finite(pct).toFixed(2)}%
                               </span>
                             `}
                           </div>
@@ -2078,29 +1733,19 @@
                         </div>
 
                         <div className="col-12 col-xl-2" onClick=${e => e.stopPropagation()}>
-                          <div className="d-flex gap-1 flex-wrap flex-xl-nowrap">
+                          <div className="d-flex gap-2">
                             <button
                               type="button"
                               className="lg-trade-btn flex-grow-1"
                               disabled=${!canTrade}
-                              onClick=${() => setOrderItem(item)}
+                              disabled=${true}
                             >
-                              ${canTrade ? `⚡ Live Review` : "Low Cash"}
-                            </button>
-                            <button
-                              type="button"
-                              className="lg-paper-btn"
-                              title="Open simulated Paper Trade"
-                              disabled=${paperBusyKey === rowKey}
-                              onClick=${() => openQuickPaperTrade(item, rowKey)}
-                            >
-                              ${paperBusyKey === rowKey ? "…" : "📝 Paper"}
+                              ${"Live orders disabled"}
                             </button>
                             <button
                               type="button"
                               className="lg-pill"
-                              title="Open in Market Chart"
-                              style=${{ borderRadius: "13px", padding: "6px 10px" }}
+                              style=${{ borderRadius: "13px", padding: "6px 11px" }}
                               onClick=${() => {
                                 setChartSymbol(item.symbol);
                                 document.getElementById("chart-section")?.scrollIntoView({ behavior: "smooth" });
@@ -2133,22 +1778,20 @@
                   <h2 className="m-0 fw-semibold" style=${{ fontSize: "15.5px" }}>Market Chart</h2>
                   <div className="d-flex align-items-center gap-2 flex-wrap">
                     <div className="d-flex gap-1" role="group">
-                      ${[["1", "1m"], ["3", "3m"], ["5", "5m"], ["15", "15m"], ["30", "30m"], ["60", "1h"], ["D", "1D"]].map(([tf, lbl]) => html`
-                        <button key=𝑡𝑓𝑡𝑦𝑝𝑒="𝑏𝑢𝑡𝑡𝑜𝑛"𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒={`lg-pill ${chartTf === tf ? "active-blue" : ""}`} style=${{ padding: "4px 10px", fontSize: "10.5px" }} onClick=${() => setChartTf(tf)}>
+                      ${[["5", "5m"], ["15", "15m"], ["D", "1D"]].map(([tf, lbl]) => html`
+                        <button key=${tf} type="button" className=${`lg-pill ${chartTf === tf ? "active-blue" : ""}`} style=${{ padding: "4px 10px", fontSize: "10.5px" }} onClick=${() => setChartTf(tf)}>
                           ${lbl}
                         </button>
                       `)}
                     </div>
                     <span className="badge rounded-pill text-bg-light border text-primary px-2 py-1">${chartSymbol}</span>
                     <a className="lg-pill text-decoration-none" style=${{ padding: "4px 10px", fontSize: "10.5px" }}
-                      title=${`Launch ${chartSymbol} chart in Kite app`}
-                      href=${kiteChartLinksFor(chartSymbol, activeChartMeta).href}
-                      onClick=${e => openInKiteApp(e, chartSymbol, activeChartMeta)}>
+                      href=${`https://www.tradingview.com/chart/?${new URLSearchParams({ symbol: tvSymbolFor(chartSymbol) })}`} target="_blank" rel="noopener noreferrer">
                       TV ↗
                     </a>
                   </div>
                 </div>
-                <𝐾𝑖𝑡𝑒𝐶ℎ𝑎𝑟𝑡𝑠𝑦𝑚𝑏𝑜𝑙={chartSymbol} tf=𝑐ℎ𝑎𝑟𝑡𝑇𝑓𝑎𝑐𝑡𝑖𝑣𝑒𝑆𝑖𝑔𝑛𝑎𝑙={activeChartSignal} onInstrumentMeta=${handleInstrumentMeta} />
+                <${KiteChart} symbol=${chartSymbol} tf=${chartTf} activeSignal=${activeChartSignal} />
               </article>
             </div>
 
@@ -2159,7 +1802,7 @@
                     <h2 className="m-0 fw-semibold" style=${{ fontSize: "15.5px" }}>Active Positions</h2>
                     <div className="text-muted" style=${{ fontSize: "11px" }}>Live intraday & F&O monitor</div>
                   </div>
-                  <button type="button" className="lg-pill" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"11𝑝𝑥"𝑜𝑛𝐶𝑙𝑖𝑐𝑘={e => { e.stopPropagation(); setVaultOpen(true); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
+                  <button type="button" className="lg-pill" style=${{ fontSize: "11px" }} onClick=${e => { e.stopPropagation(); setVaultOpen(true); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
                     ⚙ Settings
                   </button>
                 </div>
@@ -2167,7 +1810,7 @@
                 ${(data?.open_positions || []).length === 0 ? html`
                   <div className="lg-subcard p-3 text-center mb-3">
                     <div className="fw-semibold" style=${{ fontSize: "12px" }}>No open intraday positions</div>
-                    <div className="text-muted" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"10.5𝑝𝑥">{sessionLabel || "Scanner mode active"}</div>
+                    <div className="text-muted" style=${{ fontSize: "10.5px" }}>${sessionLabel || "Scanner mode active"}</div>
                   </div>
                 ` : html`
                   <div className="d-flex flex-column gap-2 mb-3">
@@ -2179,7 +1822,7 @@
                         <div key=${i} className="lg-subcard p-2 px-3">
                           <div className="d-flex justify-content-between fw-semibold" style=${{ fontSize: "12px" }}>
                             <span className="text-truncate">${pos.tradingsymbol || pos.symbol}</span>
-                            <span className=𝑝𝑃𝑛𝑙>=0?"𝑡𝑒𝑥𝑡−𝑠𝑢𝑐𝑐𝑒𝑠𝑠":"𝑡𝑒𝑥𝑡−𝑑𝑎𝑛𝑔𝑒𝑟">{pPnl >= 0 ? "+" : ""}${money(pPnl)}</span>
+                            <span className=${pPnl >= 0 ? "text-success" : "text-danger"}>${pPnl >= 0 ? "+" : ""}${money(pPnl)}</span>
                           </div>
                           <div className="d-flex justify-content-between text-muted mt-1" style=${{ fontSize: "10px" }}>
                             <span>${side} • Qty ${numFmt(qty, 0)}</span>
@@ -2207,36 +1850,25 @@
 
           ${activeSection !== "Overview" && html`
             <section className="workspace-panel mb-3">
-              ${activeSection === "Market Watch" && html`<h2 className="h6 fw-semibold mb-3">Market Watch</h2><div className="row g-2">${indicesNormalized.map(idx => html`<div className="col-6 col-lg-3"><div className="lg-subcard p-3"><div className="text-muted small">𝑖𝑑𝑥.𝑛𝑎𝑚𝑒</𝑑𝑖𝑣><𝑑𝑖𝑣𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒="𝑓𝑤−𝑠𝑒𝑚𝑖𝑏𝑜𝑙𝑑">{idx.ltp == null ? "—" : money(idx.ltp)}</div><div className=𝑁𝑢𝑚𝑏𝑒𝑟(𝑖𝑑𝑥.𝑝𝑐𝑡𝑐ℎ𝑎𝑛𝑔𝑒)>=0?"𝑡𝑒𝑥𝑡−𝑠𝑢𝑐𝑐𝑒𝑠𝑠":"𝑡𝑒𝑥𝑡−𝑑𝑎𝑛𝑔𝑒𝑟">{idx.pct_change==null?"—":`𝑁𝑢𝑚𝑏𝑒𝑟(𝑖𝑑𝑥.𝑝𝑐𝑡𝑐ℎ𝑎𝑛𝑔𝑒)>0?"+":""{Number(idx.pct_change).toFixed(2)}%`}</div></div></div>`)}</div><div className="mt-3"><𝐾𝑖𝑡𝑒𝐶ℎ𝑎𝑟𝑡𝑠𝑦𝑚𝑏𝑜𝑙={chartSymbol} tf=𝑐ℎ𝑎𝑟𝑡𝑇𝑓𝑎𝑐𝑡𝑖𝑣𝑒𝑆𝑖𝑔𝑛𝑎𝑙={activeChartSignal} /></div>`}
-              ${activeSection === "Opportunity Radar" && html`<h2 className="h6 fw-semibold mb-3">Opportunity Radar</h2><div className="text-muted small mb-2">${visibleSignals.length} qualified setups · use Scan for a fresh evaluation</div>${visibleSignals.length ? visibleSignals.map(item=>html`<div className="lg-subcard p-3 mb-2 d-flex flex-wrap justify-content-between gap-2"><div><b>${item.symbol}</b> · 𝑖𝑡𝑒𝑚.𝑑𝑖𝑟𝑒𝑐𝑡𝑖𝑜𝑛<𝑠𝑝𝑎𝑛𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒="𝑡𝑒𝑥𝑡−𝑚𝑢𝑡𝑒𝑑">{item.type||""}</span><div className="small text-muted">𝑖𝑡𝑒𝑚.𝑟𝑒𝑎𝑠𝑜𝑛||"𝑁𝑜𝐴𝐼𝑒𝑥𝑝𝑙𝑎𝑛𝑎𝑡𝑖𝑜𝑛𝑠𝑢𝑝𝑝𝑙𝑖𝑒𝑑."</𝑑𝑖𝑣></𝑑𝑖𝑣><𝑑𝑖𝑣𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒="𝑡𝑒𝑥𝑡−𝑒𝑛𝑑"><𝑏>{finite(item.confidence).toFixed(0)}%</b><div className="small">Entry ${fmtLevel(item.entry)} · SL ${fmtLevel(item.sl)} · T1 ${fmtLevel(item.t1)}</div></div></div>`):html`<p className="text-muted">No qualified opportunities currently. Try Manual Scan.</p>`}`}
-              ${activeSection === "Paper Trading" && html`<${PaperTradingPanel} mode="desk" livePrices=𝑙𝑖𝑣𝑒𝑃𝑟𝑖𝑐𝑒𝑠𝑎𝑑𝑑𝑇𝑜𝑎𝑠𝑡={addToast} />`}
-              ${activeSection === "Portfolio" && html`<h2 className="h6 fw-semibold mb-3">Portfolio · Kite positions (read-only)</h2>${(data?.open_positions||[]).length ? data.open_positions.map(pos=>html`<div className="lg-subcard p-3 mb-2 d-flex justify-content-between"><b>𝑝𝑜𝑠.𝑡𝑟𝑎𝑑𝑖𝑛𝑔𝑠𝑦𝑚𝑏𝑜𝑙||𝑝𝑜𝑠.𝑠𝑦𝑚𝑏𝑜𝑙</𝑏><𝑠𝑝𝑎𝑛>{money(pos.pnl??pos.live_pnl??pos.m2m)}</span></div>`):html`<p className="text-muted">No open Kite positions.</p>`}`}
-              ${activeSection === "Risk Center" && html`<h2 className="h6 fw-semibold mb-3">Risk Center</h2><div className="row g-2"><div className="col-6"><div className="lg-subcard p-3"><div className="small text-muted">Risk per trade</div><b>${money(riskPerTrade)}</b></div></div><div className="col-6"><div className="lg-subcard p-3"><div className="small text-muted">Daily loss cap</div><b>𝑚𝑜𝑛𝑒𝑦(𝑙𝑜𝑠𝑠𝐶𝑎𝑝)</𝑏></𝑑𝑖𝑣></𝑑𝑖𝑣><𝑑𝑖𝑣𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒="𝑐𝑜𝑙−12"><𝑑𝑖𝑣𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒="𝑙𝑔−𝑠𝑢𝑏𝑐𝑎𝑟{pnl>=0?"text-success":"text-danger"}>${money(pnl)}</b><div className="small text-muted">Risk controls shown here are dashboard settings; they do not authorize or submit live orders.</div></div></div></div>`}
-              ${activeSection === "AI Lab" && html`<h2 className="h6 fw-semibold mb-3">AI Lab · Scan diagnostics</h2><div className="lg-subcard p-3"><div>Session: <b>${sessionLabel||"Unknown"}</b></div><div>Last dashboard update: <b>𝑑𝑎𝑡𝑎?.𝑢𝑝𝑑𝑎𝑡𝑒𝑑𝑎𝑡||"𝑊𝑎𝑖𝑡𝑖𝑛𝑔"</𝑏></𝑑𝑖𝑣><𝑑𝑖𝑣>𝑄𝑢𝑎𝑙𝑖𝑓𝑖𝑒𝑑𝑠𝑒𝑡𝑢𝑝𝑠:<𝑏>{eligible.length}</b></div><button className="lg-pill mt-3" onClick=𝑟𝑢𝑛𝑆𝑐𝑎𝑛𝑑𝑖𝑠𝑎𝑏𝑙𝑒𝑑={scanning}>${scanning?"Scanning…":"Run manual scan"}</button></div>`}
-              ${activeSection === "Signal Journal" && html`<${SignalJournalPanel} addToast=${addToast} />`}
-              ${activeSection === "Replay Lab" && html`<${ReplayLab} addToast=${addToast} />`}
-              ${activeSection === "Trading Journal" && html`<${PaperTradingPanel} mode="journal" livePrices=𝑙𝑖𝑣𝑒𝑃𝑟𝑖𝑐𝑒𝑠𝑎𝑑𝑑𝑇𝑜𝑎𝑠𝑡={addToast} />`}
+              ${activeSection === "Market Watch" && html`<h2 className="h6 fw-semibold mb-3">Market Watch</h2><div className="row g-2">${indicesNormalized.map(idx => html`<div className="col-6 col-lg-3"><div className="lg-subcard p-3"><div className="text-muted small">${idx.name}</div><div className="fw-semibold">${idx.ltp == null ? "—" : money(idx.ltp)}</div><div className=${Number(idx.pct_change)>=0?"text-success":"text-danger"}>${idx.pct_change==null?"—":`${Number(idx.pct_change)>0?"+":""}${Number(idx.pct_change).toFixed(2)}%`}</div></div></div>`)}</div><div className="mt-3"><${KiteChart} symbol=${chartSymbol} tf=${chartTf} activeSignal=${activeChartSignal} /></div>`}
+              ${activeSection === "Opportunity Radar" && html`<h2 className="h6 fw-semibold mb-3">Opportunity Radar</h2><div className="text-muted small mb-2">${visibleSignals.length} qualified setups · use Scan for a fresh evaluation</div>${visibleSignals.length ? visibleSignals.map(item=>html`<div className="lg-subcard p-3 mb-2 d-flex flex-wrap justify-content-between gap-2"><div><b>${item.symbol}</b> · ${item.direction} <span className="text-muted">${item.type||""}</span><div className="small text-muted">${item.reason||"No AI explanation supplied."}</div></div><div className="text-end"><b>${finite(item.confidence).toFixed(0)}%</b><div className="small">Entry ${fmtLevel(item.entry)} · SL ${fmtLevel(item.sl)} · T1 ${fmtLevel(item.t1)}</div></div></div>`):html`<p className="text-muted">No qualified opportunities currently. Try Manual Scan.</p>`}`}
+              ${activeSection === "Paper Trading" && html`<${PaperTradingPanel} mode="desk" addToast=${addToast} />`}
+              ${activeSection === "Portfolio" && html`<h2 className="h6 fw-semibold mb-3">Portfolio · Kite positions (read-only)</h2>${(data?.open_positions||[]).length ? data.open_positions.map(pos=>html`<div className="lg-subcard p-3 mb-2 d-flex justify-content-between"><b>${pos.tradingsymbol||pos.symbol}</b><span>${money(pos.pnl??pos.live_pnl??pos.m2m)}</span></div>`):html`<p className="text-muted">No open Kite positions.</p>`}`}
+              ${activeSection === "Risk Center" && html`<h2 className="h6 fw-semibold mb-3">Risk Center</h2><div className="row g-2"><div className="col-6"><div className="lg-subcard p-3"><div className="small text-muted">Risk per trade</div><b>${money(riskPerTrade)}</b></div></div><div className="col-6"><div className="lg-subcard p-3"><div className="small text-muted">Daily loss cap</div><b>${money(lossCap)}</b></div></div><div className="col-12"><div className="lg-subcard p-3"><div className="small text-muted">Current open P&L</div><b className=${pnl>=0?"text-success":"text-danger"}>${money(pnl)}</b><div className="small text-muted">Risk controls shown here are dashboard settings; they do not authorize or submit live orders.</div></div></div></div>`}
+              ${activeSection === "AI Lab" && html`<h2 className="h6 fw-semibold mb-3">AI Lab · Scan diagnostics</h2><div className="lg-subcard p-3"><div>Session: <b>${sessionLabel||"Unknown"}</b></div><div>Last dashboard update: <b>${data?.updated_at||"Waiting"}</b></div><div>Qualified setups: <b>${eligible.length}</b></div><button className="lg-pill mt-3" onClick=${runScan} disabled=${scanning}>${scanning?"Scanning…":"Run manual scan"}</button></div>`}
+              ${activeSection === "Trading Journal" && html`<${PaperTradingPanel} mode="journal" addToast=${addToast} />`}
             </section>
           `}
 
           ${orderItem && html`
-            <${OrderModal}
-              item=${orderItem}
-              funds=${data?.funds || {}}
-              riskPerTrade=${riskPerTrade}
-              fundsVisible=${fundsExpanded}
-              zeroIpReady=${Boolean(data?.zero_ip_ready)}
-              execution=${liveExecution}
-              livePrices=${livePrices}
-              onClose=${() => setOrderItem(null)}
-              onSuccess=${() => { setOrderItem(null); fetchDashboard(); }}
-              addToast=${addToast}
-            />
+            <div className="lg-panel p-3 mb-3" role="status">
+              Live broker order placement is disabled in this read-only Damru build. Use Paper Trading to simulate the setup.
+            </div>
           `}
 
           <div className="toast-stack">
             ${toasts.map(t => html`
-              <div key=𝑡.𝑖𝑑𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒={`lg-panel px-3 py-2 fw-medium ${t.error ? "text-danger" : ""}`} style=${{ fontSize: "11.5px", borderRadius: "14px" }}>
+              <div key=${t.id} className=${`lg-panel px-3 py-2 fw-medium ${t.error ? "text-danger" : ""}`} style=${{ fontSize: "11.5px", borderRadius: "14px" }}>
                 ${t.msg}
               </div>
             `)}
@@ -2245,260 +1877,9 @@
       `;
     }
 
-    function OrderModal({ item, funds, riskPerTrade, fundsVisible, zeroIpReady, execution, livePrices, onClose, onSuccess, addToast }) {
-      const plan = item.trade_plan || {};
-      const exchange = String(plan.exchange || "NSE").toUpperCase();
-      const tradingsymbol = plan.tradingsymbol || item.symbol;
-      const transaction = exchange === "NFO" || String(item.direction).toUpperCase() === "LONG" ? "BUY" : "SELL";
-      const lot = Math.max(1, Math.floor(finite(plan.lot_size, 1)));
-      const availCash = Math.max(0, finite(funds.available_cash));
-      const initPrice = Math.max(0.05, finite(plan.limit_price, finite(item.ltp, parseMoney(item.entry))));
-
-      const calcInitQty = () => {
-        if (exchange === "NFO") return lot;
-        const riskPts = Math.max(0.05, finite(item.risk_pts, Math.abs(parseMoney(item.entry) - parseMoney(item.sl)) || initPrice));
-        const rQty = Math.max(1, Math.floor(riskPerTrade / riskPts));
-        const fQty = availCash > 0 ? Math.max(1, Math.floor((availCash * 4) / initPrice)) : rQty;
-        return Math.max(1, Math.min(rQty, fQty));
-      };
-
-      const [orderType, setOrderType] = useState("MARKET");
-      const [qty, setQty] = useState(calcInitQty);
-      const [price, setPrice] = useState(initPrice.toFixed(2));
-      const [liveQuote, setLiveQuote] = useState({ ltp: initPrice, prevLtp: initPrice, dir: "flat", pct: null });
-      const [syncingPrice, setSyncingPrice] = useState(false);
-      const [placing, setPlacing] = useState(false);
-      const [confirmLive, setConfirmLive] = useState(false);
-      const btnWrapRef = useRef(null);
-
-      // Update live ticker from WebSocket stream when ticks arrive
-      useEffect(() => {
-        const tick = livePrices?.[normName(`𝑒𝑥𝑐ℎ𝑎𝑛𝑔𝑒:{tradingsymbol}`)] || livePrices?.[normName(tradingsymbol)] || livePrices?.[normName(item.symbol)];
-        if (tick && tick.ltp > 0) {
-          setLiveQuote(prev => ({
-            ltp: tick.ltp,
-            prevLtp: prev.ltp,
-            dir: tick.ltp > prev.ltp ? "up" : (tick.ltp < prev.ltp ? "down" : prev.dir),
-            pct: tick.pct ?? prev.pct
-          }));
-        }
-      }, [livePrices, exchange, tradingsymbol, item.symbol]);
-
-      const syncLiveMarketPrice = useCallback(async (swapToLimit = false) => {
-        setSyncingPrice(true);
-        try {
-          const qs = new URLSearchParams({ symbol: tradingsymbol, exchange });
-          const resp = await fetch(`/api/live-price?${qs}`, { cache: "no-store" });
-          const res = await resp.json();
-          if (res.ok && Number(res.ltp) > 0) {
-            const newPx = Number(res.ltp);
-            setLiveQuote(prev => ({
-              ltp: newPx,
-              prevLtp: prev.ltp,
-              dir: newPx > prev.ltp ? "up" : (newPx < prev.ltp ? "down" : "flat"),
-              pct: res.pct_change != null ? Number(res.pct_change) : prev.pct
-            }));
-            setPrice(newPx.toFixed(2));
-            if (swapToLimit) setOrderType(prev => prev === "MARKET" ? "LIMIT" : "MARKET");
-          } else {
-            addToast(res.error || "Live market price unavailable.", true);
-          }
-        } catch {
-          addToast("Could not fetch live market price.", true);
-        } finally {
-          setSyncingPrice(false);
-        }
-      }, [tradingsymbol, exchange, addToast]);
-
-      useEffect(() => { syncLiveMarketPrice(false); }, [syncLiveMarketPrice]);
-
-      const safeQty = exchange === "NFO" ? Math.max(lot, Math.floor(finite(qty, lot) / lot) * lot) : Math.max(1, Math.floor(finite(qty, 1)));
-      const effectivePrice = orderType === "MARKET" ? Math.max(0.05, finite(liveQuote.ltp, initPrice)) : Math.max(0, finite(price));
-      const estMargin = exchange === "NSE" ? (safeQty * effectivePrice) / 4 : (safeQty * effectivePrice);
-      const fits = !funds.ok || estMargin <= availCash;
-
-      const executeDirectOrder = async () => {
-        if (!execution?.can_execute || !confirmLive || placing || safeQty <= 0 || (orderType === "LIMIT" && effectivePrice <= 0)) return;
-        setPlacing(true);
-        try {
-          const resp = await fetch("/api/place-order", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              exchange,
-              tradingsymbol,
-              transaction_type: transaction,
-              quantity: safeQty,
-              price: orderType === "MARKET" ? 0 : effectivePrice,
-              product: "MIS",
-              order_type: orderType
-            })
-          });
-          const res = await resp.json();
-          if (res.ok) {
-            addToast(`✅ Direct ${orderType} order placed via Zero IP! Order ID: ${res.order_id}`);
-            onSuccess();
-          } else {
-            addToast(`Order rejected: ${res.error || "Unknown error"}`, true);
-          }
-        } catch {
-          addToast("Network error placing direct order.", true);
-        } finally {
-          setPlacing(false);
-        }
-      };
-
-      useEffect(() => {
-        const wrap = btnWrapRef.current;
-        if (!wrap) return;
-        wrap.innerHTML = "";
-        if (!execution?.can_execute || !confirmLive) return;
-        const btn = document.createElement("button");
-        btn.id = "kite-launch-btn";
-        btn.type = "button";
-        btn.className = "lg-pill";
-        btn.textContent = "Kite Popup ↗";
-        btn.disabled = safeQty <= 0 || (orderType === "LIMIT" && effectivePrice <= 0);
-        wrap.appendChild(btn);
-
-        if (!KITE_API_KEY || typeof window.KiteConnect === "undefined") {
-          btn.onclick = () => addToast(!KITE_API_KEY ? "KITE_API_KEY missing in config." : "Kite Publisher JS still loading.", true);
-          return;
-        }
-        window.KiteConnect.ready(() => {
-          const kite = new window.KiteConnect(KITE_API_KEY);
-          const orderObj = {
-            exchange,
-            tradingsymbol,
-            transaction_type: transaction,
-            quantity: safeQty,
-            product: "MIS",
-            order_type: orderType
-          };
-          if (orderType === "LIMIT") orderObj.price = effectivePrice;
-          kite.add(orderObj);
-          kite.finished(status => { if (status === "success") onSuccess(); });
-          kite.link("#kite-launch-btn");
-        });
-      }, [safeQty, effectivePrice, orderType, exchange, tradingsymbol, transaction, execution?.can_execute, confirmLive, addToast, onSuccess]);
-
-      const tickColor = liveQuote.dir === "up" ? "tick-up" : (liveQuote.dir === "down" ? "tick-down" : "");
-      const tickArrow = liveQuote.dir === "up" ? "▲" : (liveQuote.dir === "down" ? "▼" : "•");
-
-      return html`
-        <div className="lg-modal-backdrop" onClick=${e => { if (e.target === e.currentTarget) onClose(); }}>
-          <section className="lg-panel p-3 p-md-4" style=${{ width: "min(580px, 100%)", maxHeight: "90dvh", overflowY: "auto" }}>
-            <div className="d-flex justify-content-between align-items-start mb-3">
-              <div>
-                <h2 className="m-0 fw-semibold" style=${{ fontSize: "17px" }}>Review Kite ${orderType === "MARKET" ? "Market" : "Limit"} Order</h2>
-                <div className="text-muted" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"11𝑝𝑥">{zeroIpReady ? "Direct API execution via Zero IP static IPv6 (or use Kite Popup)." : "Set ZERO_IP_API_KEY & ZERO_IP_IPV6 on Render for 1-tap direct orders, or use Kite Popup."}</div>
-              </div>
-              <button type="button" className="btn-close" onClick=${onClose}></button>
-            </div>
-
-
-            ${!execution?.can_execute && html`
-              <div className="execution-lock mb-3">
-                <b className="text-danger">🔒 Live execution locked.</b> ${!execution?.enabled ? "LIVE_TRADING_ENABLED is off." : !execution?.authenticated ? "Authenticate Kite for today." : !execution?.zero_ip_ready ? "The static-IP order route is not ready." : "The market session is closed."} Use the green Paper button for simulation.
-              </div>
-            `}
-
-            <!-- Real-Time Live Price Ticker + Sync/Swap Control -->
-            <div className="live-ticker-bar mb-3">
-              <div className="d-flex align-items-center gap-2">
-                <span className="tick-dot"></span>
-                <span className="text-muted fw-semibold" style=${{ fontSize: "10.5px" }}>LIVE MARKET</span>
-                <span className=${`fw-bold ${tickColor}`} style=${{ fontSize: "16px" }}>
-                  ${money(liveQuote.ltp)} ${tickArrow}
-                </span>
-                ${liveQuote.pct != null && html`
-                  <span className=${`fw-semibold ${liveQuote.pct >= 0 ? "text-success" : "text-danger"}`} style=${{ fontSize: "11px" }}>
-                    (𝑙𝑖𝑣𝑒𝑄𝑢𝑜𝑡𝑒.𝑝𝑐𝑡>=0?"+":""{liveQuote.pct.toFixed(2)}%)
-                  </span>
-                `}
-              </div>
-              <div className="d-flex align-items-center gap-1">
-                <button
-                  type="button"
-                  className="lg-pill"
-                  style=${{ padding: "4px 10px", fontSize: "10.5px" }}
-                  disabled=${syncingPrice}
-                  title="Fetch live market price & swap Market/Limit"
-                  onClick=${() => syncLiveMarketPrice(true)}
-                >
-                  ${syncingPrice ? "Syncing…" : `⇄ ${orderType === "MARKET" ? "Sync & Swap to Limit" : "Sync & Swap to Market"}`}
-                </button>
-              </div>
-            </div>
-
-            <div className="row g-2 mb-3">
-              <div className="col-12 col-sm-6"><div className="lg-subcard p-2"><span className="text-muted d-block" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"9𝑝𝑥">𝑆𝑌𝑀𝐵𝑂𝐿</𝑠𝑝𝑎𝑛><𝑏𝑠𝑡𝑦𝑙𝑒={{ fontSize: "12px" }}>${tradingsymbol}</b></div></div>
-              <div className="col-6 col-sm-3"><div className="lg-subcard p-2"><span className="text-muted d-block" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"9𝑝𝑥">𝐸𝑋𝐶𝐻𝐴𝑁𝐺𝐸</𝑠𝑝𝑎𝑛><𝑏𝑠𝑡𝑦𝑙𝑒={{ fontSize: "12px" }}>${exchange}</b></div></div>
-              <div className="col-6 col-sm-3"><div className="lg-subcard p-2"><span className="text-muted d-block" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"9𝑝𝑥">𝑆𝐼𝐷𝐸</𝑠𝑝𝑎𝑛><𝑏𝑠𝑡𝑦𝑙𝑒={{ fontSize: "12px" }}>${transaction}</b></div></div>
-
-              <div className="col-6 col-sm-4">
-                <div className="lg-subcard p-2">
-                  <span className="text-muted d-block mb-1" style=${{ fontSize: "9px" }}>QUANTITY</span>
-                  <input type="number" className="form-control form-control-sm fw-semibold" min=𝑒𝑥𝑐ℎ𝑎𝑛𝑔𝑒==="𝑁𝐹𝑂"?𝑙𝑜𝑡:1𝑠𝑡𝑒𝑝={exchange === "NFO" ? lot : 1} value=𝑞𝑡𝑦𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e => setQty(e.target.value)} />
-                </div>
-              </div>
-              <div className="col-6 col-sm-4">
-                <div className="lg-subcard p-2">
-                  <div className="d-flex justify-content-between align-items-center mb-1">
-                    <span className="text-muted" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"9𝑝𝑥">{orderType === "MARKET" ? "MARKET PRICE (LIVE)" : "LIMIT PRICE (₹)"}</span>
-                    <button type="button" className="border-0 bg-transparent p-0 text-primary fw-semibold" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"9.5𝑝𝑥",𝑐𝑢𝑟𝑠𝑜𝑟:"𝑝𝑜𝑖𝑛𝑡𝑒𝑟"𝑜𝑛𝐶𝑙𝑖𝑐𝑘={() => syncLiveMarketPrice(false)}>↻ Sync</button>
-                  </div>
-                  ${orderType === "MARKET" ? html`
-                    <div className="form-control form-control-sm fw-semibold bg-transparent text-muted" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"12𝑝𝑥">𝑀𝑎𝑟𝑘𝑒𝑡({money(liveQuote.ltp)})</div>
-                  ` : html`
-                    <input type="number" className="form-control form-control-sm fw-semibold" min="0.05" step="0.05" value=𝑝𝑟𝑖𝑐𝑒𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e => setPrice(e.target.value)} />
-                  `}
-                </div>
-              </div>
-              <div className="col-12 col-sm-4">
-                <div className="lg-subcard p-2 h-100 d-flex flex-column justify-content-center">
-                  <span className="text-muted d-block mb-1" style=${{ fontSize: "9px" }}>ORDER TYPE</span>
-                  <div className="d-flex gap-1">
-                    <button type="button" className=${`freq-pill flex-grow-1 ${orderType === "MARKET" ? "active" : ""}`} onClick=${() => setOrderType("MARKET")}>MARKET</button>
-                    <button type="button" className=${`freq-pill flex-grow-1 ${orderType === "LIMIT" ? "active" : ""}`} onClick=${() => { setPrice(liveQuote.ltp.toFixed(2)); setOrderType("LIMIT"); }}>LIMIT</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg-subcard p-3 mb-2 d-flex justify-content-between align-items-center">
-              <div>
-                <div className="text-muted" style=${{ fontSize: "10px" }}>Estimated Requirement</div>
-                <div className=${`fw-semibold ${fits ? "text-success" : "text-danger"}`} style=${{ fontSize: "15px" }}>${money(estMargin)}</div>
-              </div>
-              <div className="text-end">
-                <div className="text-muted" style=${{ fontSize: "10px" }}>Available Cash</div>
-                <div className="fw-semibold" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"15𝑝𝑥">{fundsVisible && funds.ok ? money(availCash) : "₹•••••"}</div>
-              </div>
-            </div>
-
-            <label className="lg-subcard p-2 px-3 mt-2 d-flex gap-2 align-items-start" style=${{ fontSize: "10.5px" }}>
-              <input type="checkbox" className="form-check-input mt-0" checked=𝑐𝑜𝑛𝑓𝑖𝑟𝑚𝐿𝑖𝑣𝑒𝑑𝑖𝑠𝑎𝑏𝑙𝑒𝑑={!execution?.can_execute} onChange=${e => setConfirmLive(e.target.checked)} />
-              <span><b>Real-money confirmation:</b> I reviewed symbol, side, quantity, order type, price, margin and market session. Send a live broker order.</span>
-            </label>
-
-            <div className="d-flex flex-wrap justify-content-end gap-2 mt-3">
-              <button type="button" className="lg-pill" onClick=${onClose}>Cancel</button>
-              <div ref=${btnWrapRef}></div>
-              <button type="button" className="lg-trade-btn" disabled=𝑝𝑙𝑎𝑐𝑖𝑛𝑔||𝑠𝑎𝑓𝑒𝑄𝑡𝑦<=0||(𝑜𝑟𝑑𝑒𝑟𝑇𝑦𝑝𝑒==="𝐿𝐼𝑀𝐼𝑇"&&𝑒𝑓𝑓𝑒𝑐𝑡𝑖𝑣𝑒𝑃𝑟𝑖𝑐𝑒<=0)𝑜𝑛𝐶𝑙𝑖𝑐𝑘={executeDirectOrder}>
-                ${placing ? "Placing Order…" : `⚡ Place ${orderType} Order`}
-              </button>
-            </div>
-          </section>
-        </div>
-      `;
-    }
-
-    function PaperTradingPanel({ mode = "desk", livePrices = {}, addToast }) {
+    function PaperTradingPanel({ mode = "desk", addToast }) {
       const [trades, setTrades] = useState([]);
       const [loading, setLoading] = useState(true);
-      const [syncingPrices, setSyncingPrices] = useState(false);
-      const [closingId, setClosingId] = useState(null);
       const [form, setForm] = useState({ symbol: "", side: "LONG", entry: "", stop: "", target: "", quantity: "1", scenario: "", notes: "" });
 
       const loadTrades = useCallback(async () => {
@@ -2519,57 +1900,10 @@
         return () => clearInterval(id);
       }, [loadTrades]);
 
-      const syncOpenLivePrices = useCallback(async () => {
-        const openSyms = [...new Set(trades.filter(t => t.status === "OPEN").map(t => t.symbol).filter(Boolean))];
-        if (!openSyms.length) {
-          addToast("No open paper trades to sync.");
-          return;
-        }
-        setSyncingPrices(true);
-        try {
-          const resp = await fetch(`/api/live-price?${new URLSearchParams({ symbols: openSyms.join(",") })}`, { cache: "no-store" });
-          const res = await resp.json();
-          if (!res.ok || !res.prices) {
-            addToast(res.error || "Live market prices unavailable.", true);
-            return;
-          }
-          const priceMap = {};
-          Object.entries(res.prices).forEach(([sym, info]) => {
-            if (info && Number(info.ltp) > 0) priceMap[sym] = Number(info.ltp);
-          });
-          if (Object.keys(priceMap).length) {
-            await fetch("/api/paper-trades/mark", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ prices: priceMap })
-            });
-            addToast(`Live prices synced for 𝑂𝑏𝑗𝑒𝑐𝑡.𝑘𝑒𝑦𝑠(𝑝𝑟𝑖𝑐𝑒𝑀𝑎𝑝).𝑙𝑒𝑛𝑔𝑡ℎ𝑜𝑝𝑒𝑛𝑡𝑟𝑎𝑑𝑒{Object.keys(priceMap).length === 1 ? "" : "s"}.`);
-            await loadTrades();
-          } else {
-            addToast("No live prices returned from Kite.", true);
-          }
-        } catch {
-          addToast("Network error fetching live prices.", true);
-        } finally {
-          setSyncingPrices(false);
-        }
-      }, [trades, addToast, loadTrades]);
-
-      const getLiveTradePrice = (t) => {
-        const wsTick = livePrices?.[normName(t.symbol)]?.ltp;
-        return wsTick != null ? Number(wsTick) : (t.ltp != null ? Number(t.ltp) : null);
-      };
-
       const openTrades = trades.filter(t => t.status === "OPEN");
       const closedTrades = trades.filter(t => t.status === "CLOSED");
       const closedPnl = closedTrades.reduce((s, t) => s + finite(t.pnl), 0);
-      const unrealPnl = openTrades.reduce((s, t) => {
-        const ltp = getLiveTradePrice(t);
-        if (ltp != null) {
-          return s + (ltp - finite(t.entry)) * finite(t.quantity) * (t.side === "LONG" ? 1 : -1);
-        }
-        return s + finite(t.unrealized_pnl);
-      }, 0);
+      const unrealPnl = openTrades.reduce((s, t) => s + finite(t.unrealized_pnl), 0);
 
       const submitTrade = async (e) => {
         e.preventDefault();
@@ -2592,48 +1926,14 @@
         }
       };
 
-      const closeAtMarket = async (trade) => {
-        if (closingId) return;
-        setClosingId(trade.id);
-        try {
-          let exitPx = null;
-          try {
-            const r = await fetch(`/api/live-price?${new URLSearchParams({ symbol: trade.symbol })}`, { cache: "no-store" });
-            const res = await r.json();
-            if (res.ok && Number(res.ltp) > 0) exitPx = Number(res.ltp);
-          } catch {}
-          if (exitPx == null) exitPx = getLiveTradePrice(trade);
-          if (exitPx == null || exitPx <= 0) {
-            addToast(`Live market price unavailable for ${trade.symbol}. Use Custom exit or login to Kite.`, true);
-            return;
-          }
-          const resp = await fetch(`/api/paper-trades/${trade.id}/close`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ exit: exitPx, notes: "Closed @ Market" })
-          });
-          const res = await resp.json();
-          if (!resp.ok) {
-            addToast(res.error || "Could not close paper trade.", true);
-            return;
-          }
-          addToast(`Closed 𝑡𝑟𝑎𝑑𝑒.𝑠𝑦𝑚𝑏𝑜𝑙@𝑀𝑎𝑟𝑘𝑒𝑡₹{numFmt(exitPx)} (P&L ${money(res.trade?.pnl || 0)})`);
-          loadTrades();
-        } catch {
-          addToast("Network error closing paper trade.", true);
-        } finally {
-          setClosingId(null);
-        }
-      };
-
-      const closeAtCustomPrice = async (id) => {
-        const px = window.prompt("Custom simulated exit price?");
+      const closeTrade = async (id) => {
+        const px = window.prompt("Simulated exit price?");
         if (px === null || !px.trim()) return;
         try {
           const r = await fetch(`/api/paper-trades/${id}/close`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ exit: Number(px), notes: "Closed @ Custom Price" })
+            body: JSON.stringify({ exit: Number(px) })
           });
           const d = await r.json();
           if (!r.ok) {
@@ -2652,14 +1952,9 @@
           <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
             <div>
               <h2 className="h6 fw-semibold m-0">${mode === "journal" ? "Trading Journal" : "Paper Trading Desk"}</h2>
-              <div className="text-muted" style=${{ fontSize: "11px" }}>Simulation only · 1-tap live market price sync & close</div>
+              <div className="text-muted" style=${{ fontSize: "11px" }}>Simulation only · No real orders are sent to Kite</div>
             </div>
-            <div className="d-flex gap-2">
-              <button type="button" className="lg-pill active-blue" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"10.5𝑝𝑥"𝑑𝑖𝑠𝑎𝑏𝑙𝑒𝑑={syncingPrices} onClick=${syncOpenLivePrices}>
-                ${syncingPrices ? "Syncing…" : "⚡ Live Prices"}
-              </button>
-              <button type="button" className="lg-pill" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"10.5𝑝𝑥"𝑜𝑛𝐶𝑙𝑖𝑐𝑘={loadTrades}>↻ Refresh</button>
-            </div>
+            <button type="button" className="lg-pill" style=${{ fontSize: "10.5px" }} onClick=${loadTrades}>↻ Refresh</button>
           </div>
 
           <div className="row g-2 mb-3">
@@ -2693,26 +1988,26 @@
             <form className="lg-subcard p-3 mb-3" onSubmit=${submitTrade}>
               <div className="fw-semibold mb-2" style=${{ fontSize: "12.5px" }}>Open Simulated Trade</div>
               <div className="row g-2">
-                <div className="col-6 col-md-3"><input className="form-control form-control-sm" placeholder="Symbol (e.g. RELIANCE)" required value=𝑓𝑜𝑟𝑚.𝑠𝑦𝑚𝑏𝑜𝑙𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e => setForm({ ...form, symbol: e.target.value })} /></div>
+                <div className="col-6 col-md-3"><input className="form-control form-control-sm" placeholder="Symbol (e.g. RELIANCE)" required value=${form.symbol} onChange=${e => setForm({ ...form, symbol: e.target.value })} /></div>
                 <div className="col-6 col-md-2">
-                  <select className="form-select form-select-sm" value=𝑓𝑜𝑟𝑚.𝑠𝑖𝑑𝑒𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e => setForm({ ...form, side: e.target.value })}>
+                  <select className="form-select form-select-sm" value=${form.side} onChange=${e => setForm({ ...form, side: e.target.value })}>
                     <option value="LONG">LONG</option>
                     <option value="SHORT">SHORT</option>
                   </select>
                 </div>
-                <div className="col-4 col-md-2"><input className="form-control form-control-sm" type="number" step="0.01" placeholder="Entry" required value=𝑓𝑜𝑟𝑚.𝑒𝑛𝑡𝑟𝑦𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e => setForm({ ...form, entry: e.target.value })} /></div>
-                <div className="col-4 col-md-2"><input className="form-control form-control-sm" type="number" step="0.01" placeholder="Stop Loss" required value=𝑓𝑜𝑟𝑚.𝑠𝑡𝑜𝑝𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e => setForm({ ...form, stop: e.target.value })} /></div>
-                <div className="col-4 col-md-2"><input className="form-control form-control-sm" type="number" step="0.01" placeholder="Target" required value=𝑓𝑜𝑟𝑚.𝑡𝑎𝑟𝑔𝑒𝑡𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e => setForm({ ...form, target: e.target.value })} /></div>
-                <div className="col-4 col-md-1"><input className="form-control form-control-sm" type="number" min="1" placeholder="Qty" required value=𝑓𝑜𝑟𝑚.𝑞𝑢𝑎𝑛𝑡𝑖𝑡𝑦𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e => setForm({ ...form, quantity: e.target.value })} /></div>
-                <div className="col-8 col-md-4"><input className="form-control form-control-sm" placeholder="Setup / Scenario" value=𝑓𝑜𝑟𝑚.𝑠𝑐𝑒𝑛𝑎𝑟𝑖𝑜𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e => setForm({ ...form, scenario: e.target.value })} /></div>
-                <div className="col-12 col-md-5"><input className="form-control form-control-sm" placeholder="Trade thesis / journal notes" value=𝑓𝑜𝑟𝑚.𝑛𝑜𝑡𝑒𝑠𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e => setForm({ ...form, notes: e.target.value })} /></div>
+                <div className="col-4 col-md-2"><input className="form-control form-control-sm" type="number" step="0.01" placeholder="Entry" required value=${form.entry} onChange=${e => setForm({ ...form, entry: e.target.value })} /></div>
+                <div className="col-4 col-md-2"><input className="form-control form-control-sm" type="number" step="0.01" placeholder="Stop Loss" required value=${form.stop} onChange=${e => setForm({ ...form, stop: e.target.value })} /></div>
+                <div className="col-4 col-md-2"><input className="form-control form-control-sm" type="number" step="0.01" placeholder="Target" required value=${form.target} onChange=${e => setForm({ ...form, target: e.target.value })} /></div>
+                <div className="col-4 col-md-1"><input className="form-control form-control-sm" type="number" min="1" placeholder="Qty" required value=${form.quantity} onChange=${e => setForm({ ...form, quantity: e.target.value })} /></div>
+                <div className="col-8 col-md-4"><input className="form-control form-control-sm" placeholder="Setup / Scenario" value=${form.scenario} onChange=${e => setForm({ ...form, scenario: e.target.value })} /></div>
+                <div className="col-12 col-md-5"><input className="form-control form-control-sm" placeholder="Trade thesis / journal notes" value=${form.notes} onChange=${e => setForm({ ...form, notes: e.target.value })} /></div>
                 <div className="col-12 col-md-3 d-grid"><button type="submit" className="lg-trade-btn">Create Paper Trade</button></div>
               </div>
             </form>
           `}
 
           <div className="lg-subcard p-3">
-            <div className="fw-semibold mb-2" style=𝑓𝑜𝑛𝑡𝑆𝑖𝑧𝑒:"12.5𝑝𝑥">{mode === "journal" ? "Trade History & Notes" : "Simulated Trade Ledger"}</div>
+            <div className="fw-semibold mb-2" style=${{ fontSize: "12.5px" }}>${mode === "journal" ? "Trade History & Notes" : "Simulated Trade Ledger"}</div>
             <div className="table-responsive">
               <table className="table table-sm align-middle mb-0" style=${{ fontSize: "12px" }}>
                 <thead>
@@ -2724,12 +2019,7 @@
                   ${loading ? html`<tr><td colSpan="11" className="text-muted text-center py-3">Loading paper trades…</td></tr>` :
                     trades.length === 0 ? html`<tr><td colSpan="11" className="text-muted text-center py-3">No simulated trades yet.</td></tr>` :
                     trades.slice().reverse().map(t => {
-                      const liveLtp = t.status === "OPEN" ? getLiveTradePrice(t) : null;
-                      const wsDir = livePrices?.[normName(t.symbol)]?.dir;
-                      const tickCls = wsDir === "up" ? "tick-up" : (wsDir === "down" ? "tick-down" : "");
-                      const val = t.status === "OPEN"
-                        ? (liveLtp != null ? (liveLtp - finite(t.entry)) * finite(t.quantity) * (t.side === "LONG" ? 1 : -1) : finite(t.unrealized_pnl))
-                        : finite(t.pnl);
+                      const val = t.status === "OPEN" ? finite(t.unrealized_pnl) : finite(t.pnl);
                       return html`
                         <tr key=${t.id}>
                           <td className="fw-semibold">${t.symbol}</td>
@@ -2738,34 +2028,11 @@
                           <td>${numFmt(t.stop)}</td>
                           <td>${numFmt(t.target)}</td>
                           <td>${t.quantity}</td>
-                          <td className=${`fw-semibold ${t.status === "OPEN" ? tickCls : ""}`}>${t.status === "OPEN" ? (liveLtp != null ? numFmt(liveLtp) : "—") : numFmt(t.exit)}</td>
+                          <td>${t.status === "OPEN" ? (t.ltp != null ? numFmt(t.ltp) : "—") : numFmt(t.exit)}</td>
                           <td className=${`fw-semibold ${val >= 0 ? "text-success" : "text-danger"}`}>${money(val)}</td>
                           <td><span className=${`badge rounded-pill ${t.status === "OPEN" ? "text-bg-primary" : "text-bg-secondary"}`}>${t.status}</span></td>
-                          <td className="text-muted" style=𝑚𝑎𝑥𝑊𝑖𝑑𝑡ℎ:"180𝑝𝑥">{t.notes || t.scenario || "—"}</td>
-                          <td>
-                            ${t.status === "OPEN" ? html`
-                              <div className="d-flex gap-1 align-items-center">
-                                <button
-                                  type="button"
-                                  className="lg-pill active-blue"
-                                  style=${{ padding: "3px 9px", fontSize: "10px", whiteSpace: "nowrap" }}
-                                  disabled=${closingId === t.id}
-                                  onClick=${() => closeAtMarket(t)}
-                                >
-                                  ${closingId === t.id ? "Closing…" : "Close @ Mkt"}
-                                </button>
-                                <button
-                                  type="button"
-                                  className="lg-pill"
-                                  title="Close at custom price"
-                                  style=${{ padding: "3px 7px", fontSize: "10px" }}
-                                  onClick=${() => closeAtCustomPrice(t.id)}
-                                >
-                                  ✎
-                                </button>
-                              </div>
-                            ` : "—"}
-                          </td>
+                          <td className="text-muted" style=${{ maxWidth: "180px" }}>${t.notes || t.scenario || "—"}</td>
+                          <td>${t.status === "OPEN" ? html`<button type="button" className="lg-pill" style=${{ padding: "2px 8px", fontSize: "10px" }} onClick=${() => closeTrade(t.id)}>Close</button>` : "—"}</td>
                         </tr>
                       `;
                     })
@@ -2778,57 +2045,7 @@
       `;
     }
 
-    function SignalJournalPanel({ addToast }) {
-      const [rows, setRows] = useState([]);
-      const [loading, setLoading] = useState(true);
-      const [stage, setStage] = useState("all");
-      const load = useCallback(async () => {
-        setLoading(true);
-        try {
-          const r = await fetch("/api/signal-journal?limit=200", { cache: "no-store" });
-          const d = await r.json();
-          if (!r.ok || !d.ok) throw new Error(d.error || "Journal unavailable");
-          setRows(Array.isArray(d.records) ? [...d.records].reverse() : []);
-        } catch (e) { addToast(e.message || "Could not load signal journal.", true); }
-        finally { setLoading(false); }
-      }, [addToast]);
-      useEffect(() => { load(); }, [load]);
-      const filtered = rows.filter(r => stage === "all" || r.stage === stage);
-      return html`
-        <div>
-          <div className="d-flex flex-wrap justify-content-between gap-2 align-items-center mb-3">
-            <div><h2 className="h6 fw-semibold m-0">Signal Journal</h2><div className="text-muted" style=${{fontSize:"11px"}}>Scanner evidence and risk outcomes · not an order ledger</div></div>
-            <div className="d-flex gap-2"><select className="form-select form-select-sm" value=𝑠𝑡𝑎𝑔𝑒𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e=>setStage(e.target.value)}><option value="all">All stages</option><option value="QUANT_SHORTLIST">Quant shortlist</option><option value="AI_RISK_REVIEW">AI risk review</option></select><button className="lg-pill" onClick=${load}>↻ Refresh</button></div>
-          </div>
-          <div className="table-responsive lg-subcard p-2">
-            <table className="table table-sm align-middle mb-0 journal-table"><thead><tr><th>Recorded</th><th>Symbol</th><th>Stage</th><th>Status</th><th>Direction</th><th>Confidence</th><th>Entry / SL / Target</th><th>Evidence / Reasons</th></tr></thead>
-              <tbody>${loading ? html`<tr><td colSpan="8" className="text-center py-4 text-muted">Loading journal…</td></tr>` : filtered.length ? filtered.map((r,i)=>html`<tr key=${i}><td>𝑟.𝑟𝑒𝑐𝑜𝑟𝑑𝑒𝑑𝑎𝑡?𝑛𝑒𝑤𝐷𝑎𝑡𝑒(𝑟.𝑟𝑒𝑐𝑜𝑟𝑑𝑒𝑑𝑎𝑡).𝑡𝑜𝐿𝑜𝑐𝑎𝑙𝑒𝑆𝑡𝑟𝑖𝑛𝑔("𝑒𝑛−𝐼𝑁",𝑡𝑖𝑚𝑒𝑍𝑜𝑛𝑒:"𝐴𝑠𝑖𝑎/𝐾𝑜𝑙𝑘𝑎𝑡𝑎"):"—"</𝑡𝑑><𝑡{r.symbol||"—"}</b></td><td>𝑟.𝑠𝑡𝑎𝑔𝑒||"—"</𝑡𝑑><𝑡𝑑><𝑠𝑝𝑎𝑛𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒={`badge rounded-pill ${String(r.status).includes("APPROVED")?"text-bg-success":String(r.status).includes("REJECT")?"text-bg-danger":"text-bg-secondary"}`}>${r.status||"—"}</span></td><td>𝑟.𝑑𝑖𝑟𝑒𝑐𝑡𝑖𝑜𝑛||"—"</𝑡𝑑><𝑡𝑑>{r.ai_confidence!=null?`${finite(r.ai_confidence).toFixed(0)}%`:(r.quant_deep_score!=null?finite(r.quant_deep_score).toFixed(1):"—")}</td><td>${[r.entry,r.stop,r.target].map(v=>v==null?"—":numFmt(v)).join(" / ")}</td><td className="text-muted">${[...(r.risk_reasons||[]), ...(r.quant_evidence||[])].slice(0,3).join(" · ")||"—"}</td></tr>`) : html`<tr><td colSpan="8" className="text-center py-4 text-muted">No signal-journal records yet. Run a scan first.</td></tr>`}</tbody>
-            </table>
-          </div>
-        </div>`;
-    }
-
-    function ReplayLab({ addToast }) {
-      const [csvText, setCsvText] = useState("");
-      const [fileName, setFileName] = useState("");
-      const [busy, setBusy] = useState(false);
-      const [result, setResult] = useState(null);
-      const [cfg, setCfg] = useState({capital:"100000",risk_per_trade_pct:"1",max_position_value_pct:"25",opening_range_minutes:"15",reward_risk:"2",slippage_bps:"5",charges_bps:"12"});
-      const pick = e => { const f=e.target.files?.[0]; if(!f)return; if(f.size>1000000){addToast("Replay CSV must be 1 MB or smaller.",true);return;} const reader=new FileReader(); reader.onload=()=>{setCsvText(String(reader.result||""));setFileName(f.name);setResult(null);}; reader.readAsText(f); };
-      const run = async () => { if(!csvText.trim()){addToast("Choose an OHLCV CSV first.",true);return;} setBusy(true); try { const r=await fetch("/api/replay",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({csv_text:csvText,...Object.fromEntries(Object.entries(cfg).map(([k,v])=>[k,Number(v)]))})}); const d=await r.json(); if(!r.ok||!d.ok)throw new Error(d.error||"Replay failed"); setResult(d); addToast(`Replay complete: 𝑑.𝑠𝑢𝑚𝑚𝑎𝑟𝑦.𝑡𝑟𝑎𝑑𝑒𝑐𝑜𝑢𝑛𝑡𝑡𝑟𝑎𝑑𝑒{d.summary.trade_count===1?"":"s"}.`); } catch(e){addToast(e.message||"Replay failed.",true);} finally{setBusy(false);} };
-      const sm=result?.summary;
-      return html`<div>
-        <div className="d-flex justify-content-between align-items-start gap-2 mb-3"><div><h2 className="h6 fw-semibold m-0">Replay Lab · Opening-Range Baseline</h2><div className="text-muted" style=${{fontSize:"11px"}}>Offline, deterministic and isolated from live execution</div></div><span className="badge rounded-pill text-bg-success">SIMULATION ONLY</span></div>
-        <div className="replay-note mb-3"><b>How to use:</b> export point-in-time intraday bars as CSV with <code>timestamp,symbol,open,high,low,close,volume</code>. Upload it, set research assumptions, then Run Replay. Results include brokerage, charges and slippage; when stop and target are both touched in one bar, the engine conservatively assumes stop first.</div>
-        <div className="lg-subcard p-3 mb-3"><div className="row g-2 align-items-end"><div className="col-12 col-md-4"><label className="form-label small">OHLCV CSV (max 1 MB)</label><input type="file" accept=".csv,text/csv" className="form-control form-control-sm" onChange=𝑝𝑖𝑐𝑘/><𝑑𝑖𝑣𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒="𝑠𝑚𝑎𝑙𝑙𝑡𝑒𝑥𝑡−𝑚𝑢𝑡𝑒𝑑𝑚𝑡−1">{fileName||"No file selected"}</div></div>${[["capital","Capital ₹"],["risk_per_trade_pct","Risk % / trade"],["max_position_value_pct","Max position %"],["opening_range_minutes","Opening range min"],["reward_risk","Reward:risk"],["slippage_bps","Slippage bps"],["charges_bps","Charges bps"]].map(([k,l])=>html`<div className="col-6 col-md"><label className="form-label small">${l}</label><input type="number" step="0.01" className="form-control form-control-sm" value=𝑐𝑓𝑔[𝑘]𝑜𝑛𝐶ℎ𝑎𝑛𝑔𝑒={e=>setCfg({...cfg,[k]:e.target.value})}/></div>`)}<div className="col-12 col-md-auto"><button className="lg-trade-btn" disabled=𝑏𝑢𝑠𝑦||!𝑐𝑠𝑣𝑇𝑒𝑥𝑡𝑜𝑛𝐶𝑙𝑖𝑐𝑘={run}>${busy?"Running…":"Run Replay"}</button></div></div></div>
-        ${sm&&html`<div><div className="row g-2 mb-3">${[["Trades",sm.trade_count],["Win rate",`𝑠𝑚.𝑤𝑖𝑛𝑟𝑎𝑡𝑒𝑝𝑐𝑡%`],["𝑁𝑒𝑡𝑃&𝐿",𝑚𝑜𝑛𝑒𝑦(𝑠𝑚.𝑛𝑒𝑡𝑝𝑛𝑙)],["𝐶𝑜𝑠𝑡𝑠",𝑚𝑜𝑛𝑒𝑦(𝑠𝑚.𝑐𝑜𝑠𝑡𝑠)],["𝑀𝑎𝑥𝑑𝑟𝑎𝑤𝑑𝑜𝑤𝑛",𝑚𝑜𝑛𝑒𝑦(𝑠𝑚.𝑚{{fontSize:"9px"}}>𝑙</𝑑𝑖𝑣><𝑏>{v}</b></div></div>`)}</div><div className="table-responsive lg-subcard p-2"><table className="table table-sm align-middle mb-0 journal-table"><thead><tr><th>Date</th><th>Symbol</th><th>Entry</th><th>Stop</th><th>Target</th><th>Exit</th><th>Qty</th><th>Reason</th><th>Net P&L</th></tr></thead><tbody>${(result.trades||[]).map((t,i)=>html`<tr key=${i}><td>𝑡.𝑠𝑒𝑠𝑠𝑖𝑜𝑛𝑑𝑎𝑡𝑒</𝑡𝑑><𝑡𝑑><𝑏>{t.symbol}</b></td><td>𝑛𝑢𝑚𝐹𝑚𝑡(𝑡.𝑒𝑛𝑡𝑟𝑦)</𝑡𝑑><𝑡𝑑>{numFmt(t.stop)}</td><td>𝑛𝑢𝑚𝐹𝑚𝑡(𝑡.𝑡𝑎𝑟𝑔𝑒𝑡)</𝑡𝑑><𝑡𝑑>{numFmt(t.exit)}</td><td>𝑡.𝑞𝑢𝑎𝑛𝑡𝑖𝑡𝑦</𝑡𝑑><𝑡𝑑>{t.exit_reason}𝑡.𝑎𝑚𝑏𝑖𝑔𝑢𝑜𝑢𝑠𝑏𝑎𝑟?"⚠":""</𝑡𝑑><𝑡𝑑𝑐𝑙𝑎𝑠𝑠𝑁𝑎𝑚𝑒={t.net_pnl>=0?"text-success":"text-danger"}>${money(t.net_pnl)}</td></tr>`)}</tbody></table></div>${result.truncated&&html`<div className="small text-muted mt-2">Showing the first 250 trades.</div>`}</div>`}
-      </div>`;
-    }
-
     ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} />`);
   </script>
 </body>
 </html>
-
-
-

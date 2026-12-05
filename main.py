@@ -1103,57 +1103,6 @@ async def handle_live_execution_status(request: web.Request) -> web.Response:
         "default_mode": "SIMULATION",
     })
 
-async def handle_place_order(request: web.Request) -> web.Response:
-    """Fail-closed live route: env gate + daily Kite auth + static-IP proxy + explicit confirmation."""
-    if not getattr(config, "LIVE_TRADING_ENABLED", False):
-        return web.json_response({"ok": False, "error": "Live execution is OFF. Paper trading remains available."}, status=403)
-    if _is_market_closed():
-        return web.json_response({"ok": False, "error": f"Live execution is locked: {_get_session_label()}."}, status=403)
-    try:
-        body = await request.json()
-    except Exception:
-        return web.json_response({"ok": False, "error": "Invalid JSON payload."}, status=400)
-    if body.get("confirm_live") is not True:
-        return web.json_response({"ok": False, "error": "Explicit live-order confirmation is required."}, status=400)
-    try:
-        exchange = str(body.get("exchange") or "NSE").upper().strip()
-        symbol = str(body.get("tradingsymbol") or "").upper().strip()
-        side = str(body.get("transaction_type") or "BUY").upper().strip()
-        product = str(body.get("product") or "MIS").upper().strip()
-        order_type = str(body.get("order_type") or "MARKET").upper().strip()
-        quantity = int(body.get("quantity") or 0)
-        price = float(body.get("price") or 0)
-        if exchange not in {"NSE", "NFO", "BSE", "BFO"} or side not in {"BUY", "SELL"}:
-            raise ValueError("Unsupported exchange or transaction type.")
-        if product not in {"MIS", "CNC", "NRML"} or order_type not in {"MARKET", "LIMIT"}:
-            raise ValueError("Unsupported product or order type.")
-        if not symbol or quantity <= 0 or quantity > 1_000_000:
-            raise ValueError("A symbol and valid positive quantity are required.")
-        if order_type == "LIMIT" and (not math.isfinite(price) or price <= 0):
-            raise ValueError("A positive finite limit price is required.")
-    except (TypeError, ValueError) as exc:
-        return web.json_response({"ok": False, "error": str(exc)}, status=400)
-    state = await _load_state_cached(force_fresh=True)
-    access_token, token_ready = await _ensure_today_token(state, allow_auto_login=True)
-    if not token_ready:
-        return web.json_response({"ok": False, "error": "Authenticate Kite for today before live execution."}, status=401)
-    if not zero_ip_executor.is_zero_ip_configured():
-        return web.json_response({"ok": False, "error": "Static-IP order route is not configured."}, status=503)
-    result = await asyncio.to_thread(
-        zero_ip_executor.place_kite_direct_order,
-        getattr(config, "KITE_API_KEY", ""), access_token, exchange, symbol, side, quantity, price, product, order_type,
-    )
-    journal = state.setdefault("live_execution_journal", [])
-    journal.append({
-        "recorded_at": datetime.now(IST).isoformat(), "symbol": symbol, "exchange": exchange,
-        "side": side, "quantity": quantity, "product": product, "order_type": order_type,
-        "price": round(price, 2) if order_type == "LIMIT" else 0, "ok": bool(result.get("ok")),
-        "order_id": result.get("order_id", ""),
-    })
-    state["live_execution_journal"] = journal[-100:]
-    await _save_state_sync(state)
-    return web.json_response(result, status=200 if result.get("ok") else 502)
-
 async def handle_damru_logo(request: web.Request) -> web.Response:
     for candidate in ("damru-logo.png", "kite-connect-app-icon.png"):
         logo_path = BASE_DIR / candidate
@@ -1661,7 +1610,6 @@ def create_app() -> web.Application:
     app.router.add_get("/api/signal-journal", handle_signal_journal)
     app.router.add_post("/api/replay", handle_replay)
     app.router.add_get("/api/live-execution", handle_live_execution_status)
-    app.router.add_post("/api/place-order", handle_place_order)
     app.router.add_get("/api/scan-frequency", handle_scan_frequency)
     app.router.add_post("/api/scan-frequency", handle_scan_frequency)
     app.router.add_get("/api/candles", handle_candles)
