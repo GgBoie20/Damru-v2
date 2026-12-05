@@ -36,7 +36,7 @@ BASE_DIR = Path(__file__).resolve().parent
 DASHBOARD_FILE = BASE_DIR / "dashboard.html"
 AI_CHAT_FILE = BASE_DIR / "ai_chat.html"
 _RE_NON_NUMERIC = re.compile(r"[^\d.\-]")
-_RE_PARENS = re.compile(r"(.*?)")
+_RE_PARENS = re.compile(r"\((.*?)\)")
 kite_client = ReadOnlyKiteClient()
 gist_storage = GistStorage()
 ai_client = AsyncAIClient()
@@ -1084,6 +1084,109 @@ async def handle_replay(request: web.Request) -> web.Response:
     except (ValueError, TypeError, json.JSONDecodeError) as exc:
         return web.json_response({"ok": False, "error": str(exc)}, status=400)
 
+
+
+async def handle_place_order(request: web.Request) -> web.Response:
+    """
+    Places a direct Kite order routed strictly through Zero IP static IPv6.
+    Fails closed with HTTP 403 whenever LIVE_TRADING_ENABLED is false.
+    Returns broker order ID as SUBMITTED (never FILLED) until confirmed by Kite.
+    """
+    if not bool(getattr(config, "LIVE_TRADING_ENABLED", False)):
+        return web.json_response(
+            {
+                "ok": False,
+                "status": "BLOCKED",
+                "error": "Live trading is disabled (LIVE_TRADING_ENABLED=false).",
+            },
+            status=403,
+        )
+
+    try:
+        body = await request.json()
+    except Exception:
+        return web.json_response({"ok": False, "error": "Invalid JSON body."}, status=400)
+
+    state = await _load_state_cached()
+    access_token, token_valid = await _ensure_today_token(state, allow_auto_login=True)
+    if not token_valid:
+        return web.json_response(
+            {"ok": False, "error": "Kite login required for today before placing orders."},
+            status=401,
+        )
+
+    order_type = str(body.get("order_type") or "MARKET").upper().strip()
+    if order_type not in ("MARKET", "LIMIT"):
+        order_type = "MARKET"
+    price_val = 0.0 if order_type == "MARKET" else float(body.get("price") or 0.0)
+
+    res = await asyncio.to_thread(
+        zero_ip_executor.place_kite_direct_order,
+        kite_api_key=getattr(config, "KITE_API_KEY", ""),
+        access_token=access_token,
+        exchange=body.get("exchange", "NSE"),
+        tradingsymbol=body.get("tradingsymbol", ""),
+        transaction_type=body.get("transaction_type", "BUY"),
+        quantity=int(body.get("quantity", 0)),
+        price=price_val,
+        product=body.get("product", "MIS"),
+        order_type=order_type,
+    )
+
+    if res.get("ok"):
+        order_id = str(res.get("order_id") or "")
+        price_label = "MARKET" if order_type == "MARKET" else f"₹{price_val:,.2f} (LIMIT)"
+        await send_telegram_html(
+            f"⚡ <b>Direct Kite Order Submitted (Zero IP)</b>\n"
+            f"<b>{html.escape(str(body.get('transaction_type', 'BUY')))}</b> {int(body.get('quantity', 0))} × "
+            f"<b>{html.escape(str(body.get('exchange', 'NSE')))}:{html.escape(str(body.get('tradingsymbol', '')))}</b> @ {price_label}\n"
+            f"Status: <b>SUBMITTED</b> | Order ID: <code>{html.escape(order_id)}</code>"
+        )
+        return web.json_response(
+            {
+                "ok": True,
+                "status": "SUBMITTED",
+                "order_id": order_id,
+                "order_type": order_type,
+            },
+            status=200,
+        )
+    return web.json_response(res, status=400)
+
+
+async def handle_cancel_order(request: web.Request) -> web.Response:
+    """Cancels a Kite order via Zero IP; fails closed with HTTP 403 if LIVE_TRADING_ENABLED is false."""
+    if not bool(getattr(config, "LIVE_TRADING_ENABLED", False)):
+        return web.json_response(
+            {
+                "ok": False,
+                "status": "BLOCKED",
+                "error": "Live trading is disabled (LIVE_TRADING_ENABLED=false).",
+            },
+            status=403,
+        )
+
+    try:
+        body = await request.json()
+    except Exception:
+        return web.json_response({"ok": False, "error": "Invalid JSON body."}, status=400)
+
+    state = await _load_state_cached()
+    access_token = state.get("kite_access_token", "")
+    if not access_token or state.get("kite_token_date") != today_ist_str():
+        return web.json_response({"ok": False, "error": "Kite login required."}, status=401)
+
+    res = await asyncio.to_thread(
+        zero_ip_executor.cancel_kite_direct_order,
+        kite_api_key=getattr(config, "KITE_API_KEY", ""),
+        access_token=access_token,
+        order_id=str(body.get("order_id", "")),
+    )
+    if res.get("ok"):
+        return web.json_response({"ok": True, "status": "CANCEL_SUBMITTED", "order_id": res.get("order_id", "")})
+    return web.json_response(res, status=400)
+
+
 async def handle_live_execution_status(request: web.Request) -> web.Response:
     state = await _load_state_cached()
     token, token_ready = await _ensure_today_token(
@@ -1266,6 +1369,7 @@ class PriceStreamHub:
         self._ticker_connected: bool = False
         self._last_ticker_ts: float = 0.0
         self._poll_task: asyncio.Task | None = None
+        self._disconnect_task: asyncio.Task | None = None
         self._loop: asyncio.AbstractEventLoop | None = None
     def _all_subscribed_symbols(self) -> set[str]:
         syms = set(config.KITE_INDEX_INSTRUMENTS.keys())
@@ -1286,14 +1390,27 @@ class PriceStreamHub:
         for ws in dead:
             await self.remove_client(ws)
     def _stop_ticker(self) -> None:
-        if self._ticker is not None:
+        ticker = self._ticker
+        self._ticker = None
+        self._ticker_token = ""
+        self._ticker_connected = False
+        if ticker is None:
+            return
+
+        def _graceful_close():
             try:
-                self._ticker.close()
+                ticker.close()
             except Exception:
                 pass
-            self._ticker = None
-            self._ticker_token = ""
-            self._ticker_connected = False
+
+        try:
+            from twisted.internet import reactor
+            if getattr(reactor, "running", False):
+                reactor.callFromThread(_graceful_close)
+                return
+        except Exception:
+            pass
+        _graceful_close()
     def _sync_ticker_subscriptions(self) -> None:
         if not self._ticker or not self._ticker_connected:
             return
@@ -1366,11 +1483,11 @@ class PriceStreamHub:
                     if token_ready:
                         kite_client.set_access_token(token)
                         syms = self._all_subscribed_symbols()
-                        inst_map = {_kite_instrument_for_symbol(s): s for s in syms if s and s != "GIFTNIFTY"}
+                        inst_map = {_kite_instrument_for_symbol(s): s for s in syms if s and s not in ("GIFT NIFTY", "GIFTNIFTY")}
                         # Refresh token mappings & fallback quotes when KiteTicker isn't actively ticking
                         ticker_fresh = self._ticker_connected and (time.monotonic() - self._last_ticker_ts) < 5.0
                         need_tokens = any(
-                            s.upper().strip() not in _TOKEN_CACHE for s in syms if s and s != "GIFTNIFTY"
+                            s.upper().strip() not in _TOKEN_CACHE for s in syms if s and s not in ("GIFT NIFTY", "GIFTNIFTY")
                         )
                         if (not ticker_fresh or need_tokens) and inst_map:
                             quotes = await kite_client.get_live_quotes(list(inst_map.keys()))
@@ -1401,15 +1518,21 @@ class PriceStreamHub:
                                 tok = _TOKEN_CACHE.get(s.upper().strip())
                                 if tok:
                                     self._token_to_sym[tok] = s
-                        self._ensure_ticker(token)
+                        if not _is_market_closed():
+                            self._ensure_ticker(token)
+                        elif self._ticker is not None:
+                            self._stop_ticker()
                 except Exception as exc:
                     logger.debug("PriceStreamHub poll tick error: %s", exc)
-                await asyncio.sleep(2.5)
+                await asyncio.sleep(15.0 if _is_market_closed() else 2.5)
         except asyncio.CancelledError:
             pass
         finally:
             self._stop_ticker()
     async def add_client(self, ws: web.WebSocketResponse) -> None:
+        if self._disconnect_task and not self._disconnect_task.done():
+            self._disconnect_task.cancel()
+            self._disconnect_task = None
         self.clients.add(ws)
         self.client_symbols[ws] = set(config.KITE_INDEX_INSTRUMENTS.keys())
         if self.ticks:
@@ -1428,14 +1551,25 @@ class PriceStreamHub:
             if tok:
                 self._token_to_sym[tok] = s
         self._sync_ticker_subscriptions()
+    async def _delayed_disconnect(self, grace_seconds: float = 45.0) -> None:
+        try:
+            await asyncio.sleep(grace_seconds)
+            if not self.clients:
+                if self._poll_task and not self._poll_task.done():
+                    self._poll_task.cancel()
+                self._stop_ticker()
+        except asyncio.CancelledError:
+            pass
     async def remove_client(self, ws: web.WebSocketResponse) -> None:
         self.clients.discard(ws)
         self.client_symbols.pop(ws, None)
         if not self.clients:
-            if self._poll_task and not self._poll_task.done():
-                self._poll_task.cancel()
-            self._stop_ticker()
+            if self._disconnect_task is None or self._disconnect_task.done():
+                self._disconnect_task = asyncio.create_task(self._delayed_disconnect(45.0))
     async def shutdown(self) -> None:
+        if self._disconnect_task and not self._disconnect_task.done():
+            self._disconnect_task.cancel()
+            await asyncio.gather(self._disconnect_task, return_exceptions=True)
         for ws in list(self.clients):
             try:
                 await ws.close()
@@ -1610,6 +1744,8 @@ def create_app() -> web.Application:
     app.router.add_get("/api/signal-journal", handle_signal_journal)
     app.router.add_post("/api/replay", handle_replay)
     app.router.add_get("/api/live-execution", handle_live_execution_status)
+    app.router.add_post("/api/place-order", handle_place_order)
+    app.router.add_post("/api/cancel-order", handle_cancel_order)
     app.router.add_get("/api/scan-frequency", handle_scan_frequency)
     app.router.add_post("/api/scan-frequency", handle_scan_frequency)
     app.router.add_get("/api/candles", handle_candles)

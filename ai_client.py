@@ -379,7 +379,7 @@ class AsyncAIClient:
                 "is_doc_upload": False,
                 "features": {},
                 "variables": {},
-                "model": (model_override or getattr(config, "AI_IMAGE_MODEL", "Nano BananaPro")).strip(),
+                "model": (model_override or getattr(config, "AI_IMAGE_MODEL", "Nano Banana Pro")).strip(),
                 "messages": formatted_msgs,
                 "isEdit": "True" if image_edit else "False",
                 "editMessageId": "",
