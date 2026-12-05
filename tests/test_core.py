@@ -1,17 +1,15 @@
 import json
 import tempfile
 import unittest
+from datetime import datetime, timedelta
 from pathlib import Path
-from unittest.mock import patch
-
-from aiohttp.test_utils import make_mocked_request
 
 import main
 import market_data
 import paper_trading
+from state_machine import _canonical_index_symbol, _extract_json_block
 from replay_engine import Bar, ReplayConfig, replay_opening_range_breakout, summarize
 from risk_engine import PortfolioState, RiskLimits, validate_setup
-from datetime import datetime, timedelta
 
 
 class RiskEngineTests(unittest.TestCase):
@@ -29,8 +27,7 @@ class RiskEngineTests(unittest.TestCase):
     def test_stale_setup_fails_closed(self):
         decision = validate_setup(
             {"direction": "LONG", "entry": 100, "stop": 98, "target": 104, "stale": True},
-            PortfolioState(capital=100_000),
-            RiskLimits(),
+            PortfolioState(capital=100_000), RiskLimits(),
         )
         self.assertEqual(decision.outcome, "REJECTED")
 
@@ -46,15 +43,12 @@ class MarketDataTests(unittest.TestCase):
 
 
 class PaperTradingTests(unittest.TestCase):
-    def test_paper_trade_never_calls_live_executor(self):
+    def test_paper_trade_is_simulated_and_costed(self):
         with tempfile.TemporaryDirectory() as tmp:
             old_path = paper_trading._PATH
             paper_trading._PATH = Path(tmp) / "paper.json"
             try:
-                trade = paper_trading.open_trade({
-                    "symbol": "TEST", "side": "LONG", "entry": 100,
-                    "stop": 95, "target": 110, "quantity": 2,
-                })
+                trade = paper_trading.open_trade({"symbol": "TEST", "side": "LONG", "entry": 100, "stop": 95, "target": 110, "quantity": 2})
                 closed = paper_trading.close_trade(trade["id"], 110)
                 self.assertEqual(closed["status"], "CLOSED")
                 self.assertGreater(closed["gross_pnl"], closed["pnl"])
@@ -71,14 +65,10 @@ class ReplayEngineTests(unittest.TestCase):
             Bar(start, "TEST", 100, 101, 99, 100.5, 1000),
             Bar(start + timedelta(minutes=5), "TEST", 100.5, 102, 100, 101.5, 1000),
             Bar(start + timedelta(minutes=10), "TEST", 101.5, 102, 101, 101.8, 1000),
-            # This post-range bar breaks the range and touches both target and stop.
             Bar(start + timedelta(minutes=15), "TEST", 102, 110, 98, 103, 2000),
             Bar(start + timedelta(minutes=20), "TEST", 103, 104, 102, 103.5, 1000),
         ]
-        trades = replay_opening_range_breakout(
-            bars,
-            ReplayConfig(capital=100000, opening_range_minutes=15, reward_risk=2),
-        )
+        trades = replay_opening_range_breakout(bars, ReplayConfig(capital=100000, opening_range_minutes=15, reward_risk=2))
         self.assertEqual(len(trades), 1)
         self.assertTrue(trades[0].ambiguous_bar)
         self.assertEqual(trades[0].exit_reason, "AMBIGUOUS_STOP_FIRST")
@@ -86,30 +76,22 @@ class ReplayEngineTests(unittest.TestCase):
         self.assertEqual(summarize(trades)["trade_count"], 1)
 
 
-class LiveOrderSafetyTests(unittest.TestCase):
-    def test_live_orders_are_disabled_by_default(self):
-        request = make_mocked_request("POST", "/api/place-order")
-        with patch.object(main.config, "LIVE_TRADING_ENABLED", False):
-            response = main._trade_auth_error(request)
-        self.assertIsNotNone(response)
-        self.assertEqual(response.status, 403)
+class AiParsingTests(unittest.TestCase):
+    def test_json_object_extraction(self):
+        self.assertEqual(_extract_json_block('```json\n{"trades": []}\n```'), {"trades": []})
 
-    def test_token_is_required_when_live_orders_enabled(self):
-        request = make_mocked_request("POST", "/api/place-order", headers={})
-        with patch.object(main.config, "LIVE_TRADING_ENABLED", True), patch.object(main.config, "TRADE_API_TOKEN", "x" * 32):
-            response = main._trade_auth_error(request)
-        self.assertIsNotNone(response)
-        self.assertEqual(response.status, 401)
+    def test_index_alias_is_canonicalized(self):
+        self.assertEqual(_canonical_index_symbol("BANKNIFTY"), "BANK NIFTY")
 
-    def test_routes_include_signal_journal(self):
-        app = main.create_app()
-        paths = {resource.canonical for resource in app.router.resources()}
+
+class ReadOnlySafetyTests(unittest.TestCase):
+    def test_live_order_routes_are_not_registered(self):
+        paths = {resource.canonical for resource in main.create_app().router.resources()}
         self.assertIn("/api/signal-journal", paths)
-        self.assertIn("/api/place-order", paths)
+        self.assertIn("/api/paper-trades", paths)
+        self.assertNotIn("/api/place-order", paths)
+        self.assertNotIn("/api/cancel-order", paths)
 
 
 if __name__ == "__main__":
     unittest.main()
-
-
-
